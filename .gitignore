@@ -1,0 +1,67 @@
+# Sensitive configuration & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+config/secrets.*
+
+# Dependencies / library folders
+node_modules/
+vendor/
+bower_components/
+jspm_packages/
+
+# Python virtual environments & cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Build & distribution outputs
+dist/
+build/
+out/
+target/
+.next/
+.nuxt/
+*.tsbuildinfo
+
+# Logs & temporary files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Coverage & cache
+coverage/
+.nyc_output/
+.cache/
+.eslintcache
+
+# IDE & editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
