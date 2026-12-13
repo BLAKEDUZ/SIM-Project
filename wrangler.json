@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/",
+  "name": "rendang-3-tungku",
+  "compatibility_date": "2026-12-13",
+  "pages_build_output_dir": ".",
+  "vars": {
+    "APP_NAME": "Rendang Daging 3 Tungku",
+    "APP_ENV": "production",
+    "SHOPEE_SHOP_USERNAME": "rendangdaging3tungku",
+    "PAYMENT_GATEWAY_MODE": "sandbox-qris-va"
+  }
+}
