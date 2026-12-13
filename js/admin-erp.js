@@ -1,0 +1,339 @@
+/* ============================================================================
+   Rendang Daging 3 Tungku — Controller Panel ERP (Kas, HPP, Gateway, Laba Rugi) & CRM
+   ============================================================================ */
+(function () {
+  "use strict";
+
+  var Config = window.R3TConfig;
+  var Utils = window.R3TUtils;
+  var Store = window.R3TStore;
+
+  var ledgerFilter = "all";
+  var crmChannelFilter = "all";
+  var crmSearchQuery = "";
+
+  function renderErpPanel(state) {
+    var root = document.getElementById("erpPanelRoot");
+    if (!root) return;
+
+    var summary = Store.getDashboardSummary();
+    var marginPct =
+      summary.netCashIn > 0
+        ? Math.round((summary.grossProfitFromSales / summary.netCashIn) * 100)
+        : 0;
+
+    var filteredLedger = state.financialTransactions.filter(function (tx) {
+      if (ledgerFilter === "all") return true;
+      return tx.txType === ledgerFilter;
+    });
+
+    var pgRows = state.paymentGatewayTransactions
+      .map(function (pg) {
+        var statusPill =
+          pg.status === "paid"
+            ? '<span class="pill pill-stock-ok">Lunas</span>'
+            : pg.status === "refunded"
+            ? '<span class="pill pill-stock-empty">Refund</span>'
+            : '<span class="pill pill-stock-low">Pending</span>';
+
+        var actionBtn =
+          pg.status === "pending"
+            ? '<button type="button" class="btn btn-gold btn-sm" data-erp-confirm-pg="' + Utils.escapeHtml(pg.orderId) + '">Konfirmasi Lunas</button>'
+            : '<span style="font-size:0.76rem; color:var(--ink-500);">Terekonsiliasi</span>';
+
+        return (
+          "<tr>" +
+            '<td><strong class="tnum">' + Utils.escapeHtml(pg.gatewayRef) + '</strong><div style="font-size:0.75rem; color:var(--ink-500);">Order: ' + Utils.escapeHtml(pg.orderCode) + "</div></td>" +
+            "<td>" + Utils.escapeHtml(pg.provider) + "</td>" +
+            '<td class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(pg.grossAmount)) + "</td>" +
+            '<td class="tnum" style="color:var(--warn-text);">-' + Utils.escapeHtml(Utils.formatRupiah(pg.feeAmount)) + "</td>" +
+            '<td class="tnum"><strong>' + Utils.escapeHtml(Utils.formatRupiah(pg.netAmount)) + "</strong></td>" +
+            "<td>" + statusPill + "</td>" +
+            "<td>" + actionBtn + "</td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    var ledgerRows = filteredLedger
+      .map(function (tx) {
+        var isIncome = tx.txType === "income";
+        var pill = isIncome
+          ? '<span class="pill pill-stock-ok">Kas Masuk</span>'
+          : '<span class="pill pill-stock-empty">Kas Keluar</span>';
+        return (
+          "<tr>" +
+            '<td><strong class="tnum">' + Utils.escapeHtml(tx.txCode) + '</strong><div style="font-size:0.74rem; color:var(--ink-500);">' + Utils.escapeHtml(Utils.formatDateTimeID(tx.recordedAt)) + "</div></td>" +
+            "<td>" + pill + "</td>" +
+            "<td><div>" + Utils.escapeHtml(tx.description) + '</div><div style="font-size:0.75rem; color:var(--ink-500);">Kategori: ' + Utils.escapeHtml(tx.category) + "</div></td>" +
+            '<td class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(tx.grossAmount)) + "</td>" +
+            '<td class="tnum">' + (tx.feeAmount ? "-" + Utils.escapeHtml(Utils.formatRupiah(tx.feeAmount)) : "-") + "</td>" +
+            '<td class="tnum"><strong style="color:' + (isIncome ? "var(--ok-text)" : "var(--err-text)") + ';">' + (isIncome ? "+" : "-") + Utils.escapeHtml(Utils.formatRupiah(tx.netAmount)) + "</strong></td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    root.innerHTML =
+      '<div class="checkout-grid" style="grid-template-columns: 1.2fr 1fr; margin-bottom:1.6rem;">' +
+        '<div class="panel-card">' +
+          '<div class="panel-card-header">' +
+            '<h2 class="panel-card-title">Ringkasan Laba Rugi &amp; HPP Otomatis (ERP)</h2>' +
+            '<span class="pill pill-gold">Real-Time Akuntansi</span>' +
+          "</div>" +
+          '<div class="summary-line"><span>Pendapatan Kotor Penjualan (Gross)</span><strong class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(summary.grossIncome)) + "</strong></div>" +
+          '<div class="summary-line"><span>Total Potongan Fee Payment Gateway</span><strong class="tnum" style="color:var(--warn-text);">-' + Utils.escapeHtml(Utils.formatRupiah(summary.gatewayFees)) + "</strong></div>" +
+          '<div class="summary-line"><span>Kas Masuk Bersih Penjualan (Net)</span><strong class="tnum" style="color:var(--ok-text);">' + Utils.escapeHtml(Utils.formatRupiah(summary.netCashIn)) + "</strong></div>" +
+          '<div class="summary-line"><span>Estimasi HPP Produk Terjual</span><strong class="tnum">-' + Utils.escapeHtml(Utils.formatRupiah(summary.estimatedSoldHpp)) + "</strong></div>" +
+          '<div class="summary-line total"><span>Laba Kotor Penjualan (Margin ' + marginPct + '%)</span><span class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(summary.grossProfitFromSales)) + "</span></div>" +
+          '<div class="summary-line" style="margin-top:0.65rem;"><span>Total Arus Kas Keluar (Belanja PO + Overhead + Refund)</span><strong class="tnum" style="color:var(--err-text);">-' + Utils.escapeHtml(Utils.formatRupiah(summary.totalExpense)) + "</strong></div>" +
+          '<div class="summary-line"><span><strong>Posisi Saldo Kas Bersih Saat Ini</strong></span><strong class="tnum" style="font-size:1.08rem; color:var(--maroon-700);">' + Utils.escapeHtml(Utils.formatRupiah(summary.netCashBalance)) + "</strong></div>" +
+        "</div>" +
+
+        '<div class="panel-card">' +
+          '<div class="panel-card-header">' +
+            '<h2 class="panel-card-title">Catat Biaya Operasional Lainnya</h2>' +
+            '<span class="pill pill-stock-low">Masuk Kas Keluar</span>' +
+          "</div>" +
+          '<form id="manualExpenseForm" novalidate>' +
+            '<div class="form-field">' +
+              '<label for="expCategory">Kategori Biaya</label>' +
+              '<select id="expCategory" class="select">' +
+                '<option value="operational">Operasional Dapur / Kurir Lokal</option>' +
+                '<option value="marketing_shopee">Iklan &amp; Promosi Shopee / Sosmed</option>' +
+                '<option value="packaging_misc">Perlengkapan Kebersihan &amp; Lakban</option>' +
+              "</select>" +
+            "</div>" +
+            '<div class="form-field">' +
+              '<label for="expAmount">Nominal Pengeluaran (Rp)</label>' +
+              '<input type="number" id="expAmount" class="input tnum" min="1000" step="1000" placeholder="50000" required>' +
+            "</div>" +
+            '<div class="form-field">' +
+              '<label for="expDesc">Keterangan Pengeluaran</label>' +
+              '<input type="text" id="expDesc" class="input" placeholder="Contoh: Uang bensin kurir &amp; es batu kemasan" maxlength="200" required>' +
+            "</div>" +
+            '<button type="submit" class="btn btn-maroon" style="width:100%;">Catat Pengeluaran ke Buku Kas</button>' +
+          "</form>" +
+        "</div>" +
+      "</div>" +
+
+      '<div class="panel-card" style="margin-bottom:1.6rem;">' +
+        '<div class="panel-card-header">' +
+          '<h2 class="panel-card-title">Rekonsiliasi Payment Gateway (QRIS • VA • ShopeePay)</h2>' +
+        "</div>" +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Ref Gateway</th><th>Provider</th><th>Gross</th><th>Fee Gateway</th><th>Net Kas</th><th>Status</th><th>Aksi</th></tr></thead><tbody>' +
+        pgRows +
+        "</tbody></table></div>" +
+      "</div>" +
+
+      '<div class="panel-card">' +
+        '<div class="panel-card-header">' +
+          '<h2 class="panel-card-title">Buku Kas Otomatis (Pemasukan &amp; Pengeluaran)</h2>' +
+          '<div style="display:flex; gap:0.4rem;">' +
+            '<button type="button" class="btn btn-sm ' + (ledgerFilter === "all" ? "btn-maroon" : "btn-ghost") + '" data-ledger-filter="all">Semua</button>' +
+            '<button type="button" class="btn btn-sm ' + (ledgerFilter === "income" ? "btn-maroon" : "btn-ghost") + '" data-ledger-filter="income">Kas Masuk</button>' +
+            '<button type="button" class="btn btn-sm ' + (ledgerFilter === "expense" ? "btn-maroon" : "btn-ghost") + '" data-ledger-filter="expense">Kas Keluar</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Kode &amp; Waktu</th><th>Jenis</th><th>Deskripsi</th><th>Gross</th><th>Fee</th><th>Net Kas</th></tr></thead><tbody>' +
+        ledgerRows +
+        "</tbody></table></div>" +
+      "</div>";
+  }
+
+  function renderCrmPanel(state) {
+    var root = document.getElementById("crmPanelRoot");
+    if (!root) return;
+
+    var q = crmSearchQuery.trim().toLowerCase();
+    var filteredOrders = state.orders.filter(function (o) {
+      if (crmChannelFilter !== "all" && o.channel !== crmChannelFilter) return false;
+      if (!q) return true;
+      return (
+        o.orderCode.toLowerCase().indexOf(q) >= 0 ||
+        o.customerName.toLowerCase().indexOf(q) >= 0 ||
+        o.customerPhone.toLowerCase().indexOf(q) >= 0 ||
+        (o.shopeeOrderId && o.shopeeOrderId.toLowerCase().indexOf(q) >= 0)
+      );
+    });
+
+    var orderRows = filteredOrders
+      .map(function (o) {
+        var ch = Config.CHANNELS[o.channel] || { label: o.channel, badgeClass: "pill-gold" };
+        var canPay = o.paymentStatus === "pending" && o.orderStatus !== "cancelled";
+        var canCancel = o.orderStatus !== "cancelled" && o.orderStatus !== "delivered";
+        return (
+          "<tr>" +
+            '<td><strong class="tnum">' + Utils.escapeHtml(o.orderCode) + '</strong><div style="font-size:0.75rem; color:var(--ink-500);">' + Utils.escapeHtml(Utils.formatDateTimeID(o.createdAt)) + "</div></td>" +
+            '<td><span class="pill ' + ch.badgeClass + '">' + Utils.escapeHtml(ch.label) + "</span>" + (o.shopeeOrderId ? '<div style="font-size:0.75rem; color:var(--shopee-orange); font-weight:700;">Shopee #' + Utils.escapeHtml(o.shopeeOrderId) + "</div>" : "") + "</td>" +
+            "<td><strong>" + Utils.escapeHtml(o.customerName) + '</strong><div style="font-size:0.76rem; color:var(--ink-500);">' + Utils.escapeHtml(o.customerPhone) + "</div></td>" +
+            '<td class="tnum"><strong>' + Utils.escapeHtml(Utils.formatRupiah(o.totalAmount)) + '</strong><div style="font-size:0.75rem;">' + Utils.escapeHtml(o.paymentGatewayProvider) + " (" + Utils.escapeHtml(o.paymentStatus) + ")</div></td>" +
+            "<td>" + Utils.escapeHtml(Config.ORDER_STATUS_LABELS[o.orderStatus] || o.orderStatus) + "</td>" +
+            '<td><div style="display:flex; flex-wrap:wrap; gap:0.35rem;">' +
+              (canPay ? '<button type="button" class="btn btn-gold btn-sm" data-crm-pay="' + Utils.escapeHtml(o.id) + '">Lunaskan</button>' : "") +
+              (canCancel ? '<button type="button" class="btn btn-ghost btn-sm" data-crm-cancel="' + Utils.escapeHtml(o.id) + '">Batalkan</button>' : "") +
+              '<a href="tracking.html?code=' + encodeURIComponent(o.orderCode) + '" class="btn btn-maroon btn-sm">Lacak</a>' +
+            "</div></td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    var customerRows = state.customers
+      .map(function (c) {
+        return (
+          "<tr>" +
+            "<td><strong>" + Utils.escapeHtml(c.name) + "</strong>" + (c.shopeeUsername ? '<div style="font-size:0.75rem; color:var(--shopee-orange);">Shopee: @' + Utils.escapeHtml(c.shopeeUsername) + "</div>" : "") + "</td>" +
+            '<td class="tnum">' + Utils.escapeHtml(c.phone) + "</td>" +
+            '<td><div style="font-size:0.8rem; max-width:250px;">' + Utils.escapeHtml(c.address) + '</div><a href="' + Utils.escapeHtml(Utils.formatMapsHref(c.mapsUrl, c.address)) + '" target="_blank" rel="noopener noreferrer" style="color:var(--maps-blue); font-size:0.76rem; font-weight:700;">Shareloc Tersimpan &rarr;</a></td>' +
+            '<td class="tnum"><strong>' + c.totalOrders + "x</strong></td>" +
+            '<td class="tnum"><strong>' + Utils.escapeHtml(Utils.formatRupiah(c.totalSpent)) + "</strong></td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    var msgRows = (state.contactMessages || [])
+      .map(function (m) {
+        return (
+          "<tr>" +
+            "<td><strong>" + Utils.escapeHtml(m.senderName) + '</strong><div style="font-size:0.75rem; color:var(--ink-500);">' + Utils.escapeHtml(m.phone) + "</div></td>" +
+            "<td>" + Utils.escapeHtml(m.message) + "</td>" +
+            '<td style="font-size:0.76rem; color:var(--ink-500);">' + Utils.escapeHtml(Utils.formatDateTimeID(m.createdAt)) + "</td>" +
+            '<td><a href="https://wa.me/' + encodeURIComponent(m.phone) + '" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm">Balas WA</a></td>' +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    root.innerHTML =
+      '<div class="panel-card" style="margin-bottom:1.6rem;">' +
+        '<div class="panel-card-header">' +
+          '<h2 class="panel-card-title">Semua Pesanan Terpusat (WA • Shopee • Web)</h2>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:0.5rem;">' +
+            '<input type="search" id="crmSearchInput" class="input" style="width:220px; padding:0.42rem 0.7rem;" placeholder="Cari kode / Shopee ID / nama" value="' + Utils.escapeHtml(crmSearchQuery) + '">' +
+            '<select id="crmChannelSelect" class="select" style="width:160px; padding:0.42rem 0.7rem;">' +
+              '<option value="all"' + (crmChannelFilter === "all" ? " selected" : "") + ">Semua Kanal</option>" +
+              '<option value="shopee"' + (crmChannelFilter === "shopee" ? " selected" : "") + ">Shopee</option>" +
+              '<option value="whatsapp"' + (crmChannelFilter === "whatsapp" ? " selected" : "") + ">WhatsApp</option>" +
+              '<option value="web"' + (crmChannelFilter === "web" ? " selected" : "") + ">Web</option>" +
+              '<option value="direct"' + (crmChannelFilter === "direct" ? " selected" : "") + ">Kasir Langsung</option>" +
+            "</select>" +
+          "</div>" +
+        "</div>" +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Kode Order</th><th>Kanal / Shopee ID</th><th>Pelanggan</th><th>Total &amp; Bayar</th><th>Status</th><th>Aksi</th></tr></thead><tbody>' +
+        (orderRows || '<tr><td colspan="6" style="color:var(--ink-500);">Tidak ada pesanan cocok.</td></tr>') +
+        "</tbody></table></div>" +
+      "</div>" +
+
+      '<div class="checkout-grid" style="grid-template-columns: 1.15fr 0.85fr;">' +
+        '<div class="panel-card">' +
+          '<div class="panel-card-header"><h2 class="panel-card-title">Database Pelanggan &amp; Shareloc 1x Simpan</h2></div>' +
+          '<div class="table-wrap"><table class="data-table"><thead><tr><th>Pelanggan</th><th>WhatsApp</th><th>Alamat &amp; Maps</th><th>Order</th><th>Total Belanja</th></tr></thead><tbody>' +
+          customerRows +
+          "</tbody></table></div>" +
+        "</div>" +
+
+        '<div class="panel-card">' +
+          '<div class="panel-card-header"><h2 class="panel-card-title">Pesan Masuk (Hubungi Kami)</h2></div>' +
+          '<div class="table-wrap"><table class="data-table"><thead><tr><th>Pengirim</th><th>Pesan</th><th>Waktu</th><th>Aksi</th></tr></thead><tbody>' +
+          (msgRows || '<tr><td colspan="4" style="color:var(--ink-500);">Belum ada pesan baru.</td></tr>') +
+          "</tbody></table></div>" +
+        "</div>" +
+      "</div>";
+  }
+
+  function setupDelegatedEvents() {
+    var erpRoot = document.getElementById("erpPanelRoot");
+    if (erpRoot) {
+      erpRoot.addEventListener("click", function (ev) {
+        var filterBtn = ev.target.closest("button[data-ledger-filter]");
+        if (filterBtn) {
+          ledgerFilter = filterBtn.getAttribute("data-ledger-filter");
+          renderErpPanel(Store.getState());
+          return;
+        }
+
+        var pgBtn = ev.target.closest("button[data-erp-confirm-pg]");
+        if (pgBtn) {
+          try {
+            var ord = Store.confirmPaymentGateway(pgBtn.getAttribute("data-erp-confirm-pg"), "Admin ERP Settlement");
+            Utils.showToast("Invoice " + ord.orderCode + " dilunaskan & masuk Buku Kas ERP!", "ok");
+          } catch (err) {
+            Utils.showToast(err.message || "Gagal konfirmasi gateway.", "err");
+          }
+        }
+      });
+
+      erpRoot.addEventListener("submit", function (ev) {
+        if (ev.target && ev.target.id === "manualExpenseForm") {
+          ev.preventDefault();
+          try {
+            var fin = Store.recordManualExpense({
+              category: document.getElementById("expCategory").value,
+              amount: document.getElementById("expAmount").value,
+              description: document.getElementById("expDesc").value
+            });
+            Utils.showToast("Pengeluaran " + fin.txCode + " dicatat di Buku Kas ERP.", "ok");
+          } catch (err) {
+            Utils.showToast(err.message || "Gagal mencatat pengeluaran.", "err");
+          }
+        }
+      });
+    }
+
+    var crmRoot = document.getElementById("crmPanelRoot");
+    if (crmRoot) {
+      crmRoot.addEventListener("input", function (ev) {
+        if (ev.target && ev.target.id === "crmSearchInput") {
+          crmSearchQuery = ev.target.value;
+          renderCrmPanel(Store.getState());
+        }
+      });
+
+      crmRoot.addEventListener("change", function (ev) {
+        if (ev.target && ev.target.id === "crmChannelSelect") {
+          crmChannelFilter = ev.target.value;
+          renderCrmPanel(Store.getState());
+        }
+      });
+
+      crmRoot.addEventListener("click", function (ev) {
+        var payBtn = ev.target.closest("button[data-crm-pay]");
+        if (payBtn) {
+          try {
+            var paid = Store.confirmPaymentGateway(payBtn.getAttribute("data-crm-pay"), "Admin CRM");
+            Utils.showToast("Pembayaran " + paid.orderCode + " dikonfirmasi.", "ok");
+          } catch (err) {
+            Utils.showToast(err.message || "Gagal melunaskan.", "err");
+          }
+          return;
+        }
+
+        var cancelBtn = ev.target.closest("button[data-crm-cancel]");
+        if (cancelBtn) {
+          if (!window.confirm("Batalkan pesanan ini? Stok akan dikembalikan ke SCM dan dana direfund di ERP jika sudah lunas.")) {
+            return;
+          }
+          try {
+            var cancelled = Store.cancelOrder(cancelBtn.getAttribute("data-crm-cancel"), "Dibatalkan dari Panel CRM");
+            Utils.showToast("Order " + cancelled.orderCode + " dibatalkan & stok kembali ke SCM.", "ok");
+          } catch (err) {
+            Utils.showToast(err.message || "Gagal membatalkan order.", "err");
+          }
+        }
+      });
+    }
+  }
+
+  function renderAll(state) {
+    renderErpPanel(state);
+    renderCrmPanel(state);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setupDelegatedEvents();
+    renderAll(Store.getState());
+    Store.subscribe(renderAll);
+  });
+})();

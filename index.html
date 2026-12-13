@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rendang Daging 3 Tungku — Masakan Minang Otentik & Sistem Terpadu</title>
+  <meta name="description" content="Rendang Daging 3 Tungku: rendang daging sapi dan paru siap saji dimasak 8 jam. Terintegrasi pemesanan WhatsApp, Shopee ID, Payment Gateway QRIS/VA, stok SCM, dan pembukuan ERP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/img/logo-3tungku.svg" alt="Logo Rendang Daging 3 Tungku" class="brand-logo">
+        <span>
+          Rendang 3 Tungku
+          <span class="brand-sub">UMKM Kuliner Minang Otentik</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+        Menu
+      </button>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links" id="mainNav">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="#menu-andalan">Menu Spesial</a></li>
+          <li><a href="order.html">Pesan &amp; Bayar</a></li>
+          <li><a href="tracking.html">Lacak Pesanan</a></li>
+          <li><a href="#hubungi-kami">Kontak</a></li>
+          <li><a href="admin.html" class="nav-cta">Panel Bisnis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner (Mengacu gaya RM Payakumbuah) -->
+    <section class="hero-banner" id="beranda" style="background-image: url('assets/img/hero-padang-flatlay.jpg');">
+      <div class="hero-content">
+        <span class="hero-eyebrow">HALAL • TANPA PENGAWET • TERINTEGRASI SHOPEE &amp; QRIS</span>
+        <h1 class="hero-title">#SabanaLamak</h1>
+        <p class="hero-subtitle">
+          Rendang Daging 3 Tungku — dimasak perlahan selama 8 jam di atas 3 tungku dengan santan murni dan rempah pilihan.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu-andalan" class="btn btn-outline-white">Lihat Menu Kami</a>
+          <a href="order.html" class="btn btn-gold">Pesan &amp; Bayar Sekarang</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band Cerita Brand (Tentang Kami) -->
+    <section class="story-band" aria-labelledby="tentangHeading">
+      <div class="container story-grid">
+        <div>
+          <h2 class="story-heading" id="tentangHeading">Tentang Kami</h2>
+          <p class="story-text">
+            <strong>Rendang Daging 3 Tungku</strong> menghadirkan cita rasa rendang Minangkabau otentik dalam kemasan pouch vakum higienis siap saji. Setiap porsi diolah menggunakan daging sapi segar, paru pilihan, santan kelapa tua murni, dan racikan rempah Nusantara tanpa bahan pengawet.
+          </p>
+          <p class="story-text">
+            Untuk memastikan pelayanan cepat dan stok selalu akurat, seluruh pemesanan dari WhatsApp, toko resmi <strong>Shopee</strong>, maupun website langsung terhubung dengan dapur produksi (SCM), kurir ber-shareloc, serta kas &amp; HPP otomatis (ERP).
+          </p>
+        </div>
+        <div class="story-metrics" id="liveMetrics">
+          <div class="story-metric-card">
+            <span class="story-metric-value tnum" id="metricCookHours">8 Jam</span>
+            <span class="story-metric-label">Proses masak lambat di 3 tungku tradisional</span>
+          </div>
+          <div class="story-metric-card">
+            <span class="story-metric-value tnum" id="metricTotalStock">-</span>
+            <span class="story-metric-label">Total pouch siap kirim hari ini (SCM)</span>
+          </div>
+          <div class="story-metric-card">
+            <span class="story-metric-value tnum">★ 5.0</span>
+            <span class="story-metric-label">Penilaian pelanggan Shopee Official</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Andalan (Live dari R3TStore) -->
+    <section class="section" id="menu-andalan">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Menu Andalan</h2>
+          <p class="section-desc">
+            Stok setiap varian diperbarui langsung dari dapur 3 Tungku. Pilih menu untuk memesan via Payment Gateway atau catat ID Pesanan Shopee Anda.
+          </p>
+        </div>
+
+        <div class="cards-grid" id="menuGrid" aria-live="polite">
+          <!-- Diisi dinamis oleh js/main.js dari R3TStore -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Alur Terintegrasi CRM - SCM - ERP & Payment Gateway -->
+    <section class="section section-alt" id="layanan">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Satu Transaksi, Tiga Modul Terhubung</h2>
+          <p class="section-desc">
+            Dirancang khusus mengatasi kendala operasional harian UMKM Rendang Daging 3 Tungku dari hulu ke hilir.
+          </p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <span class="pillar-tag">CRM &amp; Kanal Order</span>
+            <h3>Rekap WA, Shopee ID &amp; Shareloc 1x Simpan</h3>
+            <p>
+              Pesanan dari WhatsApp, Shopee (tervalidasi Shopee Order ID), dan Web masuk ke satu riwayat pelanggan. Titik Google Maps cukup disimpan sekali untuk repeat order berikutnya.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-tag">SCM Dapur &amp; Kurir</span>
+            <h3>Stok Bahan Baku, Batch Masak &amp; Antrean Antar</h3>
+            <p>
+              Nota belanja pasar otomatis menambah stok daging, santan, bumbu, dan pouch. Batch 3 Tungku memotong bahan sesuai resep serta mengirim tiket rute Maps langsung ke kurir.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-tag">ERP Keuangan &amp; Gateway</span>
+            <h3>Kas Otomatis, HPP Akurat &amp; Laba Rugi</h3>
+            <p>
+              Pembayaran via QRIS, Virtual Account, maupun ShopeePay otomatis tercatat di buku kas lengkap dengan potongan biaya gateway, kalkulasi HPP per batch, dan laba bersih.
+            </p>
+          </article>
+        </div>
+
+        <div class="payment-strip">
+          <div>
+            <strong style="color: var(--maroon-700);">Dukungan Payment Gateway &amp; Kanal Resmi:</strong>
+            <div style="font-size: 0.86rem; color: var(--ink-500);">
+              Terintegrasi checkout instan &amp; rekonsiliasi ID Pesanan Shopee.
+            </div>
+          </div>
+          <div class="payment-badges">
+            <span class="pg-chip">Midtrans QRIS</span>
+            <span class="pg-chip">VA BCA / BRI / Mandiri</span>
+            <span class="pg-chip">OVO / DANA</span>
+            <span class="pg-chip pg-chip-shopee">Shopee Order ID &amp; ShopeePay</span>
+            <span class="pg-chip">COD Kurir Lokal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hubungi Kami (Mengacu gaya Screenshot 4) -->
+    <section class="section" id="hubungi-kami">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Hubungi Kami</h2>
+          <p class="section-desc">
+            Silakan hubungi tim Rendang Daging 3 Tungku untuk pemesanan partai besar, hampers acara, maupun konfirmasi pengiriman.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-card">
+            <h3>Informasi</h3>
+            <div class="info-block">
+              <span class="info-label">Lokasi Dapur &amp; Gerai</span>
+              <p class="info-value" id="bizAddress">-</p>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm" id="btnMapsRoute">
+                Lihat Rute di Maps
+              </a>
+            </div>
+            <div class="info-block">
+              <span class="info-label">WhatsApp Resmi</span>
+              <p class="info-value tnum" id="bizWhatsapp">-</p>
+            </div>
+            <div class="info-block">
+              <span class="info-label">Toko Resmi Shopee</span>
+              <p class="info-value">
+                <a href="#" target="_blank" rel="noopener noreferrer" id="bizShopeeLink" style="color: var(--shopee-orange); font-weight: 700;">
+                  Shopee: Rendang Daging 3 Tungku (★ 5.0)
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Kirim Pesan</h3>
+            <form id="contactForm" novalidate>
+              <div class="form-field">
+                <label for="contactName">Nama Anda</label>
+                <input type="text" id="contactName" class="input" placeholder="Contoh: Siti Rahmawati" maxlength="100" required>
+                <span class="field-error" id="errContactName"></span>
+              </div>
+              <div class="form-field">
+                <label for="contactPhone">Nomor WhatsApp</label>
+                <input type="tel" id="contactPhone" class="input" placeholder="Contoh: 081234567890" maxlength="20" required>
+                <span class="field-error" id="errContactPhone"></span>
+              </div>
+              <div class="form-field">
+                <label for="contactMessage">Pesan Anda</label>
+                <textarea id="contactMessage" class="textarea" placeholder="Tulis pertanyaan menu, jadwal masak, atau permintaan hampers..." maxlength="600" required></textarea>
+                <span class="field-error" id="errContactMessage"></span>
+              </div>
+              <button type="submit" class="btn btn-maroon">Kirim Sekarang</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Mengacu gaya Screenshot 3) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-col">
+          <h4>Contact Us :</h4>
+          <p>Rendang Daging 3 Tungku — Cita rasa Minang otentik siap saji dalam kemasan vakum higienis.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Alamat</h4>
+          <p id="footerAddress">-</p>
+        </div>
+        <div class="footer-col">
+          <h4>Telepon</h4>
+          <p class="tnum" id="footerPhone">-</p>
+        </div>
+        <div class="footer-col">
+          <h4>Social Media</h4>
+          <ul class="footer-list">
+            <li><a href="https://shopee.co.id/rendangdaging3tungku" target="_blank" rel="noopener noreferrer">Shopee Official</a></li>
+            <li><a href="#hubungi-kami">Instagram (<span id="footerIg">@rendangdaging3tungku</span>)</a></li>
+            <li><a href="#hubungi-kami">TikTok (<span id="footerTiktok">@rendang3tungku</span>)</a></li>
+            <li><a href="#" id="footerWaLink" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-tools">
+        <span id="storeStatusText">Sinkronisasi data lokal siap • Seed UMKM aktif</span>
+        <div class="footer-tool-btns">
+          <button type="button" class="btn-footer-tool" id="btnExportJson">Export JSON</button>
+          <button type="button" class="btn-footer-tool" id="btnImportJson">Import JSON</button>
+          <button type="button" class="btn-footer-tool" id="btnResetSeed">Reset Demo Data</button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Rendang Daging 3 Tungku. Hak Cipta Dilindungi.
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

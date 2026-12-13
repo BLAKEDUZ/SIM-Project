@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Bisnis Terpadu (SCM, ERP &amp; CRM) — Rendang Daging 3 Tungku</title>
+  <meta name="description" content="Dashboard operasional terpadu UMKM Rendang Daging 3 Tungku: stok bahan baku, batch masak 3 tungku, antrean kurir, buku kas ERP, HPP, laba rugi, dan CRM.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/img/logo-3tungku.svg" alt="Logo Rendang Daging 3 Tungku" class="brand-logo">
+        <span>
+          Rendang 3 Tungku
+          <span class="brand-sub">Panel Operasional SCM • ERP • CRM</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links" id="mainNav">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="order.html">Pesan &amp; Bayar</a></li>
+          <li><a href="tracking.html">Lacak Pesanan</a></li>
+          <li><a href="admin.html" class="active nav-cta">Panel Bisnis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner" style="background-image: url('assets/img/hero-padang-flatlay.jpg'); padding: 2.3rem 1.25rem;">
+    <div class="page-banner-inner">
+      <h1>Panel Operasional Terpadu</h1>
+      <p>Kelola stok bahan baku, batch masak 3 Tungku, antrean kurir ber-Shareloc, buku kas ERP, HPP, serta database pelanggan &amp; Shopee Order ID.</p>
+    </div>
+  </section>
+
+  <main class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <!-- KPI Bar Real-Time -->
+      <div class="kpi-grid" id="adminKpiGrid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Pesanan</span>
+          <span class="kpi-value tnum" id="kpiTotalOrders">0</span>
+          <span class="kpi-sub" id="kpiShopeeSub">0 order Shopee terhubung</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Antrean Kurir Aktif</span>
+          <span class="kpi-value tnum" id="kpiActiveDeliveries">0</span>
+          <span class="kpi-sub">Menunggu &amp; sedang diantar</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Peringatan Stok</span>
+          <span class="kpi-value tnum" id="kpiLowStock">0</span>
+          <span class="kpi-sub" id="kpiLowStockSub">Bahan &amp; produk di bawah minimum</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Saldo Kas Bersih (ERP)</span>
+          <span class="kpi-value tnum" id="kpiNetCash">Rp 0</span>
+          <span class="kpi-sub" id="kpiGrossProfitSub">Laba kotor estimasi: Rp 0</span>
+        </div>
+      </div>
+
+      <!-- Peringatan Stok Menipis -->
+      <div class="alert-banner alert-warn" id="lowStockAlertBanner" hidden></div>
+
+      <!-- Navigasi Tab Modul -->
+      <div class="workspace-tabs" id="adminWorkspaceTabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="scm-stock">SCM: Stok &amp; Nota Belanja</button>
+        <button type="button" class="tab-btn" data-tab="scm-kitchen">SCM: Batch 3 Tungku &amp; Kurir</button>
+        <button type="button" class="tab-btn" data-tab="erp-finance">ERP: Kas, Gateway &amp; Laba Rugi</button>
+        <button type="button" class="tab-btn" data-tab="crm-records">CRM: Pelanggan, Order &amp; Pesan</button>
+      </div>
+
+      <!-- ===================================================================
+           TAB 1: SCM — Stok Produk Jadi, Bahan Baku & Nota Belanja (PO)
+           =================================================================== -->
+      <section id="tab-scm-stock" class="tab-pane">
+        <div class="checkout-grid" style="grid-template-columns: 1.25fr 1fr; margin-bottom: 1.6rem;">
+          <!-- Stok Bahan Baku -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Stok Bahan Baku Dapur (Real-Time)</h2>
+              <span class="pill pill-gold">Otomatis Terpotong Saat Masak</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bahan Baku</th>
+                    <th>Stok</th>
+                    <th>Min</th>
+                    <th>Harga Rata2</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="rawMaterialsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Form Nota Belanja / Purchase Order -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Catat Nota Belanja Bahan (PO)</h2>
+              <span class="pill pill-stock-ok">Update SCM + ERP</span>
+            </div>
+            <form id="poForm" novalidate>
+              <div class="form-field">
+                <label for="poSupplier">Pemasok / Pasar</label>
+                <select id="poSupplier" class="select" required></select>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="poReceiptNo">No. Nota Belanja</label>
+                  <input type="text" id="poReceiptNo" class="input" placeholder="Contoh: NOTA-RPH-901" maxlength="60">
+                </div>
+                <div class="form-field">
+                  <label for="poMaterial">Bahan Baku</label>
+                  <select id="poMaterial" class="select" required></select>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="poQty">Jumlah Beli</label>
+                  <input type="number" id="poQty" class="input tnum" min="0.1" step="0.1" value="5" required>
+                </div>
+                <div class="form-field">
+                  <label for="poUnitCost">Harga Satuan (Rp)</label>
+                  <input type="number" id="poUnitCost" class="input tnum" min="100" step="500" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="poNotes">Catatan Nota</label>
+                <input type="text" id="poNotes" class="input" placeholder="Opsional: belanja pagi pasar" maxlength="200">
+              </div>
+              <div class="summary-line" style="margin-bottom:0.85rem;">
+                <span>Total Masuk Pengeluaran Kas ERP:</span>
+                <strong class="tnum" id="poTotalPreview" style="color:var(--maroon-700);">Rp 0</strong>
+              </div>
+              <button type="submit" class="btn btn-maroon" style="width:100%;">
+                Simpan Nota Belanja &amp; Tambah Stok
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Stok Produk Jadi + Riwayat PO -->
+        <div class="checkout-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Stok Produk Jadi (Kemasan Vakum)</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>SKU &amp; Varian</th>
+                    <th>Harga Jual</th>
+                    <th>HPP</th>
+                    <th>Stok</th>
+                  </tr>
+                </thead>
+                <tbody id="finishedProductsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Riwayat Nota Belanja (PO Masuk)</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kode / Nota</th>
+                    <th>Pemasok &amp; Item</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="poHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 2: SCM — Batch Masak 3 Tungku (BOM) & Antrean Kurir
+           =================================================================== -->
+      <section id="tab-scm-kitchen" class="tab-pane" hidden>
+        <div class="checkout-grid" style="grid-template-columns: 1fr 1.25fr; margin-bottom: 1.6rem;">
+          <!-- Form Batch Masak 3 Tungku -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Jadwal &amp; Eksekusi Batch 3 Tungku</h2>
+              <span class="pill pill-gold">BOM &rarr; HPP Otomatis</span>
+            </div>
+            <form id="batchForm" novalidate>
+              <div class="form-field">
+                <label for="batchProduct">Produk Target Masak</label>
+                <select id="batchProduct" class="select" required></select>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="batchQty">Target Hasil (Pouch/Paket)</label>
+                  <input type="number" id="batchQty" class="input tnum" min="1" max="200" value="10" required>
+                </div>
+                <div class="form-field">
+                  <label for="batchTungku">Pilih Tungku</label>
+                  <select id="batchTungku" class="select">
+                    <option value="1">Tungku 1 (Utama)</option>
+                    <option value="2">Tungku 2 (Paru / Pendamping)</option>
+                    <option value="3">Tungku 3 (Hampers / Partai)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="batchSlot">Shift Masak</label>
+                  <select id="batchSlot" class="select"></select>
+                </div>
+                <div class="form-field">
+                  <label for="batchOverhead">Biaya Overhead Tungku (Rp)</label>
+                  <input type="number" id="batchOverhead" class="input tnum" min="0" step="1000" value="45000">
+                </div>
+              </div>
+
+              <div style="background:#FDF9F3; border:1px solid var(--border-warm); border-radius:var(--radius-sm); padding:0.85rem; margin-bottom:0.9rem;">
+                <strong style="font-size:0.83rem; color:var(--maroon-700);">Kalkulasi Pemakaian Bahan Baku (BOM):</strong>
+                <div id="batchBomPreview" style="font-size:0.82rem; margin-top:0.45rem;"></div>
+              </div>
+
+              <div class="form-field">
+                <label for="batchNotes">Catatan Dapur</label>
+                <input type="text" id="batchNotes" class="input" placeholder="Contoh: Santan peras murni matang 8 jam" maxlength="200">
+              </div>
+
+              <button type="submit" class="btn btn-maroon" id="btnSubmitBatch" style="width:100%;">
+                Selesaikan Masak &amp; Tambah Stok Produk
+              </button>
+            </form>
+          </div>
+
+          <!-- Antrean Pengiriman Kurir (Shareloc Maps) -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Antrean Pengiriman Kurir (Shareloc Maps)</h2>
+              <span class="pill pill-stock-ok">Sinkron ke Tracking</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order &amp; Penerima</th>
+                    <th>Alamat &amp; Rute Maps</th>
+                    <th>Status Kurir</th>
+                    <th>Aksi Pengiriman</th>
+                  </tr>
+                </thead>
+                <tbody id="deliveriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Riwayat Batch Masak -->
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Riwayat Batch Produksi 3 Tungku &amp; HPP Aktual</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode Batch</th>
+                  <th>Produk &amp; Tungku</th>
+                  <th>Hasil</th>
+                  <th>Biaya Bahan</th>
+                  <th>Overhead</th>
+                  <th>HPP / Unit</th>
+                </tr>
+              </thead>
+              <tbody id="batchHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: ERP — Buku Kas Otomatis, Gateway & Laba Rugi (Tahap 4)
+           =================================================================== -->
+      <section id="tab-erp-finance" class="tab-pane" hidden>
+        <div id="erpPanelRoot">
+          <div class="panel-card">
+            <h2 class="panel-card-title">Modul ERP (Buku Kas, HPP &amp; Laba Rugi)</h2>
+            <p style="color:var(--ink-500);">Memuat modul ERP...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 4: CRM — Pelanggan, Order Multi-Kanal & Pesan Masuk (Tahap 4)
+           =================================================================== -->
+      <section id="tab-crm-records" class="tab-pane" hidden>
+        <div id="crmPanelRoot">
+          <div class="panel-card">
+            <h2 class="panel-card-title">Modul CRM (Pelanggan, Order &amp; Pesan)</h2>
+            <p style="color:var(--ink-500);">Memuat modul CRM...</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-tools">
+        <span>Data tersimpan lokal di browser &amp; sinkron antar tab melalui BroadcastChannel.</span>
+        <div class="footer-tool-btns">
+          <button type="button" class="btn-footer-tool" id="adminBtnExport">Export JSON</button>
+          <button type="button" class="btn-footer-tool" id="adminBtnReset">Reset Demo Data</button>
+        </div>
+      </div>
+      <div class="footer-bottom" style="background:transparent; padding:1rem 0;">
+        &copy; 2026 Rendang Daging 3 Tungku • Panel Terpadu CRM – SCM – ERP.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin-scm.js"></script>
+  <script src="js/admin-erp.js"></script>
+</body>
+</html>
