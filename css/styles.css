@@ -1529,6 +1529,23 @@ html {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.channel-btn-shopee {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: #EE4D2D;
+  border-color: rgba(238, 77, 45, 0.35);
+  background-color: #FFF6F4;
+  text-decoration: none;
+}
+
+.channel-btn-shopee:hover {
+  background-color: #EE4D2D;
+  border-color: #EE4D2D;
+  color: var(--white);
+}
+
 .ssl-notice {
   display: flex;
   align-items: center;

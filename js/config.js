@@ -20,7 +20,7 @@
       instagram: "@rendangdaging3tungku",
       tiktok: "@rendang3tungku",
       shopeeStoreName: "Rendang Daging 3 Tungku",
-      shopeeUrl: "https://shopee.co.id/rendangdaging3tungku",
+      shopeeUrl: "https://shopee.co.id/3tungku",
       shopeeRating: "5.0",
       cookingOverheadPerBatch: 45000 // Gas/kayu bakar, listrik vakum, tenaga masak per batch
     },
