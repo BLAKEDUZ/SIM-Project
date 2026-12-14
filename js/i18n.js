@@ -48,12 +48,15 @@
 
       // Index Story
       "story.heading": "Tentang Kami",
-      "story.p1": "<strong>Rendang Daging 3 Tungku</strong> menghadirkan cita rasa rendang Minangkabau otentik dalam kemasan pouch vakum higienis siap saji. Setiap porsi diolah menggunakan daging sapi segar, paru pilihan, santan kelapa tua murni, dan racikan rempah Nusantara tanpa bahan pengawet.",
-      "story.p2": "Untuk memastikan pelayanan cepat dan stok selalu akurat, seluruh pemesanan dari WhatsApp, toko resmi <strong>Shopee</strong>, maupun website langsung terhubung dengan dapur produksi (SCM), kurir ber-shareloc, serta kas &amp; HPP otomatis (ERP).",
-      "story.metricHours": "8 Jam",
-      "story.metricHoursLabel": "Proses masak lambat di 3 tungku tradisional",
-      "story.metricStockLabel": "Total pouch siap kirim hari ini (SCM)",
-      "story.metricRatingLabel": "Penilaian pelanggan Shopee Official",
+      "story.p1": "<strong>Rendang Daging 3 Tungku</strong> lahir dari kecintaan terhadap warisan kuliner Minangkabau yang otentik. Kami menjaga resep turun-temurun dengan memasak daging sapi has dalam dan paru pilihan secara perlahan selama 8 jam di atas tiga tungku agar panas merata sempurna.",
+      "story.p2": "Setiap batch hanya menggunakan perasan santan kelapa tua murni serta rempah segar Nusantara seperti lengkuas, serai, daun kunyit, dan cabai pilihan—tanpa MSG berlebih dan tanpa bahan pengawet kimia.",
+      "story.p3": "Setelah matang menjadi rendang hitam kering beraroma asap khas, hidangan langsung dikemas menggunakan <strong>pouch vakum higienis</strong> sehingga aman disimpan di suhu ruang dan praktis dinikmati kapan saja bersama keluarga.",
+      "story.fact1Title": "Filosofi \"Tungku Tigo Sajarangan\"",
+      "story.fact1Desc": "Dalam budaya Minangkabau, tiga tungku melambangkan keseimbangan dan kesabaran: api kecil yang stabil mengubah santan dan rempah menjadi rendang yang tahan lama secara alami.",
+      "story.fact2Title": "Tahapan Gulai → Kalio → Rendang",
+      "story.fact2Desc": "Masakan Padang sejati melewati tiga fase: gulai berkuah, kalio berwarna cokelat keemasan, hingga rendang kering berwarna gelap ketika minyak kelapa keluar dan meresap ke serat daging.",
+      "story.fact3Title": "Diakui Dunia & Pengawet Alami",
+      "story.fact3Desc": "Rendang kerap dinobatkan sebagai salah satu hidangan terlezat di dunia. Kandungan antimikroba dari bawang, jahe, lengkuas, dan kunyit membuat rendang awet alami tanpa pengawet.",
 
       // Index Menu
       "menu.heading": "Menu Andalan",
@@ -331,12 +334,15 @@
 
       // Index Story
       "story.heading": "About Us",
-      "story.p1": "<strong>Rendang Daging 3 Tungku</strong> brings authentic Minangkabau rendang in hygienic, ready-to-eat vacuum pouches. Every batch is crafted from fresh beef, select beef lung, pure aged coconut milk, and traditional Indonesian spices with zero preservatives.",
-      "story.p2": "To guarantee fast service and accurate inventory, all orders from WhatsApp, our official <strong>Shopee</strong> store, and website sync directly with our kitchen production (SCM), GPS-routed couriers, and automated cash &amp; COGS ledger (ERP).",
-      "story.metricHours": "8 Hours",
-      "story.metricHoursLabel": "Slow-cooked over 3 traditional wood hearths",
-      "story.metricStockLabel": "Total pouches ready to ship today (SCM)",
-      "story.metricRatingLabel": "Official Shopee customer rating",
+      "story.p1": "<strong>Rendang Daging 3 Tungku</strong> was born out of a passion for authentic Minangkabau culinary heritage. We honor traditional recipes by slow-cooking tenderloin beef and select beef lung for 8 hours over three hearths for even, gentle heat.",
+      "story.p2": "Every batch uses only freshly pressed aged coconut milk and whole Indonesian spices—galangal, lemongrass, turmeric leaves, and handpicked chilies—with no excess MSG and zero artificial preservatives.",
+      "story.p3": "Once caramelized into rich, dark, aromatic dry rendang, each portion is sealed in a <strong>hygienic vacuum pouch</strong> so it stays shelf-stable at room temperature and ready to enjoy anytime with family.",
+      "story.fact1Title": "The \"Tungku Tigo Sajarangan\" Philosophy",
+      "story.fact1Desc": "In Minangkabau culture, three hearths symbolize balance and patience: steady low heat transforms coconut milk and spices into naturally long-lasting rendang.",
+      "story.fact2Title": "Three Stages: Gulai → Kalio → Rendang",
+      "story.fact2Desc": "Authentic Padang cooking evolves through three stages: rich gulai curry, golden-brown kalio, and finally dark dry rendang as natural coconut oil caramelizes into the meat.",
+      "story.fact3Title": "World-Renowned & Naturally Preserved",
+      "story.fact3Desc": "Frequently ranked among the world's most delicious dishes, rendang stays fresh naturally thanks to antimicrobial compounds in garlic, ginger, galangal, and turmeric.",
 
       // Index Menu
       "menu.heading": "Signature Menu",
