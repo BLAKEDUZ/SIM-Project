@@ -67,10 +67,11 @@
       banner.hidden = true;
     } else {
       banner.hidden = false;
+      var isEn = I18n && I18n.getLang() === "en";
       var parts = [];
       if (lowMats.length > 0) {
         parts.push(
-          "Bahan baku perlu restok: " +
+          (isEn ? "Raw materials to restock: " : "Bahan baku perlu restok: ") +
             lowMats
               .map(function (m) {
                 return m.name + " (" + m.currentStock + " " + m.unit + ")";
@@ -80,15 +81,16 @@
       }
       if (lowProds.length > 0) {
         parts.push(
-          "Produk jadi menipis: " +
+          (isEn ? "Low finished goods: " : "Produk jadi menipis: ") +
             lowProds
               .map(function (p) {
-                return p.name + " (" + p.stockQty + " pouch)";
+                var pName = I18n ? I18n.tProduct(p).name : p.name;
+                return pName + " (" + p.stockQty + " pouch)";
               })
               .join(", ")
         );
       }
-      banner.textContent = "Peringatan Stok SCM — " + parts.join(" | ");
+      banner.textContent = (isEn ? "SCM Stock Alert — " : "Peringatan Stok SCM — ") + parts.join(" | ");
     }
   }
 
