@@ -42,7 +42,7 @@ Sistem manajemen operasional terintegrasi berbasis web untuk **UMKM Rendang Dagi
 - `js/main.js`, `js/order.js`, `js/tracking.js`, `js/admin-scm.js`, `js/admin-erp.js` — Controller UI masing-masing halaman/modul.
 - `schema.sql` — Referensi skema basis data relasional SQLite / Cloudflare D1.
 - `wrangler.json` — Konfigurasi *deploy* Cloudflare Pages.
-- `PROMPT.md` & `docs/checklist-12-28.md` — Dokumentasi arsitektur, aturan integrasi, dan skenario uji.
+- `PROMPT.md`, `docs/checklist-12-28.md`, & `docs/proses-to-be-dan-uji.md` — Dokumentasi arsitektur, rancangan proses *To-Be*, dan tabel uji integrasi.
 
 ## Tech Stack
 
@@ -64,7 +64,7 @@ Aplikasi Rendang Daging 3 Tungku dilengkapi pengalih bahasa instan antara **Baha
 - [x] **Tahap 4:** Modul ERP buku kas otomatis, HPP aktual, fee *Payment Gateway* & laporan laba rugi (`admin.html`).
 - [x] **Tahap 5:** Halaman *tracking* pelanggan & pengujian integrasi menyeluruh (`tracking.html`).
 - [x] **Tahap 6:** Dukungan dwibahasa **Indonesia / Inggris (`ID | EN`)** (`js/i18n.js`) dan kelengkapan aset gambar produk.
-- [x] **Tahap 7:** Penyempurnaan UX (*Copy Order Code* 1-klik di invoice), terjemahan penuh panel SCM/ERP/CRM, serta dokumentasi proyek.
+- [x] **Tahap 7:** Penyempurnaan UX (*Copy Order Code* 1-klik di invoice), ekspor buku kas ERP ke **CSV**, terjemahan penuh panel SCM/ERP/CRM, serta dokumentasi proses *To-Be* & uji integrasi.
 
 ## Tim Pengembang
 
