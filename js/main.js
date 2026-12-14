@@ -7,6 +7,7 @@
   var Config = window.R3TConfig;
   var Utils = window.R3TUtils;
   var Store = window.R3TStore;
+  var I18n = window.R3Ti18n;
 
   function setupNavigation() {
     var toggle = document.getElementById("navToggle");
@@ -63,14 +64,11 @@
     }
 
     if (statusText) {
-      statusText.textContent =
-        "Sinkron aktif: " +
-        state.orders.length +
-        " order • " +
-        state.customers.length +
-        " pelanggan • " +
-        totalPouch +
-        " stok siap kirim";
+      statusText.textContent = I18n.t("menu.syncStatus", {
+        orders: state.orders.length,
+        customers: state.customers.length,
+        stock: totalPouch
+      });
     }
 
     if (!menuGrid) return;
@@ -80,35 +78,36 @@
         return p.isActive !== false;
       })
       .map(function (product) {
+        var localized = I18n.tProduct(product);
         var stockPillClass = "pill-stock-ok";
-        var stockLabel = "Tersedia " + product.stockQty + " pouch";
+        var stockLabel = I18n.t("menu.available", { qty: product.stockQty });
         if (product.stockQty <= 0) {
           stockPillClass = "pill-stock-empty";
-          stockLabel = "Habis • Jadwal Batch";
+          stockLabel = I18n.t("menu.outOfStock");
         } else if (product.stockQty <= product.minStock) {
           stockPillClass = "pill-stock-low";
-          stockLabel = "Sisa " + product.stockQty + " pouch";
+          stockLabel = I18n.t("menu.lowStock", { qty: product.stockQty });
         }
 
         return (
           '<article class="product-card">' +
             '<div class="product-media">' +
-              '<img src="' + Utils.escapeHtml(product.imagePath) + '" alt="' + Utils.escapeHtml(product.name) + '" loading="lazy">' +
+              '<img src="' + Utils.escapeHtml(product.imagePath) + '" alt="' + Utils.escapeHtml(localized.name) + '" loading="lazy">' +
               '<div class="product-badge-row">' +
                 '<span class="pill ' + stockPillClass + '">' + Utils.escapeHtml(stockLabel) + "</span>" +
                 '<span class="pill pill-shopee">★ ' + Utils.escapeHtml(String(product.shopeeRating || "5.0")) + " Shopee</span>" +
               "</div>" +
             "</div>" +
             '<div class="product-body">' +
-              '<h3 class="product-title">' + Utils.escapeHtml(product.name) + "</h3>" +
-              '<p class="product-desc">' + Utils.escapeHtml(product.description) + "</p>" +
+              '<h3 class="product-title">' + Utils.escapeHtml(localized.name) + "</h3>" +
+              '<p class="product-desc">' + Utils.escapeHtml(localized.description) + "</p>" +
               '<div class="product-price-row">' +
                 '<span class="product-price tnum">' + Utils.escapeHtml(Utils.formatRupiah(product.sellingPrice)) + "</span>" +
                 '<span class="product-weight">/ ' + Utils.escapeHtml(String(product.weightGrams)) + "g</span>" +
               "</div>" +
               '<div class="product-actions">' +
                 '<a href="order.html?sku=' + encodeURIComponent(product.sku) + '" class="btn btn-maroon btn-sm">' +
-                  (product.stockQty > 0 ? "Pesan Menu Ini" : "Cek Jadwal Masak") +
+                  (product.stockQty > 0 ? I18n.t("menu.orderBtn") : I18n.t("menu.scheduleBtn")) +
                 "</a>" +
               "</div>" +
             "</div>" +
@@ -235,5 +234,8 @@
 
     renderMenuAndMetrics(Store.getState());
     Store.subscribe(renderMenuAndMetrics);
+    I18n.onChange(function () {
+      renderMenuAndMetrics(Store.getState());
+    });
   });
 })();

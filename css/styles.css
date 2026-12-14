@@ -183,6 +183,45 @@ textarea {
   background-color: var(--gold-400);
 }
 
+.nav-lang-item {
+  display: flex;
+  align-items: center;
+  margin-left: 0.35rem;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-btn:hover {
+  color: var(--white);
+}
+
+.lang-btn.active {
+  background-color: var(--gold-500);
+  color: #241506;
+}
+
 .nav-toggle {
   display: none;
   background: transparent;
@@ -890,6 +929,12 @@ textarea {
   .nav-links a.nav-cta {
     margin-left: 0;
     text-align: center;
+  }
+
+  .nav-lang-item {
+    margin-left: 0;
+    margin-top: 0.35rem;
+    justify-content: center;
   }
 
   .story-metrics {
