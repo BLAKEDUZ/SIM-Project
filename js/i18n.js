@@ -151,6 +151,7 @@
       "order.total": "Total Tagihan",
       "order.paymentLabel": "Metode Payment Gateway",
       "order.feeHint": "Biaya layanan gateway dicatat otomatis ke buku kas ERP.",
+      "order.gatewayFeeHint": "Provider: {provider} • Estimasi fee transaksi {fee} (bersih masuk kas ERP: {net}).",
       "order.markPaidLabel": "Langsung tandai lunas (untuk order WA/Shopee yang sudah terbayar)",
       "order.submitOrderBtn": "Buat Pesanan & Terbitkan Invoice",
       "order.invTitle": "Invoice Payment Gateway",
@@ -412,6 +413,7 @@
       "order.total": "Total Amount",
       "order.paymentLabel": "Payment Gateway Method",
       "order.feeHint": "Gateway service fees are automatically recorded in the ERP cashbook.",
+      "order.gatewayFeeHint": "Provider: {provider} • Est. transaction fee {fee} (net to ERP cashbook: {net}).",
       "order.markPaidLabel": "Mark as paid immediately (for pre-paid WA/Shopee orders)",
       "order.submitOrderBtn": "Place Order & Issue Invoice",
       "order.invTitle": "Payment Gateway Invoice",
@@ -600,7 +602,9 @@
 
   var SLOT_EN = {
     "Batch Pagi (06:00 - 14:00 WIB)": "Morning Batch (06:00 - 14:00 WIB)",
+    "Batch Siang (10:00 - 18:00 WIB)": "Midday Batch (10:00 - 18:00 WIB)",
     "Batch Sore (14:00 - 22:00 WIB)": "Afternoon Batch (14:00 - 22:00 WIB)",
+    "Stok Siap Kirim (Vakum)": "Ready Stock (Vacuum Pouch)",
     "Ready Stock Pouch Vakum": "Ready Stock (Vacuum Pouch)"
   };
 

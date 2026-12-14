@@ -194,14 +194,11 @@
     totalEl.textContent = Utils.formatRupiah(total);
 
     if (gw && feeHint) {
-      feeHint.textContent =
-        "Provider: " +
-        gw.provider +
-        " • Estimasi fee transaksi " +
-        Utils.formatRupiah(fee) +
-        " (bersih masuk kas ERP: " +
-        Utils.formatRupiah(Math.max(0, total - fee)) +
-        ").";
+      feeHint.textContent = I18n.t("order.gatewayFeeHint", {
+        provider: gw.provider,
+        fee: Utils.formatRupiah(fee),
+        net: Utils.formatRupiah(Math.max(0, total - fee))
+      });
     }
   }
 
