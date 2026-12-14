@@ -558,6 +558,19 @@
       renderInvoiceBox(Store.getState(), activeInvoiceOrderId);
       document.getElementById("gatewayInvoiceBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+
+    var copyBtn = document.getElementById("btnCopyOrderCode");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var code = document.getElementById("invOrderCode").textContent.trim();
+        if (!code || code === "-") return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            Utils.showToast(I18n.t("order.copyCodeOk", { code: code }), "ok");
+          });
+        }
+      });
+    }
   }
 
   function renderAll(state) {

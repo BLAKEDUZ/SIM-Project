@@ -215,7 +215,10 @@
                 <span class="pill" id="invStatusPill" data-i18n="order.invWaiting">Menunggu Bayar</span>
               </div>
               <div style="font-size:0.84rem; color:var(--ink-700); margin-top:0.55rem;">
-                <div><span data-i18n="order.invCode">Kode Order:</span> <strong class="tnum" id="invOrderCode">-</strong></div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+                  <span><span data-i18n="order.invCode">Kode Order:</span> <strong class="tnum" id="invOrderCode">-</strong></span>
+                  <button type="button" id="btnCopyOrderCode" class="btn btn-ghost btn-sm" style="padding:0.15rem 0.5rem; font-size:0.74rem;" data-i18n="order.copyCodeBtn">Salin Kode</button>
+                </div>
                 <div><span data-i18n="order.invRef">Ref Gateway:</span> <strong class="tnum" id="invGatewayRef">-</strong> (<span id="invProvider">-</span>)</div>
                 <div><span data-i18n="order.invAmount">Nominal Tagihan:</span> <strong class="tnum" id="invTotalAmount">-</strong></div>
               </div>
