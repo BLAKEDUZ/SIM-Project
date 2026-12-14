@@ -35,15 +35,48 @@
 
     var pgSelect = document.getElementById("paymentMethod");
     var cardsList = document.getElementById("paymentCardsList");
-    var badgeMap = {
-      qris: "QRIS",
-      va_bca: "BCA VA",
-      va_bri: "BRIVA",
-      va_mandiri: "MANDIRI VA",
-      ewallet_ovo: "E-WALLET",
-      shopee_pay: "SHOPEEPAY",
-      transfer_manual: "BANK",
-      cod: "COD"
+    var logoMap = {
+      qris:
+        '<span class="pg-brand pg-brand-qris">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+            '<path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm2-2h2v2h-2v-2zm2 2h2v4h-4v-2h2v-2zm-4 2h2v2h-2v-2z"/>' +
+          "</svg><span>QRIS</span>" +
+        "</span>",
+      va_bca:
+        '<span class="pg-brand pg-brand-bca">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M8 10v11M16 10v11M20 10v11"/></svg>' +
+          "<span>BCA</span>" +
+        "</span>",
+      va_bri:
+        '<span class="pg-brand pg-brand-bri">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M8 10v11M16 10v11M20 10v11"/></svg>' +
+          "<span>BRI</span>" +
+        "</span>",
+      va_mandiri:
+        '<span class="pg-brand pg-brand-mandiri">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M8 10v11M16 10v11M20 10v11"/></svg>' +
+          "<span>mandiri</span>" +
+        "</span>",
+      ewallet_ovo:
+        '<span class="pg-brand pg-brand-ewallet">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h4"/></svg>' +
+          "<span>OVO • DANA</span>" +
+        "</span>",
+      shopee_pay:
+        '<span class="pg-brand pg-brand-shopee">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-4 1.8-4 4H5.5L4 20.2C3.9 21.2 4.7 22 5.7 22h12.6c1 0 1.8-.8 1.7-1.8L18.5 6H16c0-2.2-1.8-4-4-4zm0 1.8c1.2 0 2.2 1 2.2 2.2H9.8c0-1.2 1-2.2 2.2-2.2z"/></svg>' +
+          "<span>ShopeePay</span>" +
+        "</span>",
+      transfer_manual:
+        '<span class="pg-brand pg-brand-bank">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>' +
+          "<span>BANK</span>" +
+        "</span>",
+      cod:
+        '<span class="pg-brand pg-brand-cod">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>' +
+          "<span>COD</span>" +
+        "</span>"
     };
 
     if (pgSelect) {
@@ -69,7 +102,7 @@
                   '<span class="payment-card-title">' + Utils.escapeHtml(label) + "</span>" +
                   '<span class="payment-card-sub">' + Utils.escapeHtml(gw.provider) + "</span>" +
                 "</span>" +
-                '<span class="payment-card-badge">' + Utils.escapeHtml(badgeMap[code] || "PAY") + "</span>" +
+                (logoMap[code] || '<span class="pg-brand">PAY</span>') +
               "</button>"
             );
           })

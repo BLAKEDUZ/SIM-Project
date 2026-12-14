@@ -1546,6 +1546,89 @@ html {
   color: var(--white);
 }
 
+.channel-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.channel-btn-wa:not(.active) {
+  color: #15803D;
+  border-color: rgba(22, 163, 74, 0.35);
+  background-color: #F0FDF4;
+}
+
+.channel-btn-wa:hover,
+.channel-btn-wa.active {
+  background-color: #16A34A;
+  border-color: #16A34A;
+  color: var(--white);
+}
+
+.pg-brand {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 0.28rem 0.58rem;
+  border-radius: 5px;
+  border: 1px solid #E5E7EB;
+  background-color: #F9FAFB;
+  color: var(--ink-900);
+}
+
+.pg-brand-qris {
+  background-color: #111827;
+  border-color: #111827;
+  color: #FFFFFF;
+}
+
+.pg-brand-bca {
+  background-color: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #00529C;
+}
+
+.pg-brand-bri {
+  background-color: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #003D79;
+}
+
+.pg-brand-mandiri {
+  background-color: #FEFCE8;
+  border-color: #FDE047;
+  color: #003D79;
+}
+
+.pg-brand-ewallet {
+  background-color: #F5F3FF;
+  border-color: #DDD6FE;
+  color: #4C3494;
+}
+
+.pg-brand-shopee {
+  background-color: #FFF7ED;
+  border-color: #FED7AA;
+  color: #EE4D2D;
+}
+
+.pg-brand-bank {
+  background-color: #F3F4F6;
+  border-color: #D1D5DB;
+  color: #374151;
+}
+
+.pg-brand-cod {
+  background-color: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #047857;
+}
+
 .ssl-notice {
   display: flex;
   align-items: center;
