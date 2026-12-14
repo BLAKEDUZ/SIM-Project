@@ -7,6 +7,7 @@
   var Config = window.R3TConfig;
   var Utils = window.R3TUtils;
   var Store = window.R3TStore;
+  var I18n = window.R3Ti18n;
 
   function setupNavigationAndTabs() {
     var toggle = document.getElementById("navToggle");
@@ -36,17 +37,23 @@
   function renderKpisAndAlerts(state) {
     var summary = Store.getDashboardSummary();
     document.getElementById("kpiTotalOrders").textContent = summary.totalOrders;
-    document.getElementById("kpiShopeeSub").textContent = summary.shopeeOrders + " order Shopee • " + summary.paidOrders + " lunas";
+    document.getElementById("kpiShopeeSub").textContent = I18n.t("admin.kpiOrdersSub", {
+      shopee: summary.shopeeOrders,
+      paid: summary.paidOrders
+    });
     document.getElementById("kpiActiveDeliveries").textContent = summary.activeDeliveries;
 
     var totalAlerts = summary.lowStockMaterialsCount + summary.lowStockProductsCount;
     document.getElementById("kpiLowStock").textContent = totalAlerts;
-    document.getElementById("kpiLowStockSub").textContent =
-      summary.lowStockMaterialsCount + " bahan baku • " + summary.lowStockProductsCount + " produk jadi";
+    document.getElementById("kpiLowStockSub").textContent = I18n.t("admin.kpiStockSub", {
+      mats: summary.lowStockMaterialsCount,
+      prods: summary.lowStockProductsCount
+    });
 
     document.getElementById("kpiNetCash").textContent = Utils.formatRupiah(summary.netCashBalance);
-    document.getElementById("kpiGrossProfitSub").textContent =
-      "Laba kotor estimasi: " + Utils.formatRupiah(summary.grossProfitFromSales);
+    document.getElementById("kpiGrossProfitSub").textContent = I18n.t("admin.kpiCashSub", {
+      profit: Utils.formatRupiah(summary.grossProfitFromSales)
+    });
 
     var banner = document.getElementById("lowStockAlertBanner");
     var lowMats = state.rawMaterials.filter(function (m) {
@@ -421,5 +428,8 @@
     setupScmEvents();
     renderAllScm(Store.getState());
     Store.subscribe(renderAllScm);
+    I18n.onChange(function () {
+      renderAllScm(Store.getState());
+    });
   });
 })();

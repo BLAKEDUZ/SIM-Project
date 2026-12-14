@@ -7,6 +7,7 @@
   var Config = window.R3TConfig;
   var Utils = window.R3TUtils;
   var Store = window.R3TStore;
+  var I18n = window.R3Ti18n;
 
   var selectedChannel = "web";
   var cartQuantities = {};
@@ -25,19 +26,23 @@
   function populateSelectOptions() {
     var slotSelect = document.getElementById("cookingSlot");
     if (slotSelect) {
+      var prevSlot = slotSelect.value;
       slotSelect.innerHTML = Config.COOKING_SLOTS.map(function (slot) {
-        return '<option value="' + Utils.escapeHtml(slot) + '">' + Utils.escapeHtml(slot) + "</option>";
+        return '<option value="' + Utils.escapeHtml(slot) + '">' + Utils.escapeHtml(I18n.tSlot(slot)) + "</option>";
       }).join("");
+      if (prevSlot) slotSelect.value = prevSlot;
     }
 
     var pgSelect = document.getElementById("paymentMethod");
     if (pgSelect) {
+      var prevPg = pgSelect.value;
       pgSelect.innerHTML = Object.keys(Config.PAYMENT_GATEWAYS)
         .map(function (code) {
           var gw = Config.PAYMENT_GATEWAYS[code];
-          return '<option value="' + Utils.escapeHtml(code) + '">' + Utils.escapeHtml(gw.label) + "</option>";
+          return '<option value="' + Utils.escapeHtml(code) + '">' + Utils.escapeHtml(I18n.tPaymentLabel(code, gw.label)) + "</option>";
         })
         .join("");
+      if (prevPg) pgSelect.value = prevPg;
     }
   }
 
@@ -117,13 +122,14 @@
         }
         var unitPrice = selectedChannel === "shopee" ? product.shopeePrice : product.sellingPrice;
         var outOfStock = product.stockQty <= 0;
-        var stockText = outOfStock ? "Habis" : "Stok: " + product.stockQty + " pouch";
+        var stockText = outOfStock ? I18n.t("order.stockOut") : I18n.t("order.stockCount", { qty: product.stockQty });
+        var localized = I18n.tProduct(product);
 
         return (
           '<div class="order-product-row">' +
-            '<img src="' + Utils.escapeHtml(product.imagePath) + '" alt="' + Utils.escapeHtml(product.name) + '">' +
+            '<img src="' + Utils.escapeHtml(product.imagePath) + '" alt="' + Utils.escapeHtml(localized.name) + '">' +
             "<div>" +
-              '<div style="font-weight:700; color:var(--ink-900); font-size:0.93rem;">' + Utils.escapeHtml(product.name) + "</div>" +
+              '<div style="font-weight:700; color:var(--ink-900); font-size:0.93rem;">' + Utils.escapeHtml(localized.name) + "</div>" +
               '<div style="font-size:0.8rem; color:var(--ink-500);">' +
                 '<span class="tnum" style="font-weight:700; color:var(--maroon-700);">' + Utils.escapeHtml(Utils.formatRupiah(unitPrice)) + "</span>" +
                 " &bull; SKU: " + Utils.escapeHtml(product.sku) +
@@ -165,7 +171,7 @@
         subtotal += lineTotal;
         lines.push(
           '<div class="summary-line"><span>' +
-            Utils.escapeHtml(p.name) +
+            Utils.escapeHtml(I18n.tProduct(p).name) +
             " x" +
             qty +
             '</span><span class="tnum">' +
@@ -175,7 +181,7 @@
       }
     });
 
-    itemsBox.innerHTML = lines.length > 0 ? lines.join("") : "Belum ada menu dipilih.";
+    itemsBox.innerHTML = lines.length > 0 ? lines.join("") : Utils.escapeHtml(I18n.t("order.noItems"));
 
     var shipping = lines.length > 0 ? getShippingCost() : 0;
     var total = subtotal + shipping;
@@ -188,14 +194,11 @@
     totalEl.textContent = Utils.formatRupiah(total);
 
     if (gw && feeHint) {
-      feeHint.textContent =
-        "Provider: " +
-        gw.provider +
-        " • Estimasi fee transaksi " +
-        Utils.formatRupiah(fee) +
-        " (bersih masuk kas ERP: " +
-        Utils.formatRupiah(Math.max(0, total - fee)) +
-        ").";
+      feeHint.textContent = I18n.t("order.gatewayFeeHint", {
+        provider: gw.provider,
+        fee: Utils.formatRupiah(fee),
+        net: Utils.formatRupiah(Math.max(0, total - fee))
+      });
     }
   }
 
@@ -320,9 +323,9 @@
       var ch = Config.CHANNELS[order.channel] || { label: order.channel, badgeClass: "pill-gold" };
       var payPill =
         order.paymentStatus === "paid"
-          ? '<span class="pill pill-stock-ok">Lunas</span>'
+          ? '<span class="pill pill-stock-ok">' + Utils.escapeHtml(I18n.t("order.invPaid")) + "</span>"
           : order.paymentStatus === "refunded"
-          ? '<span class="pill pill-stock-empty">Refund</span>'
+          ? '<span class="pill pill-stock-empty">' + Utils.escapeHtml(I18n.t("order.invRefunded")) + "</span>"
           : '<span class="pill pill-stock-low">Pending</span>';
 
       var shopeeTag = order.shopeeOrderId
@@ -330,19 +333,19 @@
         : "";
 
       var mapsAction = order.mapsUrl
-        ? '<a href="' + Utils.escapeHtml(Utils.formatMapsHref(order.mapsUrl, order.deliveryAddress)) + '" target="_blank" rel="noopener noreferrer" style="color:var(--maps-blue); font-size:0.77rem; font-weight:700;">Buka Shareloc</a>'
+        ? '<a href="' + Utils.escapeHtml(Utils.formatMapsHref(order.mapsUrl, order.deliveryAddress)) + '" target="_blank" rel="noopener noreferrer" style="color:var(--maps-blue); font-size:0.77rem; font-weight:700;">Shareloc Maps</a>'
         : "";
 
       return (
         "<tr>" +
           '<td><strong class="tnum">' + Utils.escapeHtml(order.orderCode) + '</strong><div style="font-size:0.75rem; color:var(--ink-500);">' + Utils.escapeHtml(Utils.formatDateTimeID(order.createdAt)) + "</div></td>" +
-          '<td><span class="pill ' + ch.badgeClass + '">' + Utils.escapeHtml(ch.label) + "</span>" + shopeeTag + "</td>" +
+          '<td><span class="pill ' + ch.badgeClass + '">' + Utils.escapeHtml(I18n.tChannel(order.channel)) + "</span>" + shopeeTag + "</td>" +
           "<td><strong>" + Utils.escapeHtml(order.customerName) + '</strong><div style="font-size:0.78rem; color:var(--ink-500);">' + Utils.escapeHtml(order.customerPhone) + "</div>" + mapsAction + "</td>" +
           '<td><strong class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(order.totalAmount)) + '</strong><div style="font-size:0.76rem; color:var(--ink-500);">' + Utils.escapeHtml(order.paymentGatewayProvider) + "</div>" + payPill + "</td>" +
-          '<td><span style="font-weight:700; font-size:0.82rem;">' + Utils.escapeHtml(Config.ORDER_STATUS_LABELS[order.orderStatus] || order.orderStatus) + "</span></td>" +
+          '<td><span style="font-weight:700; font-size:0.82rem;">' + Utils.escapeHtml(I18n.tStatus(order.orderStatus)) + "</span></td>" +
           '<td><div style="display:flex; flex-wrap:wrap; gap:0.35rem;">' +
             '<button type="button" class="btn btn-ghost btn-sm" data-view-inv="' + Utils.escapeHtml(order.id) + '">Invoice</button>' +
-            '<a href="tracking.html?code=' + encodeURIComponent(order.orderCode) + '" class="btn btn-maroon btn-sm">Lacak</a>' +
+            '<a href="tracking.html?code=' + encodeURIComponent(order.orderCode) + '" class="btn btn-maroon btn-sm">' + Utils.escapeHtml(I18n.t("order.trackLink")) + "</a>" +
           "</div></td>" +
         "</tr>"
       );
@@ -575,5 +578,9 @@
     updateMapsPreview();
     renderAll(initialState);
     Store.subscribe(renderAll);
+    I18n.onChange(function () {
+      populateSelectOptions();
+      renderAll(Store.getState());
+    });
   });
 })();

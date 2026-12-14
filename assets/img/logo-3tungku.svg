@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Logo Rendang Daging 3 Tungku">
+  <defs>
+    <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2D98D"/>
+      <stop offset="50%" stop-color="#C99A3B"/>
+      <stop offset="100%" stop-color="#9A7020"/>
+    </linearGradient>
+    <path id="topArc" d="M 22,60 A 38,38 0 1,1 98,60"/>
+    <path id="botArc" d="M 96,65 A 37,37 0 0,1 24,65"/>
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="#4B0D10" stroke="url(#goldRing)" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="49" fill="none" stroke="#D9B45A" stroke-width="1" stroke-opacity="0.65"/>
+  <!-- Rumah Gadang / 3 Tungku Silhouette -->
+  <path d="M36 53 C44 48, 52 38, 60 31 C68 38, 76 48, 84 53 L79 56 C73 50, 66 43, 60 37 C54 43, 47 50, 41 56 Z" fill="#F2D98D"/>
+  <!-- 3 Tungku Stones & Flame -->
+  <circle cx="48" cy="68" r="5" fill="#D9B45A"/>
+  <circle cx="60" cy="70" r="5.5" fill="#F2D98D"/>
+  <circle cx="72" cy="68" r="5" fill="#D9B45A"/>
+  <path d="M60 44 C64 51, 67 56, 65 61 C63 64, 57 64, 55 61 C53 56, 56 51, 60 44 Z" fill="#E87A24"/>
+  <path d="M60 50 C62 54, 63 57, 62 60 C61 61.5, 59 61.5, 58 60 C57 57, 58 54, 60 50 Z" fill="#F9E076"/>
+  <text font-family="Georgia, serif" font-size="8.5" font-weight="700" fill="#F2D98D" letter-spacing="1.4">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">3 TUNGKU • MINANG</textPath>
+  </text>
+  <text font-family="sans-serif" font-size="7.5" font-weight="700" fill="#F5E6C4" letter-spacing="2">
+    <textPath href="#botArc" startOffset="50%" text-anchor="middle">HALAL • OTENTIK</textPath>
+  </text>
+</svg>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lacak Pesanan &amp; Pengiriman — Rendang Daging 3 Tungku</title>
+  <title data-i18n="title.tracking">Lacak Pesanan &amp; Pengiriman — Rendang Daging 3 Tungku</title>
   <meta name="description" content="Lacak status pesanan Rendang Daging 3 Tungku secara real-time menggunakan Kode Order, Shopee Order ID, atau Nomor WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,20 +16,20 @@
       <a href="index.html" class="brand-link">
         <img src="assets/img/logo-3tungku.svg" alt="Logo Rendang Daging 3 Tungku" class="brand-logo">
         <span>
-          Rendang 3 Tungku
-          <span class="brand-sub">Pelacakan Pesanan &amp; Kurir</span>
+          <span data-i18n="brand.name">Rendang 3 Tungku</span>
+          <span class="brand-sub" data-i18n="brand.sub.tracking">Pelacakan Pesanan &amp; Kurir</span>
         </span>
       </a>
 
-      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" data-i18n="nav.menu">Menu</button>
 
       <nav aria-label="Navigasi Utama">
         <ul class="nav-links" id="mainNav">
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="index.html#menu-andalan">Menu Spesial</a></li>
-          <li><a href="order.html">Pesan &amp; Bayar</a></li>
-          <li><a href="tracking.html" class="active">Lacak Pesanan</a></li>
-          <li><a href="admin.html" class="nav-cta">Panel Bisnis</a></li>
+          <li><a href="index.html" data-i18n="nav.home">Beranda</a></li>
+          <li><a href="index.html#menu-andalan" data-i18n="nav.specialMenu">Menu Spesial</a></li>
+          <li><a href="order.html" data-i18n="nav.order">Pesan &amp; Bayar</a></li>
+          <li><a href="tracking.html" class="active" data-i18n="nav.tracking">Lacak Pesanan</a></li>
+          <li><a href="admin.html" class="nav-cta" data-i18n="nav.admin">Panel Bisnis</a></li>
         </ul>
       </nav>
     </div>
@@ -37,8 +37,8 @@
 
   <section class="page-banner" style="background-image: url('assets/img/hero-padang-flatlay.jpg');">
     <div class="page-banner-inner">
-      <h1>Lacak Pesanan Anda</h1>
-      <p>Pantau proses masak 3 Tungku, status Payment Gateway, dan pengantaran kurir secara langsung tanpa menunggu balasan chat.</p>
+      <h1 data-i18n="track.bannerTitle">Lacak Pesanan Anda</h1>
+      <p data-i18n="track.bannerSub">Pantau proses masak 3 Tungku, status Payment Gateway, dan pengantaran kurir secara langsung tanpa menunggu balasan chat.</p>
     </div>
   </section>
 
@@ -47,16 +47,16 @@
       <!-- Pencarian Order -->
       <section class="panel-card" style="margin-bottom: 1.6rem;">
         <div class="panel-card-header">
-          <h2 class="panel-card-title">Cari Berdasarkan Kode Order, Shopee Order ID, atau Nomor WA</h2>
+          <h2 class="panel-card-title" data-i18n="track.searchTitle">Cari Berdasarkan Kode Order, Shopee Order ID, atau Nomor WA</h2>
         </div>
 
         <form id="trackingSearchForm" style="display:flex; flex-wrap:wrap; gap:0.75rem;" novalidate>
-          <input type="text" id="trackingQuery" class="input" style="flex:1; min-width:240px;" placeholder="Contoh: R3T-20261212-002 atau 2612118K9M2P1Q atau 081298874455" required>
-          <button type="submit" class="btn btn-maroon">Lacak Sekarang</button>
+          <input type="text" id="trackingQuery" class="input" style="flex:1; min-width:240px;" placeholder="Contoh: R3T-20261212-002 atau 2612118K9M2P1Q atau 081298874455" data-i18n-placeholder="track.searchPlaceholder" required>
+          <button type="submit" class="btn btn-maroon" data-i18n="track.searchBtn">Lacak Sekarang</button>
         </form>
 
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; margin-top:0.85rem; font-size:0.8rem; color:var(--ink-500);">
-          <span>Contoh cepat:</span>
+          <span data-i18n="track.quickExamples">Contoh cepat:</span>
           <button type="button" class="btn btn-ghost btn-sm" data-quick-track="2612118K9M2P1Q">Shopee #2612118K9M2P1Q</button>
           <button type="button" class="btn btn-ghost btn-sm" data-quick-track="R3T-20261212-002">WA R3T-20261212-002</button>
           <button type="button" class="btn btn-ghost btn-sm" data-quick-track="R3T-20261213-003">Web R3T-20261213-003</button>
@@ -72,13 +72,14 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="background:transparent; padding:1.25rem 0;">
+      <div class="footer-bottom" style="background:transparent; padding:1.25rem 0;" data-i18n="track.footer">
         &copy; 2026 Rendang Daging 3 Tungku • Pelacakan Terintegrasi CRM &amp; SCM.
       </div>
     </div>
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/seed.js"></script>
   <script src="js/store.js"></script>

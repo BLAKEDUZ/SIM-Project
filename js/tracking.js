@@ -7,6 +7,7 @@
   var Config = window.R3TConfig;
   var Utils = window.R3TUtils;
   var Store = window.R3TStore;
+  var I18n = window.R3Ti18n;
 
   var currentQuery = "";
 
@@ -41,7 +42,7 @@
     if (!currentQuery) {
       root.innerHTML =
         '<div class="panel-card" style="text-align:center; color:var(--ink-500);">' +
-          "Masukkan Kode Order, Shopee Order ID, atau Nomor WhatsApp Anda di atas untuk melihat status produksi &amp; pengiriman." +
+          I18n.t("track.emptyPrompt") +
         "</div>";
       return;
     }
@@ -50,9 +51,8 @@
     if (matches.length === 0) {
       root.innerHTML =
         '<div class="panel-card">' +
-          '<div class="alert-banner alert-warn" style="margin-bottom:0;">Pesanan dengan kata kunci <strong>' +
-            Utils.escapeHtml(currentQuery) +
-            "</strong> tidak ditemukan. Periksa kembali kode order atau Shopee Order ID Anda." +
+          '<div class="alert-banner alert-warn" style="margin-bottom:0;">' +
+            I18n.t("track.notFound", { query: Utils.escapeHtml(currentQuery) }) +
           "</div>" +
         "</div>";
       return;
@@ -64,18 +64,21 @@
           return d.orderId === order.id;
         });
         var ch = Config.CHANNELS[order.channel] || { label: order.channel, badgeClass: "pill-gold" };
+        var chLabel = I18n.tChannel(order.channel);
         var payBadge =
           order.paymentStatus === "paid"
-            ? '<span class="pill pill-stock-ok">Lunas (' + Utils.escapeHtml(order.paymentGatewayProvider) + ")</span>"
+            ? '<span class="pill pill-stock-ok">' + Utils.escapeHtml(I18n.t("track.paid", { provider: order.paymentGatewayProvider })) + "</span>"
             : order.paymentStatus === "refunded"
-            ? '<span class="pill pill-stock-empty">Refund</span>'
-            : '<span class="pill pill-stock-low">Menunggu Pembayaran</span>';
+            ? '<span class="pill pill-stock-empty">' + Utils.escapeHtml(I18n.t("track.refunded")) + "</span>"
+            : '<span class="pill pill-stock-low">' + Utils.escapeHtml(I18n.t("track.pendingPay")) + "</span>";
 
         var itemRows = order.items
           .map(function (it) {
+            var matchedProd = state.products.find(function (p) { return p.id === it.productId || p.name === it.productName; });
+            var itemName = matchedProd ? I18n.tProduct(matchedProd).name : it.productName;
             return (
               '<div class="summary-line"><span>' +
-                Utils.escapeHtml(it.productName) +
+                Utils.escapeHtml(itemName) +
                 " x" +
                 it.qty +
                 '</span><strong class="tnum">' +
@@ -92,7 +95,7 @@
             return (
               '<li class="timeline-item">' +
                 '<div style="font-weight:700; font-size:0.9rem; color:var(--maroon-700);">' +
-                  Utils.escapeHtml(Config.ORDER_STATUS_LABELS[lg.status] || lg.status) +
+                  Utils.escapeHtml(I18n.tStatus(lg.status)) +
                 "</div>" +
                 '<div style="font-size:0.84rem; color:var(--ink-700);">' + Utils.escapeHtml(lg.note) + "</div>" +
                 '<div style="font-size:0.75rem; color:var(--ink-500);">' +
@@ -113,37 +116,37 @@
               "<div>" +
                 '<h2 class="panel-card-title tnum" style="margin-bottom:0.25rem;">' + Utils.escapeHtml(order.orderCode) + "</h2>" +
                 '<div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">' +
-                  '<span class="pill ' + ch.badgeClass + '">' + Utils.escapeHtml(ch.label) + "</span>" +
+                  '<span class="pill ' + ch.badgeClass + '">' + Utils.escapeHtml(chLabel) + "</span>" +
                   (order.shopeeOrderId ? '<span class="pill pill-shopee">Shopee #' + Utils.escapeHtml(order.shopeeOrderId) + "</span>" : "") +
                   payBadge +
                 "</div>" +
               "</div>" +
               '<div style="text-align:right;">' +
-                '<div style="font-size:0.78rem; color:var(--ink-500);">Status Terkini</div>' +
+                '<div style="font-size:0.78rem; color:var(--ink-500);">' + Utils.escapeHtml(I18n.t("track.currentStatus")) + "</div>" +
                 '<strong style="color:var(--maroon-700); font-size:1.05rem;">' +
-                  Utils.escapeHtml(Config.ORDER_STATUS_LABELS[order.orderStatus] || order.orderStatus) +
+                  Utils.escapeHtml(I18n.tStatus(order.orderStatus)) +
                 "</strong>" +
               "</div>" +
             "</div>" +
 
             '<div class="checkout-grid" style="grid-template-columns: 1fr 1fr; gap:1.4rem;">' +
               "<div>" +
-                '<h3 style="margin:0 0 0.65rem; font-size:0.95rem; color:var(--maroon-700);">Rincian Pesanan &amp; Pengiriman</h3>' +
+                '<h3 style="margin:0 0 0.65rem; font-size:0.95rem; color:var(--maroon-700);">' + Utils.escapeHtml(I18n.t("track.detailsTitle")) + "</h3>" +
                 itemRows +
-                '<div class="summary-line"><span>Ongkos Kirim</span><span class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(order.shippingCost)) + "</span></div>" +
-                '<div class="summary-line total" style="font-size:1.02rem; margin-bottom:1rem;"><span>Total</span><span class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(order.totalAmount)) + "</span></div>" +
+                '<div class="summary-line"><span>' + Utils.escapeHtml(I18n.t("track.shipping")) + '</span><span class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(order.shippingCost)) + "</span></div>" +
+                '<div class="summary-line total" style="font-size:1.02rem; margin-bottom:1rem;"><span>' + Utils.escapeHtml(I18n.t("track.total")) + '</span><span class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(order.totalAmount)) + "</span></div>" +
                 '<div style="background:#FDF9F3; border:1px solid var(--border-warm); border-radius:var(--radius-sm); padding:0.9rem; font-size:0.85rem;">' +
-                  '<div><strong>Penerima:</strong> ' + Utils.escapeHtml(order.customerName) + " (" + Utils.escapeHtml(order.customerPhone) + ")</div>" +
-                  '<div style="margin-top:0.25rem;"><strong>Alamat:</strong> ' + Utils.escapeHtml(order.deliveryAddress) + "</div>" +
-                  '<div style="margin-top:0.25rem;"><strong>Kurir:</strong> ' + Utils.escapeHtml((del && del.courierName) || "Dapur 3 Tungku") + "</div>" +
+                  "<div><strong>" + Utils.escapeHtml(I18n.t("track.recipient")) + "</strong> " + Utils.escapeHtml(order.customerName) + " (" + Utils.escapeHtml(order.customerPhone) + ")</div>" +
+                  '<div style="margin-top:0.25rem;"><strong>' + Utils.escapeHtml(I18n.t("track.address")) + "</strong> " + Utils.escapeHtml(order.deliveryAddress) + "</div>" +
+                  '<div style="margin-top:0.25rem;"><strong>' + Utils.escapeHtml(I18n.t("track.courier")) + "</strong> " + Utils.escapeHtml((del && del.courierName) || "Dapur 3 Tungku") + "</div>" +
                   '<div style="margin-top:0.65rem;">' +
-                    '<a href="' + Utils.escapeHtml(mapsHref) + '" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm">Buka Titik Shareloc di Maps</a>' +
+                    '<a href="' + Utils.escapeHtml(mapsHref) + '" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm">' + Utils.escapeHtml(I18n.t("track.openMaps")) + "</a>" +
                   "</div>" +
                 "</div>" +
               "</div>" +
 
               "<div>" +
-                '<h3 style="margin:0 0 0.75rem; font-size:0.95rem; color:var(--maroon-700);">Timeline Proses &amp; Pengantaran</h3>' +
+                '<h3 style="margin:0 0 0.75rem; font-size:0.95rem; color:var(--maroon-700);">' + Utils.escapeHtml(I18n.t("track.timelineTitle")) + "</h3>" +
                 '<ul class="timeline-list">' + logsHtml + "</ul>" +
               "</div>" +
             "</div>" +
@@ -188,5 +191,8 @@
 
     renderResults(Store.getState());
     Store.subscribe(renderResults);
+    I18n.onChange(function () {
+      renderResults(Store.getState());
+    });
   });
 })();

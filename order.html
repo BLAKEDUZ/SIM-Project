@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pesan &amp; Payment Gateway — Rendang Daging 3 Tungku</title>
+  <title data-i18n="title.order">Pesan &amp; Payment Gateway — Rendang Daging 3 Tungku</title>
   <meta name="description" content="Form pemesanan terintegrasi CRM, Shopee Order ID, Shareloc 1x simpan, dan Payment Gateway QRIS / Virtual Account untuk UMKM Rendang Daging 3 Tungku.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,21 +16,21 @@
       <a href="index.html" class="brand-link">
         <img src="assets/img/logo-3tungku.svg" alt="Logo Rendang Daging 3 Tungku" class="brand-logo">
         <span>
-          Rendang 3 Tungku
-          <span class="brand-sub">CRM • Checkout • Payment Gateway</span>
+          <span data-i18n="brand.name">Rendang 3 Tungku</span>
+          <span class="brand-sub" data-i18n="brand.sub.order">CRM • Checkout • Payment Gateway</span>
         </span>
       </a>
 
-      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" data-i18n="nav.menu">Menu</button>
 
       <nav aria-label="Navigasi Utama">
         <ul class="nav-links" id="mainNav">
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="index.html#menu-andalan">Menu Spesial</a></li>
-          <li><a href="order.html" class="active">Pesan &amp; Bayar</a></li>
-          <li><a href="tracking.html">Lacak Pesanan</a></li>
-          <li><a href="index.html#hubungi-kami">Kontak</a></li>
-          <li><a href="admin.html" class="nav-cta">Panel Bisnis</a></li>
+          <li><a href="index.html" data-i18n="nav.home">Beranda</a></li>
+          <li><a href="index.html#menu-andalan" data-i18n="nav.specialMenu">Menu Spesial</a></li>
+          <li><a href="order.html" class="active" data-i18n="nav.order">Pesan &amp; Bayar</a></li>
+          <li><a href="tracking.html" data-i18n="nav.tracking">Lacak Pesanan</a></li>
+          <li><a href="index.html#hubungi-kami" data-i18n="nav.contact">Kontak</a></li>
+          <li><a href="admin.html" class="nav-cta" data-i18n="nav.admin">Panel Bisnis</a></li>
         </ul>
       </nav>
     </div>
@@ -38,8 +38,8 @@
 
   <section class="page-banner" style="background-image: url('assets/img/hero-padang-flatlay.jpg');">
     <div class="page-banner-inner">
-      <h1>Pesan &amp; Pembayaran Terpadu</h1>
-      <p>Satu alur untuk pesanan Web, WhatsApp, dan Shopee ID — lengkap dengan Shareloc tersimpan &amp; Payment Gateway QRIS / VA.</p>
+      <h1 data-i18n="order.bannerTitle">Pesan &amp; Pembayaran Terpadu</h1>
+      <p data-i18n="order.bannerSub">Satu alur untuk pesanan Web, WhatsApp, dan Shopee ID — lengkap dengan Shareloc tersimpan &amp; Payment Gateway QRIS / VA.</p>
     </div>
   </section>
 
@@ -49,37 +49,37 @@
         <!-- Kolom Kiri: Form CRM & Pilihan Produk -->
         <section class="panel-card" aria-labelledby="orderFormHeading">
           <div class="panel-card-header">
-            <h2 class="panel-card-title" id="orderFormHeading">1. Kanal Pesanan &amp; Data Pelanggan (CRM)</h2>
-            <span class="pill pill-gold">Sinkron SCM &amp; ERP</span>
+            <h2 class="panel-card-title" id="orderFormHeading" data-i18n="order.step1Title">1. Kanal Pesanan &amp; Data Pelanggan (CRM)</h2>
+            <span class="pill pill-gold" data-i18n="order.syncBadge">Sinkron SCM &amp; ERP</span>
           </div>
 
           <form id="checkoutForm" novalidate>
             <!-- Pilih Kanal -->
             <div class="form-field">
-              <label>Pilih Kanal Pesanan</label>
+              <label data-i18n="order.channelLabel">Pilih Kanal Pesanan</label>
               <div class="channel-tabs" id="channelTabs" role="tablist">
-                <button type="button" class="channel-btn active" data-channel="web">Web Storefront</button>
-                <button type="button" class="channel-btn" data-channel="whatsapp">WhatsApp</button>
-                <button type="button" class="channel-btn" data-channel="shopee">Shopee (Sync ID)</button>
-                <button type="button" class="channel-btn" data-channel="direct">Kasir Langsung</button>
+                <button type="button" class="channel-btn active" data-channel="web" data-i18n="order.chWeb">Web Storefront</button>
+                <button type="button" class="channel-btn" data-channel="whatsapp" data-i18n="order.chWa">WhatsApp</button>
+                <button type="button" class="channel-btn" data-channel="shopee" data-i18n="order.chShopee">Shopee (Sync ID)</button>
+                <button type="button" class="channel-btn" data-channel="direct" data-i18n="order.chDirect">Kasir Langsung</button>
               </div>
             </div>
 
             <!-- Panel Khusus Shopee Order ID -->
             <div class="shopee-box" id="shopeeFields" hidden>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
-                <strong style="color: var(--shopee-orange); font-size:0.9rem;">Sinkronisasi Order Shopee Official</strong>
-                <span class="pill pill-shopee">Harga Toko Shopee Aktif</span>
+                <strong style="color: var(--shopee-orange); font-size:0.9rem;" data-i18n="order.shopeeBoxTitle">Sinkronisasi Order Shopee Official</strong>
+                <span class="pill pill-shopee" data-i18n="order.shopeePriceBadge">Harga Toko Shopee Aktif</span>
               </div>
               <div class="form-row-2">
                 <div class="form-field" style="margin-bottom:0;">
-                  <label for="shopeeOrderId">Shopee Order ID <span style="color:var(--err-text);">*</span></label>
-                  <input type="text" id="shopeeOrderId" class="input" placeholder="Contoh: 2612138K9M2P1Q" maxlength="20" style="text-transform:uppercase;">
+                  <label for="shopeeOrderId"><span data-i18n="order.shopeeOrderId">Shopee Order ID</span> <span style="color:var(--err-text);">*</span></label>
+                  <input type="text" id="shopeeOrderId" class="input" placeholder="Contoh: 2612138K9M2P1Q" data-i18n-placeholder="order.shopeeOrderPlaceholder" maxlength="20" style="text-transform:uppercase;">
                   <span class="field-error" id="errShopeeOrderId"></span>
                 </div>
                 <div class="form-field" style="margin-bottom:0;">
-                  <label for="shopeeUsername">Username Pembeli Shopee</label>
-                  <input type="text" id="shopeeUsername" class="input" placeholder="Contoh: budisantoso_88" maxlength="60">
+                  <label for="shopeeUsername" data-i18n="order.shopeeUsername">Username Pembeli Shopee</label>
+                  <input type="text" id="shopeeUsername" class="input" placeholder="Contoh: budisantoso_88" data-i18n-placeholder="order.shopeeUsernamePlaceholder" maxlength="60">
                 </div>
               </div>
             </div>
@@ -87,16 +87,16 @@
             <!-- Nomor WA + Auto-lookup CRM -->
             <div class="form-row-2">
               <div class="form-field">
-                <label for="customerPhone">Nomor WhatsApp Pelanggan <span style="color:var(--err-text);">*</span></label>
+                <label for="customerPhone"><span data-i18n="order.phoneLabel">Nomor WhatsApp Pelanggan</span> <span style="color:var(--err-text);">*</span></label>
                 <div style="display:flex; gap:0.5rem;">
                   <input type="tel" id="customerPhone" class="input" placeholder="081298874455" maxlength="20" required>
-                  <button type="button" id="btnLookupCustomer" class="btn btn-ghost btn-sm" style="white-space:nowrap;">Cek CRM</button>
+                  <button type="button" id="btnLookupCustomer" class="btn btn-ghost btn-sm" style="white-space:nowrap;" data-i18n="order.lookupBtn">Cek CRM</button>
                 </div>
                 <span class="field-error" id="errCustomerPhone"></span>
               </div>
               <div class="form-field">
-                <label for="customerName">Nama Lengkap <span style="color:var(--err-text);">*</span></label>
-                <input type="text" id="customerName" class="input" placeholder="Contoh: Rina Wulandari" maxlength="100" required>
+                <label for="customerName"><span data-i18n="order.fullNameLabel">Nama Lengkap</span> <span style="color:var(--err-text);">*</span></label>
+                <input type="text" id="customerName" class="input" placeholder="Contoh: Rina Wulandari" data-i18n-placeholder="order.fullNamePlaceholder" maxlength="100" required>
                 <span class="field-error" id="errCustomerName"></span>
               </div>
             </div>
@@ -106,14 +106,14 @@
             <!-- Alamat & Shareloc 1x Simpan -->
             <div class="form-row-2">
               <div class="form-field">
-                <label for="customerDistrict">Kecamatan / Area</label>
-                <input type="text" id="customerDistrict" class="input" placeholder="Contoh: Cilandak, Jakarta Selatan" maxlength="80">
+                <label for="customerDistrict" data-i18n="order.districtLabel">Kecamatan / Area</label>
+                <input type="text" id="customerDistrict" class="input" placeholder="Contoh: Cilandak, Jakarta Selatan" data-i18n-placeholder="order.districtPlaceholder" maxlength="80">
               </div>
               <div class="form-field">
-                <label for="mapsUrl">Link Google Maps / Koordinat Shareloc</label>
+                <label for="mapsUrl" data-i18n="order.mapsLabel">Link Google Maps / Koordinat Shareloc</label>
                 <div style="display:flex; gap:0.5rem;">
                   <input type="text" id="mapsUrl" class="input" placeholder="https://maps.google.com/?q=-6.27,106.80" maxlength="400">
-                  <button type="button" id="btnUseGps" class="btn btn-ghost btn-sm" title="Ambil koordinat GPS" style="white-space:nowrap;">GPS</button>
+                  <button type="button" id="btnUseGps" class="btn btn-ghost btn-sm" title="Ambil koordinat GPS" data-i18n="order.gpsBtn" data-i18n-title="order.gpsTitle" style="white-space:nowrap;">GPS</button>
                 </div>
                 <span class="field-error" id="errMapsUrl"></span>
               </div>
@@ -121,16 +121,16 @@
 
             <div class="form-field">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                <label for="deliveryAddress">Alamat Lengkap Pengiriman <span style="color:var(--err-text);">*</span></label>
-                <a href="#" id="previewMapsLink" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; font-weight:700; color:var(--maps-blue);">Buka Rute Maps &rarr;</a>
+                <label for="deliveryAddress"><span data-i18n="order.addressLabel">Alamat Lengkap Pengiriman</span> <span style="color:var(--err-text);">*</span></label>
+                <a href="#" id="previewMapsLink" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; font-weight:700; color:var(--maps-blue);" data-i18n="order.openMaps">Buka Rute Maps &rarr;</a>
               </div>
-              <textarea id="deliveryAddress" class="textarea" style="min-height:78px;" placeholder="Nama jalan, nomor rumah/tower, patokan..." maxlength="300" required></textarea>
+              <textarea id="deliveryAddress" class="textarea" style="min-height:78px;" placeholder="Nama jalan, nomor rumah/tower, patokan..." data-i18n-placeholder="order.addressPlaceholder" maxlength="300" required></textarea>
               <span class="field-error" id="errDeliveryAddress"></span>
             </div>
 
             <!-- Pilih Produk (Stok Real-Time dari SCM) -->
             <div class="form-field">
-              <label>2. Pilih Menu Rendang (Stok Real-Time Dapur 3 Tungku)</label>
+              <label data-i18n="order.step2Label">2. Pilih Menu Rendang (Stok Real-Time Dapur 3 Tungku)</label>
               <div class="order-product-list" id="productSelectorList">
                 <!-- Diisi dinamis oleh js/order.js -->
               </div>
@@ -140,15 +140,15 @@
             <!-- Pengiriman & Jadwal Masak -->
             <div class="form-row-2">
               <div class="form-field">
-                <label for="fulfillmentType">Metode Pengiriman</label>
+                <label for="fulfillmentType" data-i18n="order.fulfillmentLabel">Metode Pengiriman</label>
                 <select id="fulfillmentType" class="select">
-                  <option value="delivery">Kurir Lokal 3 Tungku (Rp 15.000)</option>
-                  <option value="pickup">Jemput di Dapur Kemang (Gratis)</option>
-                  <option value="shopee_courier">Kurir Shopee / Resi Shopee (Rp 0 di kas)</option>
+                  <option value="delivery" data-i18n="order.fulfillDelivery">Kurir Lokal 3 Tungku (Rp 15.000)</option>
+                  <option value="pickup" data-i18n="order.fulfillPickup">Jemput di Dapur Kemang (Gratis)</option>
+                  <option value="shopee_courier" data-i18n="order.fulfillShopee">Kurir Shopee / Resi Shopee (Rp 0 di kas)</option>
                 </select>
               </div>
               <div class="form-field">
-                <label for="cookingSlot">Jadwal Masak / Stok</label>
+                <label for="cookingSlot" data-i18n="order.slotLabel">Jadwal Masak / Stok</label>
                 <select id="cookingSlot" class="select">
                   <!-- Diisi dari Config.COOKING_SLOTS -->
                 </select>
@@ -156,8 +156,8 @@
             </div>
 
             <div class="form-field" style="margin-bottom:0;">
-              <label for="orderNotes">Catatan Pesanan / Ucapan Hampers</label>
-              <input type="text" id="orderNotes" class="input" placeholder="Opsional: titip satpam, level pedas, atau teks kartu ucapan" maxlength="240">
+              <label for="orderNotes" data-i18n="order.notesLabel">Catatan Pesanan / Ucapan Hampers</label>
+              <input type="text" id="orderNotes" class="input" placeholder="Opsional: titip satpam, level pedas, atau teks kartu ucapan" data-i18n-placeholder="order.notesPlaceholder" maxlength="240">
             </div>
           </form>
         </section>
@@ -166,58 +166,58 @@
         <aside>
           <div class="panel-card">
             <div class="panel-card-header">
-              <h2 class="panel-card-title">3. Payment Gateway &amp; Ringkasan</h2>
+              <h2 class="panel-card-title" data-i18n="order.step3Title">3. Payment Gateway &amp; Ringkasan</h2>
               <span class="pill pill-stock-ok" id="summaryChannelBadge">Web Storefront</span>
             </div>
 
-            <div id="summaryItemsBox" style="margin-bottom:0.75rem; font-size:0.88rem; color:var(--ink-500);">
+            <div id="summaryItemsBox" style="margin-bottom:0.75rem; font-size:0.88rem; color:var(--ink-500);" data-i18n="order.noItems">
               Belum ada menu dipilih.
             </div>
 
             <div class="summary-line">
-              <span>Subtotal Menu</span>
+              <span data-i18n="order.subtotal">Subtotal Menu</span>
               <strong class="tnum" id="summarySubtotal">Rp 0</strong>
             </div>
             <div class="summary-line">
-              <span>Ongkos Kirim</span>
+              <span data-i18n="order.shipping">Ongkos Kirim</span>
               <strong class="tnum" id="summaryShipping">Rp 15.000</strong>
             </div>
             <div class="summary-line total">
-              <span>Total Tagihan</span>
+              <span data-i18n="order.total">Total Tagihan</span>
               <span class="tnum" id="summaryTotal">Rp 15.000</span>
             </div>
 
             <div class="form-field" style="margin-top:1.1rem;">
-              <label for="paymentMethod">Metode Payment Gateway</label>
+              <label for="paymentMethod" data-i18n="order.paymentLabel">Metode Payment Gateway</label>
               <select id="paymentMethod" class="select">
                 <!-- Diisi dari Config.PAYMENT_GATEWAYS -->
               </select>
-              <div style="margin-top:0.35rem; font-size:0.78rem; color:var(--ink-500);" id="gatewayFeeHint">
+              <div style="margin-top:0.35rem; font-size:0.78rem; color:var(--ink-500);" id="gatewayFeeHint" data-i18n="order.feeHint">
                 Biaya layanan gateway dicatat otomatis ke buku kas ERP.
               </div>
             </div>
 
             <div class="form-field" style="display:flex; align-items:center; gap:0.55rem; margin-bottom:1.1rem;">
               <input type="checkbox" id="markPaidImmediately" style="width:16px; height:16px; accent-color:var(--maroon-700);">
-              <label for="markPaidImmediately" style="margin:0; font-size:0.84rem; font-weight:600; cursor:pointer;">
+              <label for="markPaidImmediately" style="margin:0; font-size:0.84rem; font-weight:600; cursor:pointer;" data-i18n="order.markPaidLabel">
                 Langsung tandai lunas (untuk order WA/Shopee yang sudah terbayar)
               </label>
             </div>
 
-            <button type="submit" form="checkoutForm" class="btn btn-maroon" style="width:100%;">
+            <button type="submit" form="checkoutForm" class="btn btn-maroon" style="width:100%;" data-i18n="order.submitOrderBtn">
               Buat Pesanan &amp; Terbitkan Invoice
             </button>
 
             <!-- Panel Invoice Payment Gateway Aktif -->
             <div class="gateway-box" id="gatewayInvoiceBox" hidden>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                <strong style="color:var(--maroon-700);">Invoice Payment Gateway</strong>
-                <span class="pill" id="invStatusPill">Menunggu Bayar</span>
+                <strong style="color:var(--maroon-700);" data-i18n="order.invTitle">Invoice Payment Gateway</strong>
+                <span class="pill" id="invStatusPill" data-i18n="order.invWaiting">Menunggu Bayar</span>
               </div>
               <div style="font-size:0.84rem; color:var(--ink-700); margin-top:0.55rem;">
-                <div>Kode Order: <strong class="tnum" id="invOrderCode">-</strong></div>
-                <div>Ref Gateway: <strong class="tnum" id="invGatewayRef">-</strong> (<span id="invProvider">-</span>)</div>
-                <div>Nominal Tagihan: <strong class="tnum" id="invTotalAmount">-</strong></div>
+                <div><span data-i18n="order.invCode">Kode Order:</span> <strong class="tnum" id="invOrderCode">-</strong></div>
+                <div><span data-i18n="order.invRef">Ref Gateway:</span> <strong class="tnum" id="invGatewayRef">-</strong> (<span id="invProvider">-</span>)</div>
+                <div><span data-i18n="order.invAmount">Nominal Tagihan:</span> <strong class="tnum" id="invTotalAmount">-</strong></div>
               </div>
 
               <div class="qr-preview" id="invVisualCodeBox">
@@ -225,13 +225,13 @@
               </div>
 
               <div style="display:grid; gap:0.55rem;">
-                <button type="button" id="btnSimulatePaid" class="btn btn-gold btn-sm">
+                <button type="button" id="btnSimulatePaid" class="btn btn-gold btn-sm" data-i18n="order.btnSimPaid">
                   Simulasikan Pembayaran Lunas (Webhook)
                 </button>
-                <a href="tracking.html" id="invTrackingLink" class="btn btn-ghost btn-sm">
+                <a href="tracking.html" id="invTrackingLink" class="btn btn-ghost btn-sm" data-i18n="order.btnTrack">
                   Buka Halaman Lacak Pesanan
                 </a>
-                <a href="#" id="invWhatsappLink" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm">
+                <a href="#" id="invWhatsappLink" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm" data-i18n="order.btnSendWa">
                   Kirim Ringkasan Order ke WhatsApp
                 </a>
               </div>
@@ -243,19 +243,19 @@
       <!-- Riwayat Pesanan Terpadu Terbaru (CRM + Payment + SCM) -->
       <section class="panel-card" style="margin-top:2rem;">
         <div class="panel-card-header">
-          <h2 class="panel-card-title">Riwayat Pesanan Terpadu (WA • Shopee • Web)</h2>
-          <a href="admin.html" class="btn btn-ghost btn-sm">Kelola di Panel Bisnis &rarr;</a>
+          <h2 class="panel-card-title" data-i18n="order.recentTitle">Riwayat Pesanan Terpadu (WA • Shopee • Web)</h2>
+          <a href="admin.html" class="btn btn-ghost btn-sm" data-i18n="order.manageAdminBtn">Kelola di Panel Bisnis &rarr;</a>
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Kode Order</th>
-                <th>Kanal / Shopee ID</th>
-                <th>Pelanggan &amp; Shareloc</th>
-                <th>Total &amp; Gateway</th>
-                <th>Status</th>
-                <th>Aksi</th>
+                <th data-i18n="order.thCode">Kode Order</th>
+                <th data-i18n="order.thChannel">Kanal / Shopee ID</th>
+                <th data-i18n="order.thCustomer">Pelanggan &amp; Shareloc</th>
+                <th data-i18n="order.thTotal">Total &amp; Gateway</th>
+                <th data-i18n="order.thStatus">Status</th>
+                <th data-i18n="order.thAction">Aksi</th>
               </tr>
             </thead>
             <tbody id="recentOrdersBody">
@@ -269,13 +269,14 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="background:transparent; padding:1.25rem 0;">
+      <div class="footer-bottom" style="background:transparent; padding:1.25rem 0;" data-i18n="order.footer">
         &copy; 2026 Rendang Daging 3 Tungku • Modul CRM &amp; Payment Gateway Terpadu.
       </div>
     </div>
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/seed.js"></script>
   <script src="js/store.js"></script>
