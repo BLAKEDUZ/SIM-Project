@@ -7,6 +7,7 @@
   var Config = window.R3TConfig;
   var Utils = window.R3TUtils;
   var Store = window.R3TStore;
+  var I18n = window.R3Ti18n;
 
   var ledgerFilter = "all";
   var crmChannelFilter = "all";
@@ -31,15 +32,15 @@
       .map(function (pg) {
         var statusPill =
           pg.status === "paid"
-            ? '<span class="pill pill-stock-ok">Lunas</span>'
+            ? '<span class="pill pill-stock-ok">' + (I18n.getLang() === "en" ? "Paid" : "Lunas") + "</span>"
             : pg.status === "refunded"
-            ? '<span class="pill pill-stock-empty">Refund</span>'
+            ? '<span class="pill pill-stock-empty">' + (I18n.getLang() === "en" ? "Refunded" : "Refund") + "</span>"
             : '<span class="pill pill-stock-low">Pending</span>';
 
         var actionBtn =
           pg.status === "pending"
-            ? '<button type="button" class="btn btn-gold btn-sm" data-erp-confirm-pg="' + Utils.escapeHtml(pg.orderId) + '">Konfirmasi Lunas</button>'
-            : '<span style="font-size:0.76rem; color:var(--ink-500);">Terekonsiliasi</span>';
+            ? '<button type="button" class="btn btn-gold btn-sm" data-erp-confirm-pg="' + Utils.escapeHtml(pg.orderId) + '">' + (I18n.getLang() === "en" ? "Confirm Paid" : "Konfirmasi Lunas") + "</button>"
+            : '<span style="font-size:0.76rem; color:var(--ink-500);">' + (I18n.getLang() === "en" ? "Reconciled" : "Terekonsiliasi") + "</span>";
 
         return (
           "<tr>" +
@@ -74,20 +75,21 @@
       })
       .join("");
 
+    var isEn = I18n && I18n.getLang() === "en";
     root.innerHTML =
       '<div class="checkout-grid" style="grid-template-columns: 1.2fr 1fr; margin-bottom:1.6rem;">' +
         '<div class="panel-card">' +
           '<div class="panel-card-header">' +
-            '<h2 class="panel-card-title">Ringkasan Laba Rugi &amp; HPP Otomatis (ERP)</h2>' +
-            '<span class="pill pill-gold">Real-Time Akuntansi</span>' +
+            '<h2 class="panel-card-title">' + (isEn ? "Automated P&amp;L &amp; COGS Summary (ERP)" : "Ringkasan Laba Rugi &amp; HPP Otomatis (ERP)") + "</h2>" +
+            '<span class="pill pill-gold">' + (isEn ? "Real-Time Accounting" : "Real-Time Akuntansi") + "</span>" +
           "</div>" +
-          '<div class="summary-line"><span>Pendapatan Kotor Penjualan (Gross)</span><strong class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(summary.grossIncome)) + "</strong></div>" +
-          '<div class="summary-line"><span>Total Potongan Fee Payment Gateway</span><strong class="tnum" style="color:var(--warn-text);">-' + Utils.escapeHtml(Utils.formatRupiah(summary.gatewayFees)) + "</strong></div>" +
-          '<div class="summary-line"><span>Kas Masuk Bersih Penjualan (Net)</span><strong class="tnum" style="color:var(--ok-text);">' + Utils.escapeHtml(Utils.formatRupiah(summary.netCashIn)) + "</strong></div>" +
-          '<div class="summary-line"><span>Estimasi HPP Produk Terjual</span><strong class="tnum">-' + Utils.escapeHtml(Utils.formatRupiah(summary.estimatedSoldHpp)) + "</strong></div>" +
-          '<div class="summary-line total"><span>Laba Kotor Penjualan (Margin ' + marginPct + '%)</span><span class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(summary.grossProfitFromSales)) + "</span></div>" +
-          '<div class="summary-line" style="margin-top:0.65rem;"><span>Total Arus Kas Keluar (Belanja PO + Overhead + Refund)</span><strong class="tnum" style="color:var(--err-text);">-' + Utils.escapeHtml(Utils.formatRupiah(summary.totalExpense)) + "</strong></div>" +
-          '<div class="summary-line"><span><strong>Posisi Saldo Kas Bersih Saat Ini</strong></span><strong class="tnum" style="font-size:1.08rem; color:var(--maroon-700);">' + Utils.escapeHtml(Utils.formatRupiah(summary.netCashBalance)) + "</strong></div>" +
+          '<div class="summary-line"><span>' + (isEn ? "Gross Sales Revenue" : "Pendapatan Kotor Penjualan (Gross)") + '</span><strong class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(summary.grossIncome)) + "</strong></div>" +
+          '<div class="summary-line"><span>' + (isEn ? "Total Payment Gateway Fees" : "Total Potongan Fee Payment Gateway") + '</span><strong class="tnum" style="color:var(--warn-text);">-' + Utils.escapeHtml(Utils.formatRupiah(summary.gatewayFees)) + "</strong></div>" +
+          '<div class="summary-line"><span>' + (isEn ? "Net Sales Cash Inflow" : "Kas Masuk Bersih Penjualan (Net)") + '</span><strong class="tnum" style="color:var(--ok-text);">' + Utils.escapeHtml(Utils.formatRupiah(summary.netCashIn)) + "</strong></div>" +
+          '<div class="summary-line"><span>' + (isEn ? "Estimated COGS of Goods Sold" : "Estimasi HPP Produk Terjual") + '</span><strong class="tnum">-' + Utils.escapeHtml(Utils.formatRupiah(summary.estimatedSoldHpp)) + "</strong></div>" +
+          '<div class="summary-line total"><span>' + (isEn ? "Gross Profit (Margin " : "Laba Kotor Penjualan (Margin ") + marginPct + '%)</span><span class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(summary.grossProfitFromSales)) + "</span></div>" +
+          '<div class="summary-line" style="margin-top:0.65rem;"><span>' + (isEn ? "Total Cash Outflow (PO + Overhead + Refunds)" : "Total Arus Kas Keluar (Belanja PO + Overhead + Refund)") + '</span><strong class="tnum" style="color:var(--err-text);">-' + Utils.escapeHtml(Utils.formatRupiah(summary.totalExpense)) + "</strong></div>" +
+          '<div class="summary-line"><span><strong>' + (isEn ? "Current Net Cash Balance" : "Posisi Saldo Kas Bersih Saat Ini") + '</strong></span><strong class="tnum" style="font-size:1.08rem; color:var(--maroon-700);">' + Utils.escapeHtml(Utils.formatRupiah(summary.netCashBalance)) + "</strong></div>" +
         "</div>" +
 
         '<div class="panel-card">' +
@@ -335,5 +337,10 @@
     setupDelegatedEvents();
     renderAll(Store.getState());
     Store.subscribe(renderAll);
+    if (I18n) {
+      I18n.onChange(function () {
+        renderAll(Store.getState());
+      });
+    }
   });
 })();
