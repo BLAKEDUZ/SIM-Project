@@ -146,6 +146,7 @@
   function renderCrmPanel(state) {
     var root = document.getElementById("crmPanelRoot");
     if (!root) return;
+    var isEn = I18n && I18n.getLang() === "en";
 
     var q = crmSearchQuery.trim().toLowerCase();
     var filteredOrders = state.orders.filter(function (o) {
@@ -162,19 +163,21 @@
     var orderRows = filteredOrders
       .map(function (o) {
         var ch = Config.CHANNELS[o.channel] || { label: o.channel, badgeClass: "pill-gold" };
+        var chLabel = I18n ? I18n.tChannel(o.channel) : ch.label;
+        var stLabel = I18n ? I18n.tStatus(o.orderStatus) : (Config.ORDER_STATUS_LABELS[o.orderStatus] || o.orderStatus);
         var canPay = o.paymentStatus === "pending" && o.orderStatus !== "cancelled";
         var canCancel = o.orderStatus !== "cancelled" && o.orderStatus !== "delivered";
         return (
           "<tr>" +
             '<td><strong class="tnum">' + Utils.escapeHtml(o.orderCode) + '</strong><div style="font-size:0.75rem; color:var(--ink-500);">' + Utils.escapeHtml(Utils.formatDateTimeID(o.createdAt)) + "</div></td>" +
-            '<td><span class="pill ' + ch.badgeClass + '">' + Utils.escapeHtml(ch.label) + "</span>" + (o.shopeeOrderId ? '<div style="font-size:0.75rem; color:var(--shopee-orange); font-weight:700;">Shopee #' + Utils.escapeHtml(o.shopeeOrderId) + "</div>" : "") + "</td>" +
+            '<td><span class="pill ' + ch.badgeClass + '">' + Utils.escapeHtml(chLabel) + "</span>" + (o.shopeeOrderId ? '<div style="font-size:0.75rem; color:var(--shopee-orange); font-weight:700;">Shopee #' + Utils.escapeHtml(o.shopeeOrderId) + "</div>" : "") + "</td>" +
             "<td><strong>" + Utils.escapeHtml(o.customerName) + '</strong><div style="font-size:0.76rem; color:var(--ink-500);">' + Utils.escapeHtml(o.customerPhone) + "</div></td>" +
             '<td class="tnum"><strong>' + Utils.escapeHtml(Utils.formatRupiah(o.totalAmount)) + '</strong><div style="font-size:0.75rem;">' + Utils.escapeHtml(o.paymentGatewayProvider) + " (" + Utils.escapeHtml(o.paymentStatus) + ")</div></td>" +
-            "<td>" + Utils.escapeHtml(Config.ORDER_STATUS_LABELS[o.orderStatus] || o.orderStatus) + "</td>" +
+            "<td>" + Utils.escapeHtml(stLabel) + "</td>" +
             '<td><div style="display:flex; flex-wrap:wrap; gap:0.35rem;">' +
-              (canPay ? '<button type="button" class="btn btn-gold btn-sm" data-crm-pay="' + Utils.escapeHtml(o.id) + '">Lunaskan</button>' : "") +
-              (canCancel ? '<button type="button" class="btn btn-ghost btn-sm" data-crm-cancel="' + Utils.escapeHtml(o.id) + '">Batalkan</button>' : "") +
-              '<a href="tracking.html?code=' + encodeURIComponent(o.orderCode) + '" class="btn btn-maroon btn-sm">Lacak</a>' +
+              (canPay ? '<button type="button" class="btn btn-gold btn-sm" data-crm-pay="' + Utils.escapeHtml(o.id) + '">' + (isEn ? "Mark Paid" : "Lunaskan") + "</button>" : "") +
+              (canCancel ? '<button type="button" class="btn btn-ghost btn-sm" data-crm-cancel="' + Utils.escapeHtml(o.id) + '">' + (isEn ? "Cancel" : "Batalkan") + "</button>" : "") +
+              '<a href="tracking.html?code=' + encodeURIComponent(o.orderCode) + '" class="btn btn-maroon btn-sm">' + (isEn ? "Track" : "Lacak") + "</a>" +
             "</div></td>" +
           "</tr>"
         );
@@ -187,7 +190,7 @@
           "<tr>" +
             "<td><strong>" + Utils.escapeHtml(c.name) + "</strong>" + (c.shopeeUsername ? '<div style="font-size:0.75rem; color:var(--shopee-orange);">Shopee: @' + Utils.escapeHtml(c.shopeeUsername) + "</div>" : "") + "</td>" +
             '<td class="tnum">' + Utils.escapeHtml(c.phone) + "</td>" +
-            '<td><div style="font-size:0.8rem; max-width:250px;">' + Utils.escapeHtml(c.address) + '</div><a href="' + Utils.escapeHtml(Utils.formatMapsHref(c.mapsUrl, c.address)) + '" target="_blank" rel="noopener noreferrer" style="color:var(--maps-blue); font-size:0.76rem; font-weight:700;">Shareloc Tersimpan &rarr;</a></td>' +
+            '<td><div style="font-size:0.8rem; max-width:250px;">' + Utils.escapeHtml(c.address) + '</div><a href="' + Utils.escapeHtml(Utils.formatMapsHref(c.mapsUrl, c.address)) + '" target="_blank" rel="noopener noreferrer" style="color:var(--maps-blue); font-size:0.76rem; font-weight:700;">' + (isEn ? "Saved Pin &rarr;" : "Shareloc Tersimpan &rarr;") + "</a></td>" +
             '<td class="tnum"><strong>' + c.totalOrders + "x</strong></td>" +
             '<td class="tnum"><strong>' + Utils.escapeHtml(Utils.formatRupiah(c.totalSpent)) + "</strong></td>" +
           "</tr>"
@@ -202,7 +205,7 @@
             "<td><strong>" + Utils.escapeHtml(m.senderName) + '</strong><div style="font-size:0.75rem; color:var(--ink-500);">' + Utils.escapeHtml(m.phone) + "</div></td>" +
             "<td>" + Utils.escapeHtml(m.message) + "</td>" +
             '<td style="font-size:0.76rem; color:var(--ink-500);">' + Utils.escapeHtml(Utils.formatDateTimeID(m.createdAt)) + "</td>" +
-            '<td><a href="https://wa.me/' + encodeURIComponent(m.phone) + '" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm">Balas WA</a></td>' +
+            '<td><a href="https://wa.me/' + encodeURIComponent(m.phone) + '" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm">' + (isEn ? "Reply WA" : "Balas WA") + "</a></td>" +
           "</tr>"
         );
       })
@@ -211,35 +214,35 @@
     root.innerHTML =
       '<div class="panel-card" style="margin-bottom:1.6rem;">' +
         '<div class="panel-card-header">' +
-          '<h2 class="panel-card-title">Semua Pesanan Terpusat (WA • Shopee • Web)</h2>' +
+          '<h2 class="panel-card-title">' + (isEn ? "Unified Orders (WA • Shopee • Web)" : "Semua Pesanan Terpusat (WA • Shopee • Web)") + "</h2>" +
           '<div style="display:flex; flex-wrap:wrap; gap:0.5rem;">' +
-            '<input type="search" id="crmSearchInput" class="input" style="width:220px; padding:0.42rem 0.7rem;" placeholder="Cari kode / Shopee ID / nama" value="' + Utils.escapeHtml(crmSearchQuery) + '">' +
+            '<input type="search" id="crmSearchInput" class="input" style="width:220px; padding:0.42rem 0.7rem;" placeholder="' + (isEn ? "Search code / Shopee ID / name" : "Cari kode / Shopee ID / nama") + '" value="' + Utils.escapeHtml(crmSearchQuery) + '">' +
             '<select id="crmChannelSelect" class="select" style="width:160px; padding:0.42rem 0.7rem;">' +
-              '<option value="all"' + (crmChannelFilter === "all" ? " selected" : "") + ">Semua Kanal</option>" +
+              '<option value="all"' + (crmChannelFilter === "all" ? " selected" : "") + ">" + (isEn ? "All Channels" : "Semua Kanal") + "</option>" +
               '<option value="shopee"' + (crmChannelFilter === "shopee" ? " selected" : "") + ">Shopee</option>" +
               '<option value="whatsapp"' + (crmChannelFilter === "whatsapp" ? " selected" : "") + ">WhatsApp</option>" +
               '<option value="web"' + (crmChannelFilter === "web" ? " selected" : "") + ">Web</option>" +
-              '<option value="direct"' + (crmChannelFilter === "direct" ? " selected" : "") + ">Kasir Langsung</option>" +
+              '<option value="direct"' + (crmChannelFilter === "direct" ? " selected" : "") + ">" + (isEn ? "Walk-In / POS" : "Kasir Langsung") + "</option>" +
             "</select>" +
           "</div>" +
         "</div>" +
-        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Kode Order</th><th>Kanal / Shopee ID</th><th>Pelanggan</th><th>Total &amp; Bayar</th><th>Status</th><th>Aksi</th></tr></thead><tbody>' +
-        (orderRows || '<tr><td colspan="6" style="color:var(--ink-500);">Tidak ada pesanan cocok.</td></tr>') +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>' + (isEn ? "Order Code" : "Kode Order") + "</th><th>" + (isEn ? "Channel / Shopee ID" : "Kanal / Shopee ID") + "</th><th>" + (isEn ? "Customer" : "Pelanggan") + "</th><th>" + (isEn ? "Total &amp; Payment" : "Total &amp; Bayar") + "</th><th>Status</th><th>" + (isEn ? "Action" : "Aksi") + "</th></tr></thead><tbody>" +
+        (orderRows || '<tr><td colspan="6" style="color:var(--ink-500);">' + (isEn ? "No matching orders." : "Tidak ada pesanan cocok.") + "</td></tr>") +
         "</tbody></table></div>" +
       "</div>" +
 
       '<div class="checkout-grid" style="grid-template-columns: 1.15fr 0.85fr;">' +
         '<div class="panel-card">' +
-          '<div class="panel-card-header"><h2 class="panel-card-title">Database Pelanggan &amp; Shareloc 1x Simpan</h2></div>' +
-          '<div class="table-wrap"><table class="data-table"><thead><tr><th>Pelanggan</th><th>WhatsApp</th><th>Alamat &amp; Maps</th><th>Order</th><th>Total Belanja</th></tr></thead><tbody>' +
+          '<div class="panel-card-header"><h2 class="panel-card-title">' + (isEn ? "Customer Database &amp; 1-Click Saved Pin" : "Database Pelanggan &amp; Shareloc 1x Simpan") + "</h2></div>" +
+          '<div class="table-wrap"><table class="data-table"><thead><tr><th>' + (isEn ? "Customer" : "Pelanggan") + "</th><th>WhatsApp</th><th>" + (isEn ? "Address &amp; Maps" : "Alamat &amp; Maps") + "</th><th>Orders</th><th>" + (isEn ? "Total Spent" : "Total Belanja") + "</th></tr></thead><tbody>" +
           customerRows +
           "</tbody></table></div>" +
         "</div>" +
 
         '<div class="panel-card">' +
-          '<div class="panel-card-header"><h2 class="panel-card-title">Pesan Masuk (Hubungi Kami)</h2></div>' +
-          '<div class="table-wrap"><table class="data-table"><thead><tr><th>Pengirim</th><th>Pesan</th><th>Waktu</th><th>Aksi</th></tr></thead><tbody>' +
-          (msgRows || '<tr><td colspan="4" style="color:var(--ink-500);">Belum ada pesan baru.</td></tr>') +
+          '<div class="panel-card-header"><h2 class="panel-card-title">' + (isEn ? "Incoming Messages (Contact Us)" : "Pesan Masuk (Hubungi Kami)") + "</h2></div>" +
+          '<div class="table-wrap"><table class="data-table"><thead><tr><th>' + (isEn ? "Sender" : "Pengirim") + "</th><th>" + (isEn ? "Message" : "Pesan") + "</th><th>" + (isEn ? "Time" : "Waktu") + "</th><th>" + (isEn ? "Action" : "Aksi") + "</th></tr></thead><tbody>" +
+          (msgRows || '<tr><td colspan="4" style="color:var(--ink-500);">' + (isEn ? "No new messages." : "Belum ada pesan baru.") + "</td></tr>") +
           "</tbody></table></div>" +
         "</div>" +
       "</div>";
