@@ -65,6 +65,25 @@
       "menu.scheduleBtn": "Cek Jadwal Masak",
       "menu.syncStatus": "Sinkron aktif: {orders} order • {customers} pelanggan • {stock} stok siap kirim",
 
+      // Trust Strip & Reviews
+      "trust.halalTitle": "100% Halal & Tanpa Pengawet",
+      "trust.halalSub": "Santan murni & rempah Nusantara asli",
+      "trust.vacuumTitle": "Kemasan Vakum Tahan Lama",
+      "trust.vacuumSub": "Aman suhu ruang hingga 30 hari",
+      "trust.shipTitle": "Kirim Cepat & Lacak Live",
+      "trust.shipSub": "Kurir lokal Shareloc & ekspedisi",
+      "trust.ratingTitle": "Rating 5.0 Shopee Official",
+      "trust.ratingSub": "Dipercaya ratusan pelanggan tetap",
+      "reviews.heading": "Kata Pelanggan Kami",
+      "reviews.desc": "Pengalaman nyata pelanggan dari WhatsApp, Shopee Official, dan pemesanan langsung.",
+      "reviews.r1.quote": "“Dagingnya empuk banget, bumbunya meresap sampai ke dalam dan nggak terlalu berminyak. Praktis buat stok sahur & bekal perjalanan.”",
+      "reviews.r1.meta": "Pembeli Terverifikasi • Shopee Official",
+      "reviews.r2.quote": "“Order lewat web langsung dapat kode tracking & QRIS. Repeat order nggak perlu kirim shareloc lagi karena sudah tersimpan otomatis.”",
+      "reviews.r2.meta": "Pelanggan Tetap • Jakarta Selatan",
+      "reviews.r3.quote": "“Paket Hampers 3 Tungku (Daging + Paru) sangat rapi kemasannya dan pas buat bingkisan keluarga. Dedak rendang parunya juara!”",
+      "reviews.r3.meta": "Pembeli Terverifikasi • WhatsApp Order",
+      "common.chatWa": "Chat WhatsApp",
+
       // Index Services / Pillars
       "services.heading": "Satu Transaksi, Tiga Modul Terhubung",
       "services.desc": "Dirancang khusus mengatasi kendala operasional harian UMKM Rendang Daging 3 Tungku dari hulu ke hilir.",
@@ -328,6 +347,25 @@
       "menu.orderBtn": "Order This Item",
       "menu.scheduleBtn": "Check Cooking Batch",
       "menu.syncStatus": "Live sync: {orders} orders • {customers} customers • {stock} pouches ready",
+
+      // Trust Strip & Reviews
+      "trust.halalTitle": "100% Halal & No Preservatives",
+      "trust.halalSub": "Pure coconut milk & authentic Minang spices",
+      "trust.vacuumTitle": "Long-Lasting Vacuum Pouch",
+      "trust.vacuumSub": "Shelf-stable up to 30 days at room temp",
+      "trust.shipTitle": "Fast Delivery & Live Tracking",
+      "trust.shipSub": "GPS-routed local courier & express shipping",
+      "trust.ratingTitle": "5.0 Official Shopee Rating",
+      "trust.ratingSub": "Trusted by hundreds of repeat buyers",
+      "reviews.heading": "What Our Customers Say",
+      "reviews.desc": "Real feedback from our WhatsApp, Shopee Official, and direct storefront buyers.",
+      "reviews.r1.quote": "“The beef is super tender, richly spiced all the way through, and not overly oily. So convenient for quick meals and travel.”",
+      "reviews.r1.meta": "Verified Buyer • Shopee Official",
+      "reviews.r2.quote": "“Ordering on the website gave me an instant tracking code and QRIS. Repeat orders don't even need a new pin because my location is saved.”",
+      "reviews.r2.meta": "Repeat Customer • South Jakarta",
+      "reviews.r3.quote": "“The 3-Hearth Gift Hamper (Beef + Lung) arrived neatly boxed—perfect for family gifting. The roasted spice crumble on the lung is top-notch!”",
+      "reviews.r3.meta": "Verified Buyer • WhatsApp Order",
+      "common.chatWa": "WhatsApp Chat",
 
       // Index Services / Pillars
       "services.heading": "One Transaction, Three Connected Modules",

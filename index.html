@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#8E1717">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-3tungku.svg">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -87,6 +89,37 @@
     <!-- Menu Andalan (Live dari R3TStore) -->
     <section class="section" id="menu-andalan">
       <div class="container">
+        <div class="trust-strip" aria-label="Keunggulan Produk">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong data-i18n="trust.halalTitle">100% Halal &amp; Tanpa Pengawet</strong>
+              <span data-i18n="trust.halalSub">Santan murni &amp; rempah Nusantara asli</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">✦</span>
+            <div>
+              <strong data-i18n="trust.vacuumTitle">Kemasan Vakum Tahan Lama</strong>
+              <span data-i18n="trust.vacuumSub">Aman suhu ruang hingga 30 hari</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">⚡</span>
+            <div>
+              <strong data-i18n="trust.shipTitle">Kirim Cepat &amp; Lacak Live</strong>
+              <span data-i18n="trust.shipSub">Kurir lokal Shareloc &amp; ekspedisi</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">★</span>
+            <div>
+              <strong data-i18n="trust.ratingTitle">Rating 5.0 Shopee Official</strong>
+              <span data-i18n="trust.ratingSub">Dipercaya ratusan pelanggan tetap</span>
+            </div>
+          </div>
+        </div>
+
         <div class="section-header">
           <h2 class="section-title" data-i18n="menu.heading">Menu Andalan</h2>
           <p class="section-desc" data-i18n="menu.desc">
@@ -150,6 +183,53 @@
             <span class="pg-chip pg-chip-shopee">Shopee Order ID &amp; ShopeePay</span>
             <span class="pg-chip" data-i18n="services.pgCod">COD Kurir Lokal</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ulasan Pelanggan -->
+    <section class="section section-alt" id="ulasan-pelanggan">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="reviews.heading">Kata Pelanggan Kami</h2>
+          <p class="section-desc" data-i18n="reviews.desc">
+            Pengalaman nyata pelanggan dari WhatsApp, Shopee Official, dan pemesanan langsung.
+          </p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 bintang">★★★★★</div>
+            <p class="testimonial-quote" data-i18n="reviews.r1.quote">
+              “Dagingnya empuk banget, bumbunya meresap sampai ke dalam dan nggak terlalu berminyak. Praktis buat stok sahur &amp; bekal perjalanan.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Rina Wulandari</strong>
+              <span data-i18n="reviews.r1.meta">Pembeli Terverifikasi • Shopee Official</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 bintang">★★★★★</div>
+            <p class="testimonial-quote" data-i18n="reviews.r2.quote">
+              “Order lewat web langsung dapat kode tracking &amp; QRIS. Repeat order nggak perlu kirim shareloc lagi karena sudah tersimpan otomatis.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Budi Santoso</strong>
+              <span data-i18n="reviews.r2.meta">Pelanggan Tetap • Jakarta Selatan</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 bintang">★★★★★</div>
+            <p class="testimonial-quote" data-i18n="reviews.r3.quote">
+              “Paket Hampers 3 Tungku (Daging + Paru) sangat rapi kemasannya dan pas buat bingkisan keluarga. Dedak rendang parunya juara!”
+            </p>
+            <div class="testimonial-author">
+              <strong>Siti Rahmawati</strong>
+              <span data-i18n="reviews.r3.meta">Pembeli Terverifikasi • WhatsApp Order</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -256,6 +336,11 @@
       &copy; 2026 Rendang Daging 3 Tungku. Hak Cipta Dilindungi.
     </div>
   </footer>
+
+  <a href="https://wa.me/6281802055888" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Chat WhatsApp Rendang 3 Tungku">
+    <span class="wa-float-dot" aria-hidden="true">WA</span>
+    <span data-i18n="common.chatWa">Chat WhatsApp</span>
+  </a>
 
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
