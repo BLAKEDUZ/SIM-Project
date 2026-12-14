@@ -130,14 +130,15 @@
 
       '<div class="panel-card">' +
         '<div class="panel-card-header">' +
-          '<h2 class="panel-card-title">Buku Kas Otomatis (Pemasukan &amp; Pengeluaran)</h2>' +
-          '<div style="display:flex; gap:0.4rem;">' +
-            '<button type="button" class="btn btn-sm ' + (ledgerFilter === "all" ? "btn-maroon" : "btn-ghost") + '" data-ledger-filter="all">Semua</button>' +
-            '<button type="button" class="btn btn-sm ' + (ledgerFilter === "income" ? "btn-maroon" : "btn-ghost") + '" data-ledger-filter="income">Kas Masuk</button>' +
-            '<button type="button" class="btn btn-sm ' + (ledgerFilter === "expense" ? "btn-maroon" : "btn-ghost") + '" data-ledger-filter="expense">Kas Keluar</button>' +
+          '<h2 class="panel-card-title">' + (isEn ? "Automated Cashbook (Income &amp; Expenses)" : "Buku Kas Otomatis (Pemasukan &amp; Pengeluaran)") + "</h2>" +
+          '<div style="display:flex; flex-wrap:wrap; gap:0.4rem;">' +
+            '<button type="button" class="btn btn-sm ' + (ledgerFilter === "all" ? "btn-maroon" : "btn-ghost") + '" data-ledger-filter="all">' + (isEn ? "All" : "Semua") + "</button>" +
+            '<button type="button" class="btn btn-sm ' + (ledgerFilter === "income" ? "btn-maroon" : "btn-ghost") + '" data-ledger-filter="income">' + (isEn ? "Cash In" : "Kas Masuk") + "</button>" +
+            '<button type="button" class="btn btn-sm ' + (ledgerFilter === "expense" ? "btn-maroon" : "btn-ghost") + '" data-ledger-filter="expense">' + (isEn ? "Cash Out" : "Kas Keluar") + "</button>" +
+            '<button type="button" class="btn btn-gold btn-sm" data-erp-export-csv="1">' + (isEn ? "Export CSV" : "Export CSV") + "</button>" +
           "</div>" +
         "</div>" +
-        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Kode &amp; Waktu</th><th>Jenis</th><th>Deskripsi</th><th>Gross</th><th>Fee</th><th>Net Kas</th></tr></thead><tbody>' +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>' + (isEn ? "Code &amp; Time" : "Kode &amp; Waktu") + "</th><th>" + (isEn ? "Type" : "Jenis") + "</th><th>" + (isEn ? "Description" : "Deskripsi") + "</th><th>Gross</th><th>Fee</th><th>" + (isEn ? "Net Cash" : "Net Kas") + "</th></tr></thead><tbody>" +
         ledgerRows +
         "</tbody></table></div>" +
       "</div>";
@@ -256,6 +257,37 @@
         if (filterBtn) {
           ledgerFilter = filterBtn.getAttribute("data-ledger-filter");
           renderErpPanel(Store.getState());
+          return;
+        }
+
+        var csvBtn = ev.target.closest("button[data-erp-export-csv]");
+        if (csvBtn) {
+          var txs = Store.getState().financialTransactions || [];
+          var header = ["TxCode", "Date", "Type", "Category", "Description", "GrossAmount", "FeeAmount", "NetAmount"];
+          var lines = [header.join(",")];
+          txs.forEach(function (tx) {
+            var row = [
+              tx.txCode,
+              tx.recordedAt,
+              tx.txType,
+              tx.category,
+              '"' + String(tx.description || "").replace(/"/g, '""') + '"',
+              tx.grossAmount,
+              tx.feeAmount || 0,
+              tx.netAmount
+            ];
+            lines.push(row.join(","));
+          });
+          var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "rendang-3-tungku-erp-ledger-" + new Date().toISOString().slice(0, 10) + ".csv";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          Utils.showToast(I18n && I18n.getLang() === "en" ? "ERP ledger CSV exported." : "Buku kas ERP berhasil diexport ke CSV.", "ok");
           return;
         }
 
