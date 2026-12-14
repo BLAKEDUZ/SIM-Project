@@ -34,16 +34,60 @@
     }
 
     var pgSelect = document.getElementById("paymentMethod");
+    var cardsList = document.getElementById("paymentCardsList");
+    var badgeMap = {
+      qris: "QRIS",
+      va_bca: "BCA VA",
+      va_bri: "BRIVA",
+      va_mandiri: "MANDIRI VA",
+      ewallet_ovo: "E-WALLET",
+      shopee_pay: "SHOPEEPAY",
+      transfer_manual: "BANK",
+      cod: "COD"
+    };
+
     if (pgSelect) {
-      var prevPg = pgSelect.value;
-      pgSelect.innerHTML = Object.keys(Config.PAYMENT_GATEWAYS)
+      var prevPg = pgSelect.value || "qris";
+      var codes = Object.keys(Config.PAYMENT_GATEWAYS);
+      pgSelect.innerHTML = codes
         .map(function (code) {
           var gw = Config.PAYMENT_GATEWAYS[code];
           return '<option value="' + Utils.escapeHtml(code) + '">' + Utils.escapeHtml(I18n.tPaymentLabel(code, gw.label)) + "</option>";
         })
         .join("");
-      if (prevPg) pgSelect.value = prevPg;
+      pgSelect.value = prevPg;
+
+      if (cardsList) {
+        cardsList.innerHTML = codes
+          .map(function (code) {
+            var gw = Config.PAYMENT_GATEWAYS[code];
+            var isActive = code === pgSelect.value;
+            var label = I18n.tPaymentLabel(code, gw.label);
+            return (
+              '<button type="button" class="payment-card-option' + (isActive ? " active" : "") + '" data-pg-code="' + Utils.escapeHtml(code) + '" role="radio" aria-checked="' + String(isActive) + '">' +
+                "<span>" +
+                  '<span class="payment-card-title">' + Utils.escapeHtml(label) + "</span>" +
+                  '<span class="payment-card-sub">' + Utils.escapeHtml(gw.provider) + "</span>" +
+                "</span>" +
+                '<span class="payment-card-badge">' + Utils.escapeHtml(badgeMap[code] || "PAY") + "</span>" +
+              "</button>"
+            );
+          })
+          .join("");
+      }
     }
+  }
+
+  function syncPaymentCardsActive() {
+    var pgSelect = document.getElementById("paymentMethod");
+    var cardsList = document.getElementById("paymentCardsList");
+    if (!pgSelect || !cardsList) return;
+    var activeCode = pgSelect.value;
+    cardsList.querySelectorAll(".payment-card-option").forEach(function (card) {
+      var match = card.getAttribute("data-pg-code") === activeCode;
+      card.classList.toggle("active", match);
+      card.setAttribute("aria-checked", String(match));
+    });
   }
 
   function applyInitialQuerySku(state) {
@@ -76,31 +120,25 @@
       if (payment) payment.value = "shopee_pay";
       if (badge) {
         badge.className = "pill pill-shopee";
-        badge.textContent = "Shopee Official Sync";
+        badge.textContent = "Shopee Official";
       }
     } else if (channelName === "whatsapp") {
       if (fulfillment && fulfillment.value === "shopee_courier") fulfillment.value = "delivery";
       if (payment && payment.value === "shopee_pay") payment.value = "qris";
       if (badge) {
         badge.className = "pill pill-stock-ok";
-        badge.textContent = "WhatsApp CRM";
-      }
-    } else if (channelName === "direct") {
-      if (fulfillment) fulfillment.value = "pickup";
-      if (payment && payment.value === "shopee_pay") payment.value = "qris";
-      if (badge) {
-        badge.className = "pill pill-gold";
-        badge.textContent = "Kasir Langsung";
+        badge.textContent = "WhatsApp";
       }
     } else {
       if (fulfillment && fulfillment.value === "shopee_courier") fulfillment.value = "delivery";
       if (payment && payment.value === "shopee_pay") payment.value = "qris";
       if (badge) {
         badge.className = "pill pill-gold";
-        badge.textContent = "Web Storefront";
+        badge.textContent = I18n.t("order.chWeb");
       }
     }
 
+    syncPaymentCardsActive();
     var state = Store.getState();
     renderProductSelector(state);
     recalculateSummary(state);
@@ -558,6 +596,20 @@
       renderInvoiceBox(Store.getState(), activeInvoiceOrderId);
       document.getElementById("gatewayInvoiceBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+
+    var cardsList = document.getElementById("paymentCardsList");
+    if (cardsList) {
+      cardsList.addEventListener("click", function (ev) {
+        var card = ev.target.closest("button[data-pg-code]");
+        if (!card) return;
+        var pgSelect = document.getElementById("paymentMethod");
+        if (pgSelect) {
+          pgSelect.value = card.getAttribute("data-pg-code");
+          syncPaymentCardsActive();
+          recalculateSummary(Store.getState());
+        }
+      });
+    }
 
     var copyBtn = document.getElementById("btnCopyOrderCode");
     if (copyBtn) {

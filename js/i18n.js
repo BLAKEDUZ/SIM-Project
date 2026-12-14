@@ -128,15 +128,14 @@
       "footer.copyright": "© 2026 Rendang Daging 3 Tungku. Hak Cipta Dilindungi.",
 
       // Order Page
-      "order.bannerTitle": "Pesan & Pembayaran Terpadu",
-      "order.bannerSub": "Satu alur untuk pesanan Web, WhatsApp, dan Shopee ID — lengkap dengan Shareloc tersimpan & Payment Gateway QRIS / VA.",
-      "order.step1Title": "1. Kanal Pesanan & Data Pelanggan (CRM)",
-      "order.syncBadge": "Sinkron SCM & ERP",
-      "order.channelLabel": "Pilih Kanal Pesanan",
-      "order.chWeb": "Web Storefront",
+      "order.bannerTitle": "Checkout",
+      "order.bannerSub": "Pemesanan mudah & aman melalui Website Resmi, WhatsApp, atau Shopee — lengkap dengan pelacakan langsung & QRIS / Virtual Account.",
+      "order.step1Title": "Kontak & Alamat Pengiriman",
+      "order.syncBadge": "Cepat & Terintegrasi",
+      "order.channelLabel": "Kanal Pemesanan",
+      "order.chWeb": "Website Resmi",
       "order.chWa": "WhatsApp",
       "order.chShopee": "Shopee (Sync ID)",
-      "order.chDirect": "Kasir Langsung",
       "order.shopeeBoxTitle": "Sinkronisasi Order Shopee Official",
       "order.shopeePriceBadge": "Harga Toko Shopee Aktif",
       "order.shopeeOrderId": "Shopee Order ID",
@@ -163,12 +162,13 @@
       "order.slotLabel": "Jadwal Masak / Stok",
       "order.notesLabel": "Catatan Pesanan / Ucapan Hampers",
       "order.notesPlaceholder": "Opsional: titip satpam, level pedas, atau teks kartu ucapan",
-      "order.step3Title": "3. Payment Gateway & Ringkasan",
+      "order.step3Title": "Pesananmu",
       "order.noItems": "Belum ada menu dipilih.",
       "order.subtotal": "Subtotal Menu",
       "order.shipping": "Ongkos Kirim",
       "order.total": "Total Tagihan",
-      "order.paymentLabel": "Metode Payment Gateway",
+      "order.paymentLabel": "Pembayaran",
+      "order.sslNotice": "Pembayaran terenkripsi sehingga detail transaksi Anda tetap aman.",
       "order.feeHint": "Biaya layanan gateway dicatat otomatis ke buku kas ERP.",
       "order.gatewayFeeHint": "Provider: {provider} • Estimasi fee transaksi {fee} (bersih masuk kas ERP: {net}).",
       "order.markPaidLabel": "Langsung tandai lunas (untuk order WA/Shopee yang sudah terbayar)",
@@ -411,15 +411,14 @@
       "footer.copyright": "© 2026 Rendang Daging 3 Tungku. All Rights Reserved.",
 
       // Order Page
-      "order.bannerTitle": "Unified Order & Payment",
-      "order.bannerSub": "One seamless flow for Web, WhatsApp, and Shopee ID orders — with saved GPS pins & QRIS / Virtual Account Payment Gateway.",
-      "order.step1Title": "1. Order Channel & Customer Details (CRM)",
-      "order.syncBadge": "Synced to SCM & ERP",
-      "order.channelLabel": "Select Order Channel",
-      "order.chWeb": "Web Storefront",
+      "order.bannerTitle": "Checkout",
+      "order.bannerSub": "Fast, secure ordering via Official Website, WhatsApp, or Shopee — with live tracking & QRIS / Virtual Account.",
+      "order.step1Title": "Contact & Delivery Address",
+      "order.syncBadge": "Fast & Integrated",
+      "order.channelLabel": "Order Channel",
+      "order.chWeb": "Official Website",
       "order.chWa": "WhatsApp",
       "order.chShopee": "Shopee (Sync ID)",
-      "order.chDirect": "Walk-In / POS",
       "order.shopeeBoxTitle": "Official Shopee Order Sync",
       "order.shopeePriceBadge": "Shopee Store Pricing Active",
       "order.shopeeOrderId": "Shopee Order ID",
@@ -446,12 +445,13 @@
       "order.slotLabel": "Cooking Batch / Stock",
       "order.notesLabel": "Order Notes / Hamper Card Message",
       "order.notesPlaceholder": "Optional: leave with security, spice level, or greeting card text",
-      "order.step3Title": "3. Payment Gateway & Summary",
+      "order.step3Title": "Your Order",
       "order.noItems": "No items selected yet.",
       "order.subtotal": "Menu Subtotal",
       "order.shipping": "Shipping Fee",
       "order.total": "Total Amount",
-      "order.paymentLabel": "Payment Gateway Method",
+      "order.paymentLabel": "Payment",
+      "order.sslNotice": "SSL encrypted checkout keeps your payment details safe.",
       "order.feeHint": "Gateway service fees are automatically recorded in the ERP cashbook.",
       "order.gatewayFeeHint": "Provider: {provider} • Est. transaction fee {fee} (net to ERP cashbook: {net}).",
       "order.markPaidLabel": "Mark as paid immediately (for pre-paid WA/Shopee orders)",
@@ -625,10 +625,9 @@
   };
 
   var CHANNEL_EN = {
-    web: "Web Storefront",
+    web: "Official Website",
     whatsapp: "WhatsApp",
-    shopee: "Shopee",
-    direct: "Walk-In / POS"
+    shopee: "Shopee"
   };
 
   var PG_LABEL_EN = {

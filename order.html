@@ -40,30 +40,29 @@
 
   <section class="page-banner" style="background-image: url('assets/img/hero-padang-flatlay.jpg');">
     <div class="page-banner-inner">
-      <h1 data-i18n="order.bannerTitle">Pesan &amp; Pembayaran Terpadu</h1>
-      <p data-i18n="order.bannerSub">Satu alur untuk pesanan Web, WhatsApp, dan Shopee ID — lengkap dengan Shareloc tersimpan &amp; Payment Gateway QRIS / VA.</p>
+      <h1 data-i18n="order.bannerTitle">Checkout</h1>
+      <p data-i18n="order.bannerSub">Pemesanan mudah &amp; aman melalui Website Resmi, WhatsApp, atau Shopee — lengkap dengan pelacakan langsung &amp; QRIS / Virtual Account.</p>
     </div>
   </section>
 
   <main class="section">
     <div class="container">
       <div class="checkout-grid">
-        <!-- Kolom Kiri: Form CRM & Pilihan Produk -->
+        <!-- Kolom Kiri: Form Kontak, Alamat & Pilihan Produk -->
         <section class="panel-card" aria-labelledby="orderFormHeading">
           <div class="panel-card-header">
-            <h2 class="panel-card-title" id="orderFormHeading" data-i18n="order.step1Title">1. Kanal Pesanan &amp; Data Pelanggan (CRM)</h2>
-            <span class="pill pill-gold" data-i18n="order.syncBadge">Sinkron SCM &amp; ERP</span>
+            <h2 class="panel-card-title" id="orderFormHeading" data-i18n="order.step1Title">Kontak &amp; Alamat Pengiriman</h2>
+            <span class="pill pill-gold" data-i18n="order.syncBadge">Cepat &amp; Terintegrasi</span>
           </div>
 
           <form id="checkoutForm" novalidate>
             <!-- Pilih Kanal -->
             <div class="form-field">
-              <label data-i18n="order.channelLabel">Pilih Kanal Pesanan</label>
-              <div class="channel-tabs" id="channelTabs" role="tablist">
-                <button type="button" class="channel-btn active" data-channel="web" data-i18n="order.chWeb">Web Storefront</button>
+              <label data-i18n="order.channelLabel">Kanal Pemesanan</label>
+              <div class="channel-tabs channel-tabs-3" id="channelTabs" role="tablist">
+                <button type="button" class="channel-btn active" data-channel="web" data-i18n="order.chWeb">Website Resmi</button>
                 <button type="button" class="channel-btn" data-channel="whatsapp" data-i18n="order.chWa">WhatsApp</button>
                 <button type="button" class="channel-btn" data-channel="shopee" data-i18n="order.chShopee">Shopee (Sync ID)</button>
-                <button type="button" class="channel-btn" data-channel="direct" data-i18n="order.chDirect">Kasir Langsung</button>
               </div>
             </div>
 
@@ -164,12 +163,12 @@
           </form>
         </section>
 
-        <!-- Kolom Kanan: Payment Gateway & Ringkasan -->
+        <!-- Kolom Kanan: Pembayaran & Pesananmu -->
         <aside>
           <div class="panel-card">
             <div class="panel-card-header">
-              <h2 class="panel-card-title" data-i18n="order.step3Title">3. Payment Gateway &amp; Ringkasan</h2>
-              <span class="pill pill-stock-ok" id="summaryChannelBadge">Web Storefront</span>
+              <h2 class="panel-card-title" data-i18n="order.step3Title">Pesananmu</h2>
+              <span class="pill pill-stock-ok" id="summaryChannelBadge">Website Resmi</span>
             </div>
 
             <div id="summaryItemsBox" style="margin-bottom:0.75rem; font-size:0.88rem; color:var(--ink-500);" data-i18n="order.noItems">
@@ -189,12 +188,19 @@
               <span class="tnum" id="summaryTotal">Rp 15.000</span>
             </div>
 
-            <div class="form-field" style="margin-top:1.1rem;">
-              <label for="paymentMethod" data-i18n="order.paymentLabel">Metode Payment Gateway</label>
-              <select id="paymentMethod" class="select">
-                <!-- Diisi dari Config.PAYMENT_GATEWAYS -->
+            <div class="form-field" style="margin-top:1.25rem;">
+              <label for="paymentMethod" style="font-weight:800; text-transform:uppercase; letter-spacing:0.04em; font-size:0.82rem;" data-i18n="order.paymentLabel">Pembayaran</label>
+              <div class="ssl-notice">
+                <span class="ssl-lock" aria-hidden="true">🔒</span>
+                <span data-i18n="order.sslNotice">Pembayaran terenkripsi sehingga detail transaksi Anda tetap aman.</span>
+              </div>
+              <div class="payment-card-list" id="paymentCardsList" role="radiogroup" aria-label="Metode Pembayaran">
+                <!-- Diisi interaktif oleh js/order.js -->
+              </div>
+              <select id="paymentMethod" class="select" hidden>
+                <!-- Tetap disinkronkan oleh js/order.js -->
               </select>
-              <div style="margin-top:0.35rem; font-size:0.78rem; color:var(--ink-500);" id="gatewayFeeHint" data-i18n="order.feeHint">
+              <div style="margin-top:0.45rem; font-size:0.78rem; color:var(--ink-500);" id="gatewayFeeHint" data-i18n="order.feeHint">
                 Biaya layanan gateway dicatat otomatis ke buku kas ERP.
               </div>
             </div>

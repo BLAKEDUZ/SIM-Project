@@ -26,10 +26,9 @@
     },
 
     CHANNELS: {
-      web: { label: "Web Storefront", badgeClass: "pill-gold" },
+      web: { label: "Website Resmi", badgeClass: "pill-gold" },
       whatsapp: { label: "WhatsApp", badgeClass: "pill-stock-ok" },
-      shopee: { label: "Shopee", badgeClass: "pill-shopee" },
-      direct: { label: "Kasir Langsung", badgeClass: "pill-gold" }
+      shopee: { label: "Shopee", badgeClass: "pill-shopee" }
     },
 
     PAYMENT_GATEWAYS: {

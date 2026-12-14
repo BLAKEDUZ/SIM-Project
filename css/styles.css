@@ -1522,3 +1522,97 @@ html {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Checkout Editorial Payment Cards (Adidas-inspired Clean Checkout)
+   -------------------------------------------------------------------------- */
+.channel-tabs-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ssl-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background-color: #F3F4F6;
+  border-radius: var(--radius-sm);
+  padding: 0.62rem 0.85rem;
+  font-size: 0.79rem;
+  color: var(--ink-700);
+  margin-bottom: 0.7rem;
+}
+
+.ssl-lock {
+  font-size: 0.88rem;
+  line-height: 1;
+}
+
+.payment-card-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.payment-card-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  background-color: var(--white);
+  border: 1.5px solid #D6D3D1;
+  border-radius: var(--radius-sm);
+  padding: 0.82rem 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.payment-card-option:hover {
+  border-color: var(--maroon-700);
+  background-color: #FFFBF7;
+}
+
+.payment-card-option.active {
+  border-color: var(--maroon-700);
+  background-color: #FFF7F5;
+  box-shadow: 0 0 0 1px var(--maroon-700);
+}
+
+.payment-card-title {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.payment-card-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-500);
+  margin-top: 0.1rem;
+}
+
+.payment-card-badge {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid #D6D3D1;
+  background-color: #F9FAFB;
+  color: var(--ink-900);
+}
+
+.payment-card-option.active .payment-card-badge {
+  background-color: var(--maroon-700);
+  border-color: var(--maroon-700);
+  color: var(--white);
+}
+
+@media (max-width: 640px) {
+  .channel-tabs-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
