@@ -139,6 +139,8 @@
       "order.chWeb": "Website Resmi",
       "order.chWa": "WhatsApp",
       "order.chShopee": "Shopee (Sync ID)",
+      "order.chDirect": "Kasir Langsung",
+      "order.openShopeeStore": "Buka Toko Shopee ↗",
       "order.shopeeBoxTitle": "Sinkronisasi Order Shopee Official",
       "order.shopeePriceBadge": "Harga Toko Shopee Aktif",
       "order.shopeeOrderId": "Shopee Order ID",
@@ -222,6 +224,11 @@
       "track.paid": "Lunas ({provider})",
       "track.refunded": "Refund",
       "track.pendingPay": "Menunggu Pembayaran",
+      "track.btnConfirmPay": "Simulasikan Pembayaran Lunas (Gateway)",
+      "track.btnConfirmReceived": "Konfirmasi Pesanan Diterima (Selesai)",
+      "track.codNote": "Pembayaran COD otomatis dilunaskan ke buku kas ERP saat pesanan diterima.",
+      "track.paySuccessToast": "Pembayaran {code} lunas & masuk Buku Kas ERP!",
+      "track.completeSuccessToast": "Pesanan {code} selesai diterima! CRM, SCM & ERP tersinkron.",
       "track.footer": "© 2026 Rendang Daging 3 Tungku • Pelacakan Terintegrasi CRM & SCM.",
 
       // Admin Page
@@ -425,6 +432,8 @@
       "order.chWeb": "Official Website",
       "order.chWa": "WhatsApp",
       "order.chShopee": "Shopee (Sync ID)",
+      "order.chDirect": "Walk-In / POS",
+      "order.openShopeeStore": "Open Shopee Store ↗",
       "order.shopeeBoxTitle": "Official Shopee Order Sync",
       "order.shopeePriceBadge": "Shopee Store Pricing Active",
       "order.shopeeOrderId": "Shopee Order ID",
@@ -508,6 +517,11 @@
       "track.paid": "Paid ({provider})",
       "track.refunded": "Refunded",
       "track.pendingPay": "Awaiting Payment",
+      "track.btnConfirmPay": "Simulate Payment Confirmed (Gateway)",
+      "track.btnConfirmReceived": "Confirm Order Received (Complete)",
+      "track.codNote": "COD payment is automatically settled in the ERP cashbook when marked received.",
+      "track.paySuccessToast": "Payment for {code} confirmed & recorded in ERP!",
+      "track.completeSuccessToast": "Order {code} completed! CRM, SCM & ERP synced.",
       "track.footer": "© 2026 Rendang Daging 3 Tungku • Integrated CRM & SCM Tracking.",
 
       // Admin Page
@@ -633,7 +647,8 @@
   var CHANNEL_EN = {
     web: "Official Website",
     whatsapp: "WhatsApp",
-    shopee: "Shopee"
+    shopee: "Shopee",
+    direct: "Walk-In / POS"
   };
 
   var PG_LABEL_EN = {

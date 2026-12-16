@@ -162,6 +162,13 @@
         badge.className = "pill pill-stock-ok";
         badge.textContent = "WhatsApp";
       }
+    } else if (channelName === "direct") {
+      if (fulfillment) fulfillment.value = "pickup";
+      if (payment && payment.value === "shopee_pay") payment.value = "qris";
+      if (badge) {
+        badge.className = "pill pill-stock-ok";
+        badge.textContent = I18n.t("order.chDirect");
+      }
     } else {
       if (fulfillment && fulfillment.value === "shopee_courier") fulfillment.value = "delivery";
       if (payment && payment.value === "shopee_pay") payment.value = "qris";
@@ -454,7 +461,9 @@
         found.name +
         " • " +
         found.totalOrders +
-        "x order): Alamat & link Shareloc Google Maps terisi otomatis.";
+        "x order • Total: " +
+        Utils.formatRupiah(found.totalSpent || 0) +
+        "): Alamat & link Shareloc Google Maps terisi otomatis.";
     } else {
       banner.hidden = true;
       if (!silent) {
@@ -504,6 +513,7 @@
       recalculateSummary(Store.getState());
     });
     document.getElementById("paymentMethod").addEventListener("change", function () {
+      syncPaymentCardsActive();
       recalculateSummary(Store.getState());
     });
 

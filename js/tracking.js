@@ -109,6 +109,22 @@
           .join("");
 
         var mapsHref = Utils.formatMapsHref(order.mapsUrl, order.deliveryAddress);
+        var canCustomerPay =
+          order.orderStatus !== "cancelled" &&
+          order.paymentStatus === "pending" &&
+          order.paymentMethod !== "cod";
+        var canCustomerComplete =
+          order.orderStatus === "in_transit" ||
+          (order.fulfillmentType === "pickup" &&
+            (order.orderStatus === "confirmed" || order.orderStatus === "packed"));
+        var codNoteHtml =
+          order.paymentMethod === "cod" &&
+          order.paymentStatus === "pending" &&
+          order.orderStatus !== "cancelled"
+            ? '<div style="margin-top:0.55rem; font-size:0.78rem; color:var(--ink-500);">' +
+              Utils.escapeHtml(I18n.t("track.codNote")) +
+              "</div>"
+            : "";
 
         return (
           '<article class="panel-card" style="margin-bottom:1.5rem;">' +
@@ -139,9 +155,16 @@
                   "<div><strong>" + Utils.escapeHtml(I18n.t("track.recipient")) + "</strong> " + Utils.escapeHtml(order.customerName) + " (" + Utils.escapeHtml(order.customerPhone) + ")</div>" +
                   '<div style="margin-top:0.25rem;"><strong>' + Utils.escapeHtml(I18n.t("track.address")) + "</strong> " + Utils.escapeHtml(order.deliveryAddress) + "</div>" +
                   '<div style="margin-top:0.25rem;"><strong>' + Utils.escapeHtml(I18n.t("track.courier")) + "</strong> " + Utils.escapeHtml((del && del.courierName) || "Dapur 3 Tungku") + "</div>" +
-                  '<div style="margin-top:0.65rem;">' +
+                  '<div style="margin-top:0.65rem; display:flex; flex-wrap:wrap; gap:0.45rem;">' +
                     '<a href="' + Utils.escapeHtml(mapsHref) + '" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm">' + Utils.escapeHtml(I18n.t("track.openMaps")) + "</a>" +
+                    (canCustomerPay
+                      ? '<button type="button" class="btn btn-gold btn-sm" data-track-pay="' + Utils.escapeHtml(order.id) + '">' + Utils.escapeHtml(I18n.t("track.btnConfirmPay")) + "</button>"
+                      : "") +
+                    (canCustomerComplete
+                      ? '<button type="button" class="btn btn-maroon btn-sm" data-track-complete="' + Utils.escapeHtml(order.id) + '">' + Utils.escapeHtml(I18n.t("track.btnConfirmReceived")) + "</button>"
+                      : "") +
                   "</div>" +
+                  codNoteHtml +
                 "</div>" +
               "</div>" +
 
@@ -173,6 +196,35 @@
         renderResults(Store.getState());
       });
     });
+
+    var root = document.getElementById("trackingResultRoot");
+    if (root) {
+      root.addEventListener("click", function (ev) {
+        var payBtn = ev.target.closest("button[data-track-pay]");
+        if (payBtn) {
+          try {
+            var paid = Store.confirmPaymentGateway(
+              payBtn.getAttribute("data-track-pay"),
+              "Pelanggan (Tracking Portal)"
+            );
+            Utils.showToast(I18n.t("track.paySuccessToast", { code: paid.orderCode }), "ok");
+          } catch (err) {
+            Utils.showToast(err.message || "Gagal konfirmasi pembayaran.", "err");
+          }
+          return;
+        }
+
+        var completeBtn = ev.target.closest("button[data-track-complete]");
+        if (completeBtn) {
+          try {
+            var completed = Store.completeCustomerOrder(completeBtn.getAttribute("data-track-complete"));
+            Utils.showToast(I18n.t("track.completeSuccessToast", { code: completed.orderCode }), "ok");
+          } catch (err) {
+            Utils.showToast(err.message || "Gagal menyelesaikan pesanan.", "err");
+          }
+        }
+      });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
