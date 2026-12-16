@@ -193,11 +193,12 @@
         return p.isActive !== false;
       })
       .map(function (product) {
-        var currentQty = cartQuantities[product.id] || 0;
+        var rawQty = cartQuantities[product.id];
+        var currentQty = Utils.isValidQuantity(rawQty, 0) ? Number(rawQty) : 0;
         if (currentQty > product.stockQty) {
           currentQty = product.stockQty;
-          cartQuantities[product.id] = currentQty;
         }
+        cartQuantities[product.id] = currentQty;
         var unitPrice = selectedChannel === "shopee" ? product.shopeePrice : product.sellingPrice;
         var outOfStock = product.stockQty <= 0;
         var stockText = outOfStock ? I18n.t("order.stockOut") : I18n.t("order.stockCount", { qty: product.stockQty });
@@ -216,7 +217,7 @@
             "</div>" +
             '<div class="qty-stepper">' +
               '<button type="button" data-action="dec" data-id="' + Utils.escapeHtml(product.id) + '" ' + (currentQty <= 0 ? "disabled" : "") + ">-</button>" +
-              '<span class="tnum">' + currentQty + "</span>" +
+              '<input type="number" class="qty-input tnum" min="0" max="' + Utils.escapeHtml(String(product.stockQty)) + '" step="1" inputmode="numeric" value="' + currentQty + '" data-qty-id="' + Utils.escapeHtml(product.id) + '" aria-label="Kuantitas ' + Utils.escapeHtml(localized.name) + '"' + (outOfStock ? " disabled" : "") + ">" +
               '<button type="button" data-action="inc" data-id="' + Utils.escapeHtml(product.id) + '" ' + (outOfStock || currentQty >= product.stockQty ? "disabled" : "") + ">+</button>" +
             "</div>" +
           "</div>"
@@ -488,7 +489,8 @@
       });
     });
 
-    document.getElementById("productSelectorList").addEventListener("click", function (ev) {
+    var productSelector = document.getElementById("productSelectorList");
+    productSelector.addEventListener("click", function (ev) {
       var btn = ev.target.closest("button[data-action]");
       if (!btn) return;
       var id = btn.getAttribute("data-id");
@@ -499,12 +501,86 @@
       });
       if (!prod) return;
 
-      var cur = cartQuantities[id] || 0;
+      var cur = Utils.isValidQuantity(cartQuantities[id], 0) ? Number(cartQuantities[id]) : 0;
       if (action === "inc" && cur < prod.stockQty) {
         cartQuantities[id] = cur + 1;
       } else if (action === "dec" && cur > 0) {
         cartQuantities[id] = cur - 1;
       }
+      document.getElementById("errProductSelection").textContent = "";
+      renderProductSelector(state);
+      recalculateSummary(state);
+    });
+
+    productSelector.addEventListener("keydown", function (ev) {
+      if (!ev.target.classList || !ev.target.classList.contains("qty-input")) return;
+      if (["-", "+", "e", "E", ".", ","].indexOf(ev.key) >= 0) {
+        ev.preventDefault();
+      }
+    });
+
+    productSelector.addEventListener("input", function (ev) {
+      var inputEl = ev.target;
+      if (!inputEl.classList || !inputEl.classList.contains("qty-input")) return;
+      var id = inputEl.getAttribute("data-qty-id");
+      var state = Store.getState();
+      var prod = state.products.find(function (p) {
+        return p.id === id;
+      });
+      if (!prod) return;
+
+      var raw = String(inputEl.value || "").trim();
+      var errEl = document.getElementById("errProductSelection");
+      if (raw === "") {
+        cartQuantities[id] = 0;
+        errEl.textContent = "Kuantitas produk tidak boleh kosong (isi 0 atau minimal 1).";
+        recalculateSummary(state);
+        return;
+      }
+
+      if (!/^\d+$/.test(raw)) {
+        cartQuantities[id] = 0;
+        inputEl.value = "0";
+        errEl.textContent = "Kuantitas produk tidak boleh bernilai negatif atau desimal.";
+        recalculateSummary(state);
+        return;
+      }
+
+      var parsed = Number(raw);
+      if (parsed > prod.stockQty) {
+        parsed = prod.stockQty;
+        inputEl.value = String(parsed);
+        errEl.textContent = "Maksimal stok " + prod.name + " tersisa " + prod.stockQty + " pouch.";
+      } else {
+        errEl.textContent = "";
+      }
+      cartQuantities[id] = parsed;
+
+      var stepper = inputEl.closest(".qty-stepper");
+      if (stepper) {
+        var decBtn = stepper.querySelector('button[data-action="dec"]');
+        var incBtn = stepper.querySelector('button[data-action="inc"]');
+        if (decBtn) decBtn.disabled = parsed <= 0;
+        if (incBtn) incBtn.disabled = prod.stockQty <= 0 || parsed >= prod.stockQty;
+      }
+      recalculateSummary(state);
+    });
+
+    productSelector.addEventListener("change", function (ev) {
+      var inputEl = ev.target;
+      if (!inputEl.classList || !inputEl.classList.contains("qty-input")) return;
+      var id = inputEl.getAttribute("data-qty-id");
+      var state = Store.getState();
+      var prod = state.products.find(function (p) {
+        return p.id === id;
+      });
+      if (!prod) return;
+
+      var raw = String(inputEl.value || "").trim();
+      var nextQty = Utils.isValidQuantity(raw, 0) ? Number(raw) : 0;
+      if (nextQty > prod.stockQty) nextQty = prod.stockQty;
+      cartQuantities[id] = nextQty;
+      inputEl.value = String(nextQty);
       renderProductSelector(state);
       recalculateSummary(state);
     });
@@ -520,8 +596,33 @@
     document.getElementById("btnLookupCustomer").addEventListener("click", function () {
       lookupCustomerByPhone(false);
     });
+    document.getElementById("customerPhone").addEventListener("input", function () {
+      var errEl = document.getElementById("errCustomerPhone");
+      if (errEl.textContent && Utils.isValidIndonesianPhone(this.value)) {
+        errEl.textContent = "";
+      }
+    });
     document.getElementById("customerPhone").addEventListener("blur", function () {
+      var raw = String(this.value || "").trim();
+      var errEl = document.getElementById("errCustomerPhone");
+      if (raw && !Utils.isValidIndonesianPhone(raw)) {
+        errEl.textContent = "Format WA tidak valid (08... atau +628..., 10–15 digit angka).";
+        document.getElementById("crmMatchBanner").hidden = true;
+        return;
+      }
+      errEl.textContent = "";
       lookupCustomerByPhone(true);
+    });
+
+    ["customerName", "customerDistrict", "deliveryAddress", "shopeeUsername", "orderNotes"].forEach(function (fieldId) {
+      var el = document.getElementById(fieldId);
+      if (!el) return;
+      el.addEventListener("blur", function () {
+        if (Utils.containsUnsafeHtml(el.value)) {
+          el.value = Utils.sanitizeInputText(el.value, el.maxLength > 0 ? el.maxLength : 300);
+          Utils.showToast("Karakter HTML/XSS pada input telah dibersihkan.", "err");
+        }
+      });
     });
     document.getElementById("mapsUrl").addEventListener("input", updateMapsPreview);
     document.getElementById("deliveryAddress").addEventListener("input", updateMapsPreview);
@@ -552,40 +653,86 @@
 
       var state = Store.getState();
       var items = [];
-      state.products.forEach(function (p) {
-        var q = cartQuantities[p.id] || 0;
-        if (q > 0) items.push({ productId: p.id, qty: q });
+      var hasInvalidQtyInput = false;
+
+      document.querySelectorAll("#productSelectorList .qty-input").forEach(function (qtyInput) {
+        if (qtyInput.disabled) return;
+        var rawQty = String(qtyInput.value || "").trim();
+        var prodId = qtyInput.getAttribute("data-qty-id");
+        var prod = state.products.find(function (p) {
+          return p.id === prodId;
+        });
+        if (!Utils.isValidQuantity(rawQty, 0, prod ? prod.stockQty : undefined)) {
+          hasInvalidQtyInput = true;
+        }
       });
 
-      var phoneVal = document.getElementById("customerPhone").value;
-      var nameVal = document.getElementById("customerName").value;
-      var addrVal = document.getElementById("deliveryAddress").value;
-      var mapsVal = document.getElementById("mapsUrl").value;
-      var shopeeIdVal = document.getElementById("shopeeOrderId").value;
+      state.products.forEach(function (p) {
+        var q = cartQuantities[p.id];
+        if (Utils.isValidQuantity(q, 1, p.stockQty)) {
+          items.push({ productId: p.id, qty: Number(q) });
+        }
+      });
+
+      var rawPhoneVal = String(document.getElementById("customerPhone").value || "").trim();
+      var rawNameVal = document.getElementById("customerName").value;
+      var rawDistrictVal = document.getElementById("customerDistrict").value;
+      var rawAddrVal = document.getElementById("deliveryAddress").value;
+      var rawMapsVal = document.getElementById("mapsUrl").value;
+      var rawShopeeIdVal = document.getElementById("shopeeOrderId").value;
+      var rawShopeeUserVal = document.getElementById("shopeeUsername").value;
+      var rawNotesVal = document.getElementById("orderNotes").value;
+
+      var hadUnsafeHtml = [rawNameVal, rawDistrictVal, rawAddrVal, rawMapsVal, rawShopeeIdVal, rawShopeeUserVal, rawNotesVal].some(function (v) {
+        return Utils.containsUnsafeHtml(v);
+      });
+
+      var nameVal = Utils.sanitizeInputText(rawNameVal, 100);
+      var districtVal = Utils.sanitizeInputText(rawDistrictVal, 80);
+      var addrVal = Utils.sanitizeInputText(rawAddrVal, 300);
+      var mapsVal = Utils.sanitizeInputText(rawMapsVal, 400);
+      var shopeeIdVal = Utils.sanitizeInputText(rawShopeeIdVal, 32).toUpperCase();
+      var shopeeUserVal = Utils.sanitizeInputText(rawShopeeUserVal, 60);
+      var notesVal = Utils.sanitizeInputText(rawNotesVal, 240);
+
+      document.getElementById("customerName").value = nameVal;
+      document.getElementById("customerDistrict").value = districtVal;
+      document.getElementById("deliveryAddress").value = addrVal;
+      document.getElementById("mapsUrl").value = mapsVal;
+      document.getElementById("shopeeOrderId").value = shopeeIdVal;
+      document.getElementById("shopeeUsername").value = shopeeUserVal;
+      document.getElementById("orderNotes").value = notesVal;
+
+      if (hadUnsafeHtml) {
+        Utils.showToast("Karakter HTML/XSS berbahaya terdeteksi dan telah dibersihkan.", "err");
+      }
 
       var hasErr = false;
       if (selectedChannel === "shopee" && !Utils.isValidShopeeOrderId(shopeeIdVal)) {
         document.getElementById("errShopeeOrderId").textContent = "Wajib isi 12–20 karakter huruf/angka Shopee Order ID.";
         hasErr = true;
       }
-      if (!Utils.isValidIndonesianPhone(phoneVal)) {
-        document.getElementById("errCustomerPhone").textContent = "Format WA tidak valid (08... atau 628...).";
+      if (!Utils.isValidIndonesianPhone(rawPhoneVal)) {
+        document.getElementById("errCustomerPhone").textContent = "Format WA tidak valid (08... atau +628..., 10–15 digit angka).";
         hasErr = true;
       }
-      if (Utils.sanitizeText(nameVal, 100).length < 2) {
-        document.getElementById("errCustomerName").textContent = "Nama minimal 2 karakter.";
+      if (nameVal.length < 2) {
+        document.getElementById("errCustomerName").textContent = "Nama minimal 2 karakter (tanpa karakter HTML).";
         hasErr = true;
       }
       if (mapsVal && !Utils.isValidMapsUrl(mapsVal)) {
         document.getElementById("errMapsUrl").textContent = "Gunakan link Google Maps atau koordinat lat,lng.";
         hasErr = true;
       }
-      if (Utils.sanitizeText(addrVal, 300).length < 8) {
-        document.getElementById("errDeliveryAddress").textContent = "Alamat minimal 8 karakter.";
+      if (addrVal.length < 8) {
+        document.getElementById("errDeliveryAddress").textContent = "Alamat minimal 8 karakter (tanpa karakter HTML).";
         hasErr = true;
       }
-      if (items.length === 0) {
-        document.getElementById("errProductSelection").textContent = "Pilih minimal 1 pouch rendang.";
+      if (hasInvalidQtyInput) {
+        document.getElementById("errProductSelection").textContent = "Kuantitas produk tidak boleh kosong, negatif, desimal, atau melebihi stok.";
+        hasErr = true;
+      } else if (items.length === 0) {
+        document.getElementById("errProductSelection").textContent = "Pilih minimal 1 pouch rendang (kuantitas minimal 1).";
         hasErr = true;
       }
 
@@ -595,16 +742,16 @@
         var created = Store.createOrder({
           channel: selectedChannel,
           shopeeOrderId: shopeeIdVal,
-          shopeeUsername: document.getElementById("shopeeUsername").value,
-          customerPhone: phoneVal,
+          shopeeUsername: shopeeUserVal,
+          customerPhone: rawPhoneVal,
           customerName: nameVal,
-          district: document.getElementById("customerDistrict").value,
+          district: districtVal,
           mapsUrl: mapsVal,
           deliveryAddress: addrVal,
           fulfillmentType: document.getElementById("fulfillmentType").value,
           shippingCost: getShippingCost(),
           cookingSlot: document.getElementById("cookingSlot").value,
-          notes: document.getElementById("orderNotes").value,
+          notes: notesVal,
           paymentMethod: document.getElementById("paymentMethod").value,
           markPaidImmediately: document.getElementById("markPaidImmediately").checked,
           items: items

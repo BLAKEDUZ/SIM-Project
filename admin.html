@@ -8,6 +8,53 @@
   <meta name="theme-color" content="#4A1519">
   <link rel="icon" type="image/png" href="assets/img/logo-3tungku.png">
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .admin-session-bar {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+      padding: 0.45rem 0.85rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--white);
+    }
+    .admin-auth-modal[hidden] {
+      display: none !important;
+    }
+    .admin-auth-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(35, 16, 18, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .admin-auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md, 14px);
+      padding: 1.6rem;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+    }
+    .admin-auth-hint {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.8rem;
+      background: #FDF9F3;
+      border: 1px dashed var(--border-warm);
+      border-radius: var(--radius-sm, 8px);
+      font-size: 0.78rem;
+      color: var(--ink-500);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -37,10 +84,45 @@
     <div class="page-banner-inner">
       <h1 data-i18n="admin.bannerTitle">Panel Operasional Terpadu</h1>
       <p data-i18n="admin.bannerSub">Kelola stok bahan baku, batch masak 3 Tungku, antrean kurir ber-Shareloc, buku kas ERP, HPP, serta database pelanggan &amp; Shopee Order ID.</p>
+      <div class="admin-session-bar" id="adminSessionBar" hidden>
+        <span>Sesi aktif: <strong id="adminSessionUser">-</strong></span>
+        <button type="button" class="btn btn-gold btn-sm" id="btnAdminLogout">Logout</button>
+      </div>
     </div>
   </section>
 
-  <main class="section" style="padding-top: 2.2rem;">
+  <!-- Modal Login Wajib Panel Admin -->
+  <div class="admin-auth-modal" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+    <div class="admin-auth-card">
+      <div class="panel-card-header" style="margin-bottom:0.85rem;">
+        <h2 class="panel-card-title" id="adminAuthTitle" style="margin:0;">Login Panel Bisnis</h2>
+        <span class="pill pill-gold">Proteksi Sesi</span>
+      </div>
+      <p style="font-size:0.86rem; color:var(--ink-500); margin:0 0 1rem;">
+        Masuk dengan akun admin/operasional untuk mengakses data SCM, ERP, dan CRM Rendang Daging 3 Tungku.
+      </p>
+      <form id="adminLoginForm" novalidate>
+        <div class="form-field">
+          <label for="adminAuthUsername">Username</label>
+          <input type="text" id="adminAuthUsername" class="input" placeholder="admin" autocomplete="username" maxlength="40" required>
+        </div>
+        <div class="form-field">
+          <label for="adminAuthPassword">Kata Sandi</label>
+          <input type="password" id="adminAuthPassword" class="input" placeholder="••••••••" autocomplete="current-password" maxlength="80" required>
+        </div>
+        <span class="field-error" id="adminLoginError" style="display:block; margin-bottom:0.65rem;"></span>
+        <button type="submit" class="btn btn-maroon" style="width:100%;">Masuk ke Panel Bisnis</button>
+      </form>
+      <div class="admin-auth-hint">
+        Akun demo: <strong>admin</strong> / <code>rendang3tungku</code> atau <strong>kasir</strong> / <code>3tungku2026</code>
+      </div>
+      <div style="margin-top:0.85rem; text-align:center;">
+        <a href="index.html" style="font-size:0.82rem; color:var(--maroon-700); font-weight:600;">&larr; Kembali ke Beranda</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="section" id="adminProtectedMain" style="padding-top: 2.2rem;" hidden>
     <div class="container">
       <!-- KPI Bar Real-Time -->
       <div class="kpi-grid" id="adminKpiGrid">
@@ -129,10 +211,12 @@
                 <div class="form-field">
                   <label for="poQty" data-i18n="admin.poQty">Jumlah Beli</label>
                   <input type="number" id="poQty" class="input tnum" min="0.1" step="0.1" value="5" required>
+                  <span class="field-error" id="errPoQty"></span>
                 </div>
                 <div class="form-field">
                   <label for="poUnitCost" data-i18n="admin.poUnitCost">Harga Satuan (Rp)</label>
-                  <input type="number" id="poUnitCost" class="input tnum" min="100" step="500" required>
+                  <input type="number" id="poUnitCost" class="input tnum" min="1" step="500" required>
+                  <span class="field-error" id="errPoUnitCost"></span>
                 </div>
               </div>
               <div class="form-field">
@@ -210,7 +294,8 @@
               <div class="form-row-2">
                 <div class="form-field">
                   <label for="batchQty" data-i18n="admin.batchQty">Target Hasil (Pouch/Paket)</label>
-                  <input type="number" id="batchQty" class="input tnum" min="1" max="200" value="10" required>
+                  <input type="number" id="batchQty" class="input tnum" min="1" max="200" step="1" value="10" required>
+                  <span class="field-error" id="errBatchQty"></span>
                 </div>
                 <div class="form-field">
                   <label for="batchTungku" data-i18n="admin.batchTungku">Pilih Tungku</label>
@@ -228,7 +313,8 @@
                 </div>
                 <div class="form-field">
                   <label for="batchOverhead" data-i18n="admin.batchOverhead">Biaya Overhead Tungku (Rp)</label>
-                  <input type="number" id="batchOverhead" class="input tnum" min="0" step="1000" value="45000">
+                  <input type="number" id="batchOverhead" class="input tnum" min="0" step="1000" value="45000" required>
+                  <span class="field-error" id="errBatchOverhead"></span>
                 </div>
               </div>
 
@@ -337,6 +423,7 @@
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/utils.js"></script>
+  <script src="js/admin-auth.js"></script>
   <script src="js/seed.js"></script>
   <script src="js/store.js"></script>
   <script src="js/admin-scm.js"></script>

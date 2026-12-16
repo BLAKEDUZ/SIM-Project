@@ -185,7 +185,8 @@
     var nowIso = new Date().toISOString();
 
     var customerName = Utils.sanitizeText(payload.customerName, 100);
-    var customerPhone = Utils.normalizePhone(payload.customerPhone);
+    var rawPhone = String(payload.customerPhone || "").trim();
+    var customerPhone = Utils.normalizePhone(rawPhone);
     var channelName = payload.channel || "web";
     var shopeeOrderId = Utils.sanitizeText(payload.shopeeOrderId || "", 32).toUpperCase();
     var shopeeUsername = Utils.sanitizeText(payload.shopeeUsername || "", 60);
@@ -200,7 +201,7 @@
     var markPaidImmediately = Boolean(payload.markPaidImmediately);
 
     if (customerName.length < 2) throw new Error("Nama pelanggan minimal 2 karakter.");
-    if (!Utils.isValidIndonesianPhone(customerPhone)) {
+    if (!Utils.isValidIndonesianPhone(rawPhone)) {
       throw new Error("Nomor WhatsApp tidak valid (gunakan format 08... atau 628...).");
     }
     if (!Config.CHANNELS[channelName]) throw new Error("Kanal pesanan tidak dikenal.");
@@ -613,11 +614,16 @@
     var poItems = [];
 
     payload.items.forEach(function (item) {
-      var qty = Utils.parseNonNegativeNumber(item.qty, 0);
-      var unitCost = Utils.parseNonNegativeNumber(item.unitCost, 0);
-      if (qty <= 0 || unitCost <= 0) {
-        throw new Error("Jumlah dan harga satuan bahan baku harus lebih dari 0.");
+      var qtyCheck = Utils.validateNumericInput(item.qty, { allowZero: false, min: 0.01 });
+      var costCheck = Utils.validateNumericInput(item.unitCost, { allowZero: false, integerOnly: true, min: 1 });
+      if (!qtyCheck.valid) {
+        throw new Error("Jumlah bahan baku tidak boleh kosong, negatif, atau 0.");
       }
+      if (!costCheck.valid) {
+        throw new Error("Harga satuan bahan baku harus berupa angka bulat positif (lebih dari Rp 0).");
+      }
+      var qty = qtyCheck.value;
+      var unitCost = costCheck.value;
       var mat = state.rawMaterials.find(function (m) {
         return m.id === item.rawMaterialId;
       });
@@ -690,10 +696,20 @@
     });
     if (!product) throw new Error("Produk target masak tidak ditemukan.");
 
-    var qty = Utils.parsePositiveInt(payload.qty, 0);
-    if (qty <= 0) throw new Error("Jumlah porsi/pouch batch masak minimal 1.");
+    var qtyCheck = Utils.validateNumericInput(payload.qty, { allowZero: false, integerOnly: true, min: 1 });
+    if (!qtyCheck.valid) {
+      throw new Error("Jumlah porsi/pouch batch masak harus angka bulat minimal 1 (tidak boleh kosong atau negatif).");
+    }
+    var qty = qtyCheck.value;
     var tungkuNumber = [1, 2, 3].indexOf(Number(payload.tungkuNumber)) >= 0 ? Number(payload.tungkuNumber) : 1;
-    var overheadCost = Utils.parseNonNegativeNumber(payload.overheadCost, Config.BUSINESS.cookingOverheadPerBatch);
+    var overheadCheck =
+      payload.overheadCost === undefined
+        ? { valid: true, value: Config.BUSINESS.cookingOverheadPerBatch }
+        : Utils.validateNumericInput(payload.overheadCost, { allowZero: true, integerOnly: true, min: 0 });
+    if (!overheadCheck.valid) {
+      throw new Error("Biaya overhead tungku tidak boleh kosong, negatif, atau desimal.");
+    }
+    var overheadCost = overheadCheck.value;
     var cookSlot = Utils.sanitizeText(payload.cookSlot || Config.COOKING_SLOTS[0], 80);
     var notes = Utils.sanitizeText(payload.notes || "", 200);
 
@@ -908,12 +924,15 @@
 
   function recordManualExpense(payload) {
     var state = loadState();
-    var amount = Utils.parsePositiveInt(payload.amount, 0);
+    var amountCheck = Utils.validateNumericInput(payload.amount, { allowZero: false, integerOnly: true, min: 1 });
     var category = Utils.sanitizeText(payload.category || "operational", 60);
     var description = Utils.sanitizeText(payload.description || "", 240);
     var paymentMethod = payload.paymentMethod || "transfer_manual";
 
-    if (amount <= 0) throw new Error("Nominal pengeluaran harus lebih dari 0.");
+    if (!amountCheck.valid) {
+      throw new Error("Nominal pengeluaran harus berupa angka bulat lebih dari Rp 0 (tidak boleh kosong atau negatif).");
+    }
+    var amount = amountCheck.value;
     if (description.length < 4) throw new Error("Deskripsi pengeluaran minimal 4 karakter.");
 
     var entry = {
@@ -939,11 +958,12 @@
   function submitContactMessage(payload) {
     var state = loadState();
     var senderName = Utils.sanitizeText(payload.senderName, 100);
-    var phone = Utils.normalizePhone(payload.phone);
+    var rawPhone = String(payload.phone || "").trim();
+    var phone = Utils.normalizePhone(rawPhone);
     var message = Utils.sanitizeText(payload.message, 600);
 
     if (senderName.length < 2) throw new Error("Masukkan nama Anda (minimal 2 karakter).");
-    if (!Utils.isValidIndonesianPhone(phone)) throw new Error("Masukkan nomor WhatsApp yang valid.");
+    if (!Utils.isValidIndonesianPhone(rawPhone)) throw new Error("Masukkan nomor WhatsApp yang valid.");
     if (message.length < 5) throw new Error("Pesan terlalu singkat (minimal 5 karakter).");
 
     var entry = {

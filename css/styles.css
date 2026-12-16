@@ -1410,11 +1410,30 @@ textarea {
   cursor: not-allowed;
 }
 
-.qty-stepper span {
-  min-width: 36px;
+.qty-stepper span,
+.qty-stepper input.qty-input {
+  min-width: 40px;
+  width: 44px;
+  height: 36px;
   text-align: center;
   font-weight: 700;
   font-size: 0.95rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-900);
+  padding: 0 2px;
+  -moz-appearance: textfield;
+}
+
+.qty-stepper input.qty-input::-webkit-outer-spin-button,
+.qty-stepper input.qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qty-stepper input.qty-input:focus {
+  outline: none;
+  background-color: #FFFBF5;
 }
 
 .summary-line {

@@ -148,9 +148,24 @@
     updatePoTotalPreview();
   }
 
+  function bindNonNegativeKeyGuard(inputEl, allowDecimal) {
+    if (!inputEl) return;
+    inputEl.addEventListener("keydown", function (ev) {
+      var blocked = ["-", "+", "e", "E"];
+      if (!allowDecimal) {
+        blocked.push(".", ",");
+      }
+      if (blocked.indexOf(ev.key) >= 0) {
+        ev.preventDefault();
+      }
+    });
+  }
+
   function updatePoTotalPreview() {
-    var qty = Utils.parseNonNegativeNumber(document.getElementById("poQty").value, 0);
-    var cost = Utils.parseNonNegativeNumber(document.getElementById("poUnitCost").value, 0);
+    var qtyCheck = Utils.validateNumericInput(document.getElementById("poQty").value, { allowZero: false, min: 0.01 });
+    var costCheck = Utils.validateNumericInput(document.getElementById("poUnitCost").value, { allowZero: false, integerOnly: true, min: 1 });
+    var qty = qtyCheck.valid ? qtyCheck.value : 0;
+    var cost = costCheck.valid ? costCheck.value : 0;
     document.getElementById("poTotalPreview").textContent = Utils.formatRupiah(Math.round(qty * cost));
   }
 
@@ -339,11 +354,35 @@
   }
 
   function setupScmEvents() {
+    var poQtyEl = document.getElementById("poQty");
+    var poUnitCostEl = document.getElementById("poUnitCost");
+    var batchQtyEl = document.getElementById("batchQty");
+    var batchOverheadEl = document.getElementById("batchOverhead");
+
+    bindNonNegativeKeyGuard(poQtyEl, true);
+    bindNonNegativeKeyGuard(poUnitCostEl, false);
+    bindNonNegativeKeyGuard(batchQtyEl, false);
+    bindNonNegativeKeyGuard(batchOverheadEl, false);
+
     document.getElementById("poMaterial").addEventListener("change", function () {
       syncPoMaterialDefaults(Store.getState());
     });
-    document.getElementById("poQty").addEventListener("input", updatePoTotalPreview);
-    document.getElementById("poUnitCost").addEventListener("input", updatePoTotalPreview);
+    poQtyEl.addEventListener("input", function () {
+      var errEl = document.getElementById("errPoQty");
+      var check = Utils.validateNumericInput(poQtyEl.value, { allowZero: false, min: 0.01 });
+      if (errEl) {
+        errEl.textContent = check.valid ? "" : "Jumlah beli harus lebih dari 0 (tidak boleh kosong atau negatif).";
+      }
+      updatePoTotalPreview();
+    });
+    poUnitCostEl.addEventListener("input", function () {
+      var errEl = document.getElementById("errPoUnitCost");
+      var check = Utils.validateNumericInput(poUnitCostEl.value, { allowZero: false, integerOnly: true, min: 1 });
+      if (errEl) {
+        errEl.textContent = check.valid ? "" : "Harga satuan harus angka bulat lebih dari Rp 0.";
+      }
+      updatePoTotalPreview();
+    });
 
     document.getElementById("rawMaterialsBody").addEventListener("click", function (ev) {
       var btn = ev.target.closest("button[data-restock-mat]");
@@ -356,6 +395,28 @@
 
     document.getElementById("poForm").addEventListener("submit", function (ev) {
       ev.preventDefault();
+      var errQty = document.getElementById("errPoQty");
+      var errCost = document.getElementById("errPoUnitCost");
+      if (errQty) errQty.textContent = "";
+      if (errCost) errCost.textContent = "";
+
+      var qtyCheck = Utils.validateNumericInput(poQtyEl.value, { allowZero: false, min: 0.01 });
+      var costCheck = Utils.validateNumericInput(poUnitCostEl.value, { allowZero: false, integerOnly: true, min: 1 });
+      var hasErr = false;
+
+      if (!qtyCheck.valid) {
+        if (errQty) errQty.textContent = "Jumlah beli tidak boleh kosong, negatif, atau 0.";
+        hasErr = true;
+      }
+      if (!costCheck.valid) {
+        if (errCost) errCost.textContent = "Harga satuan (Rp) harus lebih dari 0 dan tidak boleh negatif atau kosong.";
+        hasErr = true;
+      }
+      if (hasErr) {
+        Utils.showToast("Periksa kembali jumlah beli dan harga satuan bahan baku.", "err");
+        return;
+      }
+
       try {
         var po = Store.recordPurchaseOrder({
           supplierId: document.getElementById("poSupplier").value,
@@ -364,8 +425,8 @@
           items: [
             {
               rawMaterialId: document.getElementById("poMaterial").value,
-              qty: document.getElementById("poQty").value,
-              unitCost: document.getElementById("poUnitCost").value
+              qty: qtyCheck.value,
+              unitCost: costCheck.value
             }
           ]
         });
@@ -379,19 +440,51 @@
 
     ["batchProduct", "batchQty", "batchOverhead"].forEach(function (id) {
       document.getElementById(id).addEventListener("input", function () {
+        var errBatchQty = document.getElementById("errBatchQty");
+        var errBatchOver = document.getElementById("errBatchOverhead");
+        if (id === "batchQty" && errBatchQty) {
+          var qCheck = Utils.validateNumericInput(batchQtyEl.value, { allowZero: false, integerOnly: true, min: 1 });
+          errBatchQty.textContent = qCheck.valid ? "" : "Target hasil minimal 1 pouch (tidak boleh kosong atau negatif).";
+        }
+        if (id === "batchOverhead" && errBatchOver) {
+          var oCheck = Utils.validateNumericInput(batchOverheadEl.value, { allowZero: true, integerOnly: true, min: 0 });
+          errBatchOver.textContent = oCheck.valid ? "" : "Biaya overhead tidak boleh kosong atau negatif.";
+        }
         renderBatchBomPreview(Store.getState());
       });
     });
 
     document.getElementById("batchForm").addEventListener("submit", function (ev) {
       ev.preventDefault();
+      var errBatchQty = document.getElementById("errBatchQty");
+      var errBatchOver = document.getElementById("errBatchOverhead");
+      if (errBatchQty) errBatchQty.textContent = "";
+      if (errBatchOver) errBatchOver.textContent = "";
+
+      var qCheck = Utils.validateNumericInput(batchQtyEl.value, { allowZero: false, integerOnly: true, min: 1 });
+      var oCheck = Utils.validateNumericInput(batchOverheadEl.value, { allowZero: true, integerOnly: true, min: 0 });
+      var hasErr = false;
+
+      if (!qCheck.valid) {
+        if (errBatchQty) errBatchQty.textContent = "Target hasil batch masak minimal 1 pouch (tidak boleh kosong/negatif).";
+        hasErr = true;
+      }
+      if (!oCheck.valid) {
+        if (errBatchOver) errBatchOver.textContent = "Biaya overhead tungku tidak boleh kosong atau negatif.";
+        hasErr = true;
+      }
+      if (hasErr) {
+        Utils.showToast("Periksa kembali jumlah target masak dan biaya overhead.", "err");
+        return;
+      }
+
       try {
         var batch = Store.completeProductionBatch({
           productId: document.getElementById("batchProduct").value,
-          qty: document.getElementById("batchQty").value,
+          qty: qCheck.value,
           tungkuNumber: document.getElementById("batchTungku").value,
           cookSlot: document.getElementById("batchSlot").value,
-          overheadCost: document.getElementById("batchOverhead").value,
+          overheadCost: oCheck.value,
           notes: document.getElementById("batchNotes").value
         });
         document.getElementById("batchNotes").value = "";
