@@ -187,12 +187,20 @@
 
     var customerRows = state.customers
       .map(function (c) {
+        var lastOrderBadge = c.lastOrderCode
+          ? '<div style="font-size:0.74rem; color:var(--ink-500); margin-top:0.15rem;">Terakhir: <span class="tnum">' +
+            Utils.escapeHtml(c.lastOrderCode) +
+            "</span> (" +
+            Utils.escapeHtml(I18n ? I18n.tStatus(c.lastOrderStatus || "new") : (c.lastOrderStatus || "-")) +
+            ")</div>"
+          : "";
+        var completedCount = c.completedOrders || 0;
         return (
           "<tr>" +
-            "<td><strong>" + Utils.escapeHtml(c.name) + "</strong>" + (c.shopeeUsername ? '<div style="font-size:0.75rem; color:var(--shopee-orange);">Shopee: @' + Utils.escapeHtml(c.shopeeUsername) + "</div>" : "") + "</td>" +
+            "<td><strong>" + Utils.escapeHtml(c.name) + "</strong>" + (c.shopeeUsername ? '<div style="font-size:0.75rem; color:var(--shopee-orange);">Shopee: @' + Utils.escapeHtml(c.shopeeUsername) + "</div>" : "") + lastOrderBadge + "</td>" +
             '<td class="tnum">' + Utils.escapeHtml(c.phone) + "</td>" +
             '<td><div style="font-size:0.8rem; max-width:250px;">' + Utils.escapeHtml(c.address) + '</div><a href="' + Utils.escapeHtml(Utils.formatMapsHref(c.mapsUrl, c.address)) + '" target="_blank" rel="noopener noreferrer" style="color:var(--maps-blue); font-size:0.76rem; font-weight:700;">' + (isEn ? "Saved Pin &rarr;" : "Shareloc Tersimpan &rarr;") + "</a></td>" +
-            '<td class="tnum"><strong>' + c.totalOrders + "x</strong></td>" +
+            '<td class="tnum"><strong>' + c.totalOrders + 'x</strong><div style="font-size:0.73rem; color:var(--ink-500);">' + completedCount + " " + (isEn ? "done" : "selesai") + "</div></td>" +
             '<td class="tnum"><strong>' + Utils.escapeHtml(Utils.formatRupiah(c.totalSpent)) + "</strong></td>" +
           "</tr>"
         );
@@ -323,8 +331,17 @@
     if (crmRoot) {
       crmRoot.addEventListener("input", function (ev) {
         if (ev.target && ev.target.id === "crmSearchInput") {
+          var selStart = ev.target.selectionStart;
+          var selEnd = ev.target.selectionEnd;
           crmSearchQuery = ev.target.value;
           renderCrmPanel(Store.getState());
+          var nextInput = document.getElementById("crmSearchInput");
+          if (nextInput) {
+            nextInput.focus();
+            if (typeof selStart === "number" && typeof selEnd === "number") {
+              nextInput.setSelectionRange(selStart, selEnd);
+            }
+          }
         }
       });
 

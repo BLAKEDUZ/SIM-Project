@@ -21,7 +21,10 @@ CREATE TABLE IF NOT EXISTS customers (
   longitude REAL,
   notes TEXT,
   total_orders INTEGER NOT NULL DEFAULT 0,
+  completed_orders INTEGER NOT NULL DEFAULT 0,
   total_spent INTEGER NOT NULL DEFAULT 0,   -- Rupiah (integer)
+  last_order_code TEXT,
+  last_order_at TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -128,6 +131,16 @@ CREATE TABLE IF NOT EXISTS products (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS suppliers (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  address TEXT,
+  lead_time_days INTEGER NOT NULL DEFAULT 1,
+  notes TEXT
+);
+
 CREATE TABLE IF NOT EXISTS raw_materials (
   id TEXT PRIMARY KEY,
   code TEXT NOT NULL UNIQUE,                -- Contoh: RM-DAGING-SAPI
@@ -151,16 +164,6 @@ CREATE TABLE IF NOT EXISTS product_recipes (
   UNIQUE (product_id, raw_material_id),
   FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
   FOREIGN KEY (raw_material_id) REFERENCES raw_materials(id) ON DELETE RESTRICT
-);
-
-CREATE TABLE IF NOT EXISTS suppliers (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  category TEXT NOT NULL,
-  phone TEXT NOT NULL,
-  address TEXT,
-  lead_time_days INTEGER NOT NULL DEFAULT 1,
-  notes TEXT
 );
 
 CREATE TABLE IF NOT EXISTS purchase_orders (
@@ -266,3 +269,55 @@ CREATE INDEX IF NOT EXISTS idx_orders_customer ON orders(customer_id);
 CREATE INDEX IF NOT EXISTS idx_deliveries_status ON deliveries(status);
 CREATE INDEX IF NOT EXISTS idx_fin_tx_type_date ON financial_transactions(tx_type, recorded_at);
 CREATE INDEX IF NOT EXISTS idx_pg_ref ON payment_gateway_transactions(gateway_ref);
+
+-- ----------------------------------------------------------------------------
+-- 4. VIEWS SINKRONISASI LINTAS MODUL (CRM + SCM + ERP)
+-- ----------------------------------------------------------------------------
+
+CREATE VIEW IF NOT EXISTS v_crm_customer_summary AS
+SELECT
+  c.id,
+  c.name,
+  c.phone,
+  c.shopee_username,
+  c.maps_url,
+  COUNT(CASE WHEN o.order_status != 'cancelled' THEN 1 END) AS active_orders,
+  COUNT(CASE WHEN o.order_status = 'delivered' THEN 1 END) AS completed_orders,
+  COALESCE(SUM(CASE WHEN o.payment_status = 'paid' AND o.order_status != 'cancelled' THEN o.total_amount ELSE 0 END), 0) AS total_spent,
+  MAX(o.created_at) AS last_order_at
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id;
+
+CREATE VIEW IF NOT EXISTS v_scm_stock_alerts AS
+SELECT
+  'raw_material' AS stock_type,
+  id,
+  code AS item_code,
+  name,
+  current_stock AS qty,
+  min_stock,
+  unit
+FROM raw_materials
+WHERE current_stock <= min_stock
+UNION ALL
+SELECT
+  'finished_product' AS stock_type,
+  id,
+  sku AS item_code,
+  name,
+  CAST(stock_qty AS REAL) AS qty,
+  CAST(min_stock AS REAL) AS min_stock,
+  'pouch' AS unit
+FROM products
+WHERE stock_qty <= min_stock;
+
+CREATE VIEW IF NOT EXISTS v_erp_financial_summary AS
+SELECT
+  COALESCE(SUM(CASE WHEN tx_type = 'income' THEN gross_amount ELSE 0 END), 0) AS gross_income,
+  COALESCE(SUM(CASE WHEN tx_type = 'income' THEN fee_amount ELSE 0 END), 0) AS gateway_fees,
+  COALESCE(SUM(CASE WHEN tx_type = 'income' THEN net_amount ELSE 0 END), 0) AS net_cash_in,
+  COALESCE(SUM(CASE WHEN tx_type = 'expense' THEN net_amount ELSE 0 END), 0) AS total_expense,
+  COALESCE(SUM(CASE WHEN tx_type = 'expense' AND category = 'refund' THEN net_amount ELSE 0 END), 0) AS refund_total,
+  COALESCE(SUM(CASE WHEN tx_type = 'income' THEN net_amount ELSE -net_amount END), 0) AS net_cash_balance
+FROM financial_transactions;

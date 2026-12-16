@@ -260,6 +260,9 @@
     var delBody = document.getElementById("deliveriesBody");
     delBody.innerHTML = state.deliveries
       .map(function (del) {
+        var order = state.orders.find(function (o) {
+          return o.id === del.orderId;
+        });
         var pillClass =
           del.status === "delivered"
             ? "pill-stock-ok"
@@ -269,6 +272,17 @@
             ? "pill-stock-empty"
             : "pill-stock-low";
 
+        var payTag = "";
+        if (order) {
+          if (order.paymentStatus === "paid") {
+            payTag = '<span class="pill pill-stock-ok" style="margin-top:0.2rem;">Lunas</span>';
+          } else if (order.paymentMethod === "cod") {
+            payTag = '<span class="pill pill-gold" style="margin-top:0.2rem;">COD</span>';
+          } else if (order.paymentStatus !== "refunded" && order.paymentStatus !== "expired") {
+            payTag = '<span class="pill pill-stock-low" style="margin-top:0.2rem;">Belum Bayar</span>';
+          }
+        }
+
         var shopeeBadge = del.shopeeOrderId
           ? '<span class="pill pill-shopee" style="margin-top:0.2rem;">Shopee #' + Utils.escapeHtml(del.shopeeOrderId) + "</span>"
           : "";
@@ -276,7 +290,14 @@
         var mapsHref = Utils.formatMapsHref(del.mapsUrl, del.deliveryAddress);
         var actionsHtml = "";
         if (del.status === "waiting_pickup") {
+          var packBtn =
+            order && order.orderStatus !== "packed"
+              ? '<button type="button" class="btn btn-ghost btn-sm" data-del-action="waiting_pickup" data-del-id="' +
+                Utils.escapeHtml(del.id) +
+                '">Kemas Vakum</button> '
+              : "";
           actionsHtml =
+            packBtn +
             '<button type="button" class="btn btn-maroon btn-sm" data-del-action="in_transit" data-del-id="' +
             Utils.escapeHtml(del.id) +
             '">Berangkatkan</button>';
@@ -286,12 +307,12 @@
             Utils.escapeHtml(del.id) +
             '">Tandai Diterima</button>';
         } else {
-          actionsHtml = '<span style="font-size:0.78rem; color:var(--ink-500);">Selesai</span>';
+          actionsHtml = '<span style="font-size:0.78rem; color:var(--ink-500);">' + (del.status === "cancelled" ? "Dibatalkan" : "Selesai") + "</span>";
         }
 
         return (
           "<tr>" +
-            '<td><strong class="tnum">' + Utils.escapeHtml(del.orderCode) + "</strong><div>" + Utils.escapeHtml(del.recipientName) + "</div>" + shopeeBadge + "</td>" +
+            '<td><strong class="tnum">' + Utils.escapeHtml(del.orderCode) + "</strong><div>" + Utils.escapeHtml(del.recipientName) + "</div>" + shopeeBadge + " " + payTag + "</td>" +
             '<td><div style="font-size:0.8rem; max-width:230px;">' + Utils.escapeHtml(del.deliveryAddress) + '</div><a href="' + Utils.escapeHtml(mapsHref) + '" target="_blank" rel="noopener noreferrer" class="btn btn-maps btn-sm" style="margin-top:0.35rem; padding:0.28rem 0.6rem; font-size:0.75rem;">Rute Google Maps</a></td>' +
             '<td><span class="pill ' + pillClass + '">' + Utils.escapeHtml(Config.DELIVERY_STATUS_LABELS[del.status] || del.status) + '</span><div style="font-size:0.75rem; color:var(--ink-500); margin-top:0.2rem;">' + Utils.escapeHtml(del.courierName || "-") + "</div></td>" +
             "<td>" + actionsHtml + "</td>" +
@@ -389,9 +410,10 @@
       var delId = btn.getAttribute("data-del-id");
       var nextStatus = btn.getAttribute("data-del-action");
       var courierName = nextStatus === "in_transit" ? "Ahmad (Kurir 3 Tungku)" : "";
+      var note = nextStatus === "waiting_pickup" ? "Dikemas vakum & siap dijemput kurir" : "";
       try {
-        Store.updateDeliveryStatus(delId, nextStatus, courierName);
-        Utils.showToast("Status pengiriman diperbarui & tersinkron ke tracking pelanggan.", "ok");
+        Store.updateDeliveryStatus(delId, nextStatus, courierName, note, "Admin SCM");
+        Utils.showToast("Status pengiriman diperbarui & tersinkron ke tracking, CRM & ERP.", "ok");
       } catch (err) {
         Utils.showToast(err.message || "Gagal memperbarui kurir.", "err");
       }

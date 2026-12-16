@@ -244,10 +244,17 @@
           address: "Jl. Cipete Raya No. 18, Cilandak, Jakarta Selatan",
           district: "Cilandak",
           mapsUrl: "https://maps.google.com/?q=-6.2775,106.8032",
+          latitude: -6.2775,
+          longitude: 106.8032,
           notes: "Langganan order tiap awal bulan, tidak suka terlalu pedas",
           totalOrders: 2,
+          completedOrders: 1,
           totalSpent: 320000,
-          createdAt: "2026-12-01T09:00:00+07:00"
+          lastOrderCode: "R3T-20261212-002",
+          lastOrderStatus: "in_transit",
+          lastOrderAt: "2026-12-12T09:50:00+07:00",
+          createdAt: "2026-12-01T09:00:00+07:00",
+          updatedAt: "2026-12-12T09:50:00+07:00"
         },
         {
           id: "CUST-002",
@@ -257,10 +264,17 @@
           address: "Apartemen Kalibata City Tower Flamboyan Lt. 9, Pancoran, Jakarta Selatan",
           district: "Pancoran",
           mapsUrl: "https://maps.google.com/?q=-6.2564,106.8519",
+          latitude: -6.2564,
+          longitude: 106.8519,
           notes: "Titip satpam lobi jika tidak di unit",
           totalOrders: 1,
+          completedOrders: 1,
           totalSpent: 200000,
-          createdAt: "2026-12-11T13:10:00+07:00"
+          lastOrderCode: "R3T-20261211-001",
+          lastOrderStatus: "delivered",
+          lastOrderAt: "2026-12-11T13:10:00+07:00",
+          createdAt: "2026-12-11T13:10:00+07:00",
+          updatedAt: "2026-12-12T10:12:00+07:00"
         },
         {
           id: "CUST-003",
@@ -270,10 +284,17 @@
           address: "Jl. Tebet Barat Dalam IV No. 12, Tebet, Jakarta Selatan",
           district: "Tebet",
           mapsUrl: "https://maps.google.com/?q=-6.2319,106.8492",
+          latitude: -6.2319,
+          longitude: 106.8492,
           notes: "Kirim siang sebelum jam 15:00 WIB",
           totalOrders: 1,
+          completedOrders: 0,
           totalSpent: 210000,
-          createdAt: "2026-12-13T08:40:00+07:00"
+          lastOrderCode: "R3T-20261213-003",
+          lastOrderStatus: "cooking",
+          lastOrderAt: "2026-12-13T08:40:00+07:00",
+          createdAt: "2026-12-13T08:40:00+07:00",
+          updatedAt: "2026-12-13T09:05:00+07:00"
         }
       ],
 

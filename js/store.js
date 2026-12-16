@@ -16,6 +16,54 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
+  function generateUniqueCode(prefix, list, field) {
+    var idx = Array.isArray(list) ? list.length : 0;
+    var code = Utils.generateSequenceCode(prefix, idx);
+    var exists = function (candidate) {
+      return (list || []).some(function (item) {
+        return item && item[field] === candidate;
+      });
+    };
+    while (exists(code)) {
+      idx += 1;
+      code = Utils.generateSequenceCode(prefix, idx);
+    }
+    return code;
+  }
+
+  function extractLatLng(mapsUrl) {
+    if (!mapsUrl) return { latitude: null, longitude: null };
+    var match = String(mapsUrl).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+    if (!match) return { latitude: null, longitude: null };
+    var lat = Number(match[1]);
+    var lng = Number(match[2]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { latitude: null, longitude: null };
+    return { latitude: lat, longitude: lng };
+  }
+
+  function bookOrderIncomeTx(state, order, nowIso, description) {
+    var alreadyBooked = state.financialTransactions.some(function (f) {
+      return f.referenceType === "order" && f.referenceId === order.id && f.txType === "income";
+    });
+    if (alreadyBooked) return false;
+    var fee = order.gatewayFee || 0;
+    state.financialTransactions.unshift({
+      id: Utils.generateId("FIN"),
+      txCode: generateUniqueCode("FIN", state.financialTransactions, "txCode"),
+      txType: "income",
+      category: order.channel === "shopee" ? "shopee_settlement" : "sales_order",
+      referenceType: "order",
+      referenceId: order.id,
+      paymentMethod: order.paymentMethod,
+      grossAmount: order.totalAmount,
+      feeAmount: fee,
+      netAmount: Math.max(0, order.totalAmount - fee),
+      description: description,
+      recordedAt: nowIso
+    });
+    return true;
+  }
+
   function loadState() {
     try {
       var raw = localStorage.getItem(Config.STORAGE_KEY);
@@ -211,6 +259,7 @@
 
     // 1. CRM: Simpan/perbarui profil pelanggan & titik shareloc (disimpan 1x)
     var resolvedMapsUrl = mapsUrlRaw ? Utils.formatMapsHref(mapsUrlRaw, deliveryAddress) : "";
+    var coords = extractLatLng(resolvedMapsUrl || mapsUrlRaw);
     var customer = state.customers.find(function (c) {
       return c.phone === customerPhone;
     });
@@ -223,10 +272,17 @@
         address: deliveryAddress,
         district: district,
         mapsUrl: resolvedMapsUrl || Utils.formatMapsHref("", deliveryAddress),
+        latitude: coords.latitude,
+        longitude: coords.longitude,
         notes: "",
         totalOrders: 0,
+        completedOrders: 0,
         totalSpent: 0,
-        createdAt: nowIso
+        lastOrderCode: "",
+        lastOrderStatus: "",
+        lastOrderAt: null,
+        createdAt: nowIso,
+        updatedAt: nowIso
       };
       state.customers.unshift(customer);
     } else {
@@ -234,7 +290,13 @@
       customer.address = deliveryAddress;
       if (district) customer.district = district;
       if (shopeeUsername) customer.shopeeUsername = shopeeUsername;
-      if (resolvedMapsUrl) customer.mapsUrl = resolvedMapsUrl;
+      if (resolvedMapsUrl) {
+        customer.mapsUrl = resolvedMapsUrl;
+        if (coords.latitude !== null) customer.latitude = coords.latitude;
+        if (coords.longitude !== null) customer.longitude = coords.longitude;
+      }
+      if (typeof customer.completedOrders !== "number") customer.completedOrders = 0;
+      customer.updatedAt = nowIso;
     }
 
     // 2. SCM: Potong stok produk jadi secara langsung
@@ -244,6 +306,7 @@
       });
       if (prod) {
         prod.stockQty = Math.max(0, prod.stockQty - oi.qty);
+        prod.updatedAt = nowIso;
       }
     });
 
@@ -252,7 +315,7 @@
     var gwConfig = Config.PAYMENT_GATEWAYS[paymentMethod];
     var gatewayFee = Utils.calculateGatewayFee(paymentMethod, totalAmount);
     var orderId = Utils.generateId("ORD");
-    var orderCode = Utils.generateSequenceCode("R3T", state.orders.length);
+    var orderCode = generateUniqueCode("R3T", state.orders, "orderCode");
     var gatewayRef = "PG-" + paymentMethod.toUpperCase() + "-" + orderCode.replace(/[^A-Z0-9]/g, "").slice(-8);
     var isPaid = markPaidImmediately || (channelName === "shopee" && paymentMethod === "shopee_pay");
     var orderStatus = isPaid ? "confirmed" : "new";
@@ -287,12 +350,14 @@
       subtotal: subtotal,
       shippingCost: shippingCost,
       gatewayFee: gatewayFee,
+      discountAmount: 0,
       totalAmount: totalAmount,
       estimatedHpp: estimatedHpp,
       cookingSlot: cookingSlot,
       notes: notes,
       paidAt: isPaid ? nowIso : null,
       createdAt: nowIso,
+      updatedAt: nowIso,
       logs: [
         {
           status: "new",
@@ -343,7 +408,7 @@
       orderCode: orderCode,
       channel: channelName,
       shopeeOrderId: shopeeOrderId,
-      courierName: channelName === "shopee" ? "Kurir Shopee" : "Menunggu Penugasan",
+      courierName: channelName === "shopee" ? "Kurir Shopee" : fulfillmentType === "pickup" ? "Ambil di Dapur Kemang" : "Menunggu Penugasan",
       courierPhone: "",
       recipientName: customer.name,
       recipientPhone: customer.phone,
@@ -355,28 +420,23 @@
       deliveryNote: notes || "Siap dikemas sesuai jadwal " + cookingSlot
     });
 
-    // 5. CRM + ERP: Update statistik pelanggan & catat pemasukan bila lunas
+    // 5. CRM + ERP: Update statistik & riwayat pelanggan serta catat pemasukan bila lunas
     customer.totalOrders += 1;
+    customer.lastOrderCode = orderCode;
+    customer.lastOrderStatus = orderStatus;
+    customer.lastOrderAt = nowIso;
+    customer.updatedAt = nowIso;
     if (isPaid) {
       customer.totalSpent += totalAmount;
-      state.financialTransactions.unshift({
-        id: Utils.generateId("FIN"),
-        txCode: Utils.generateSequenceCode("FIN", state.financialTransactions.length),
-        txType: "income",
-        category: channelName === "shopee" ? "shopee_settlement" : "sales_order",
-        referenceType: "order",
-        referenceId: orderId,
-        paymentMethod: paymentMethod,
-        grossAmount: totalAmount,
-        feeAmount: gatewayFee,
-        netAmount: Math.max(0, totalAmount - gatewayFee),
-        description:
-          (channelName === "shopee" ? "Penjualan Shopee #" + shopeeOrderId : "Penjualan " + Config.CHANNELS[channelName].label) +
+      bookOrderIncomeTx(
+        state,
+        newOrder,
+        nowIso,
+        (channelName === "shopee" ? "Penjualan Shopee #" + shopeeOrderId : "Penjualan " + Config.CHANNELS[channelName].label) +
           " (" +
           orderCode +
-          ")",
-        recordedAt: nowIso
-      });
+          ")"
+      );
     }
 
     saveState(state, true);
@@ -398,11 +458,12 @@
 
     order.paymentStatus = "paid";
     order.paidAt = nowIso;
+    order.updatedAt = nowIso;
     if (order.orderStatus === "new") {
       order.orderStatus = "confirmed";
     }
     order.logs.push({
-      status: "confirmed",
+      status: order.orderStatus,
       actor: actorLabel || order.paymentGatewayProvider || "Payment Gateway",
       note: "Pembayaran " + Utils.formatRupiah(order.totalAmount) + " terkonfirmasi lunas",
       createdAt: nowIso
@@ -421,49 +482,44 @@
     });
     if (customer) {
       customer.totalSpent += order.totalAmount;
+      if (customer.lastOrderCode === order.orderCode) {
+        customer.lastOrderStatus = order.orderStatus;
+      }
+      customer.updatedAt = nowIso;
     }
 
-    var alreadyBooked = state.financialTransactions.some(function (f) {
-      return f.referenceType === "order" && f.referenceId === order.id && f.txType === "income";
-    });
-    if (!alreadyBooked) {
-      state.financialTransactions.unshift({
-        id: Utils.generateId("FIN"),
-        txCode: Utils.generateSequenceCode("FIN", state.financialTransactions.length),
-        txType: "income",
-        category: order.channel === "shopee" ? "shopee_settlement" : "sales_order",
-        referenceType: "order",
-        referenceId: order.id,
-        paymentMethod: order.paymentMethod,
-        grossAmount: order.totalAmount,
-        feeAmount: order.gatewayFee || 0,
-        netAmount: Math.max(0, order.totalAmount - (order.gatewayFee || 0)),
-        description: "Pelunasan " + order.paymentGatewayProvider + " (" + order.orderCode + ")",
-        recordedAt: nowIso
-      });
-    }
+    bookOrderIncomeTx(
+      state,
+      order,
+      nowIso,
+      "Pelunasan " + order.paymentGatewayProvider + " (" + order.orderCode + ")"
+    );
 
     saveState(state, true);
     return clone(order);
   }
 
   // --------------------------------------------------------------------------
-  // Pembatalan Order -> Kembalikan Stok SCM & Sesuaikan Kas ERP
+  // Pembatalan Order -> Kembalikan Stok SCM, Sesuaikan Kas ERP & Riwayat CRM
   // --------------------------------------------------------------------------
   function cancelOrder(orderId, reason) {
     var state = loadState();
     var nowIso = new Date().toISOString();
     var order = state.orders.find(function (o) {
-      return o.id === orderId;
+      return o.id === orderId || o.orderCode === orderId;
     });
     if (!order) throw new Error("Pesanan tidak ditemukan.");
     if (order.orderStatus === "cancelled") return clone(order);
+    if (order.orderStatus === "delivered") {
+      throw new Error("Pesanan yang sudah selesai diterima tidak dapat dibatalkan.");
+    }
 
     var safeReason = Utils.sanitizeText(reason || "Dibatalkan admin", 200);
     var wasPaid = order.paymentStatus === "paid";
 
     order.orderStatus = "cancelled";
     order.paymentStatus = wasPaid ? "refunded" : "expired";
+    order.updatedAt = nowIso;
     order.logs.push({
       status: "cancelled",
       actor: "Admin",
@@ -476,10 +532,13 @@
       var prod = state.products.find(function (p) {
         return p.id === oi.productId;
       });
-      if (prod) prod.stockQty += oi.qty;
+      if (prod) {
+        prod.stockQty += oi.qty;
+        prod.updatedAt = nowIso;
+      }
     });
 
-    // Batalkan delivery
+    // Batalkan delivery di SCM
     var del = state.deliveries.find(function (d) {
       return d.orderId === order.id;
     });
@@ -488,23 +547,34 @@
       del.deliveryNote = "Order dibatalkan: " + safeReason;
     }
 
+    // Sinkronkan status transaksi Payment Gateway di ERP
+    var pgTx = state.paymentGatewayTransactions.find(function (t) {
+      return t.orderId === order.id;
+    });
+    if (pgTx) {
+      pgTx.status = wasPaid ? "refunded" : "expired";
+    }
+
+    // Sinkronkan statistik & riwayat pelanggan di CRM
+    var cust = state.customers.find(function (c) {
+      return c.id === order.customerId;
+    });
+    if (cust) {
+      cust.totalOrders = Math.max(0, (cust.totalOrders || 0) - 1);
+      if (wasPaid) {
+        cust.totalSpent = Math.max(0, (cust.totalSpent || 0) - order.totalAmount);
+      }
+      if (cust.lastOrderCode === order.orderCode) {
+        cust.lastOrderStatus = "cancelled";
+      }
+      cust.updatedAt = nowIso;
+    }
+
     // Jika sudah sempat masuk kas, buat jurnal refund di ERP
     if (wasPaid) {
-      var pgTx = state.paymentGatewayTransactions.find(function (t) {
-        return t.orderId === order.id;
-      });
-      if (pgTx) pgTx.status = "refunded";
-
-      var cust = state.customers.find(function (c) {
-        return c.id === order.customerId;
-      });
-      if (cust) {
-        cust.totalSpent = Math.max(0, cust.totalSpent - order.totalAmount);
-      }
-
       state.financialTransactions.unshift({
         id: Utils.generateId("FIN"),
-        txCode: Utils.generateSequenceCode("FIN", state.financialTransactions.length),
+        txCode: generateUniqueCode("FIN", state.financialTransactions, "txCode"),
         txType: "expense",
         category: "refund",
         referenceType: "order",
@@ -561,6 +631,7 @@
       var newStock = Number((mat.currentStock + qty).toFixed(2));
       mat.avgUnitCost = newStock > 0 ? Math.round((prevValue + lineTotal) / newStock) : Math.round(unitCost);
       mat.currentStock = newStock;
+      mat.updatedAt = nowIso;
 
       poItems.push({
         rawMaterialId: mat.id,
@@ -573,7 +644,7 @@
     });
 
     var poId = Utils.generateId("PO");
-    var poCode = Utils.generateSequenceCode("PO-3T", state.purchaseOrders.length);
+    var poCode = generateUniqueCode("PO-3T", state.purchaseOrders, "poCode");
     var newPo = {
       id: poId,
       poCode: poCode,
@@ -590,7 +661,7 @@
     state.purchaseOrders.unshift(newPo);
     state.financialTransactions.unshift({
       id: Utils.generateId("FIN"),
-      txCode: Utils.generateSequenceCode("FIN", state.financialTransactions.length),
+      txCode: generateUniqueCode("FIN", state.financialTransactions, "txCode"),
       txType: "expense",
       category: "raw_material_purchase",
       referenceType: "purchase_order",
@@ -656,6 +727,7 @@
       });
       var needed = Number((row.qtyPerUnit * qty).toFixed(2));
       mat.currentStock = Math.max(0, Number((mat.currentStock - needed).toFixed(2)));
+      mat.updatedAt = nowIso;
     });
 
     materialCost = Math.round(materialCost);
@@ -665,9 +737,10 @@
     // Tambah stok produk jadi & perbarui standar HPP terkini
     product.stockQty += qty;
     product.standardHpp = unitHpp;
+    product.updatedAt = nowIso;
 
     var batchId = Utils.generateId("BATCH");
-    var batchCode = Utils.generateSequenceCode("BATCH-3T", state.productionBatches.length);
+    var batchCode = generateUniqueCode("BATCH-3T", state.productionBatches, "batchCode");
     var newBatch = {
       id: batchId,
       batchCode: batchCode,
@@ -692,7 +765,7 @@
     if (overheadCost > 0) {
       state.financialTransactions.unshift({
         id: Utils.generateId("FIN"),
-        txCode: Utils.generateSequenceCode("FIN", state.financialTransactions.length),
+        txCode: generateUniqueCode("FIN", state.financialTransactions, "txCode"),
         txType: "expense",
         category: "production_overhead",
         referenceType: "production_batch",
@@ -711,17 +784,27 @@
   }
 
   // --------------------------------------------------------------------------
-  // SCM + CRM: Update Status Kurir & Order (Sinkron ke Tracking Pelanggan)
+  // SCM + CRM + ERP: Update Status Kurir & Order (Sinkron ke Tracking & Pelunasan COD)
   // --------------------------------------------------------------------------
-  function updateDeliveryStatus(deliveryId, nextStatus, courierName, note) {
+  function updateDeliveryStatus(deliveryId, nextStatus, courierName, note, actorLabel) {
     var state = loadState();
     var nowIso = new Date().toISOString();
     var del = state.deliveries.find(function (d) {
-      return d.id === deliveryId || d.orderId === deliveryId;
+      return d.id === deliveryId || d.orderId === deliveryId || d.orderCode === deliveryId;
     });
     if (!del) throw new Error("Tiket pengiriman tidak ditemukan.");
     if (!Config.DELIVERY_STATUS_LABELS[nextStatus]) {
       throw new Error("Status pengiriman tidak valid.");
+    }
+
+    var order = state.orders.find(function (o) {
+      return o.id === del.orderId;
+    });
+    if (del.status === "cancelled" || (order && order.orderStatus === "cancelled")) {
+      throw new Error("Pengiriman untuk pesanan yang sudah dibatalkan tidak dapat diperbarui.");
+    }
+    if (del.status === "delivered" && nextStatus === "delivered") {
+      return clone(del);
     }
 
     del.status = nextStatus;
@@ -730,21 +813,97 @@
     if (nextStatus === "in_transit" && !del.dispatchedAt) del.dispatchedAt = nowIso;
     if (nextStatus === "delivered") del.deliveredAt = nowIso;
 
-    var order = state.orders.find(function (o) {
-      return o.id === del.orderId;
-    });
     if (order) {
       order.orderStatus = nextStatus === "waiting_pickup" ? "packed" : nextStatus;
+      order.updatedAt = nowIso;
       order.logs.push({
         status: order.orderStatus,
-        actor: del.courierName || "Kurir 3 Tungku",
+        actor: actorLabel || del.courierName || "Kurir 3 Tungku",
         note: Config.DELIVERY_STATUS_LABELS[nextStatus] + (del.deliveryNote ? " — " + del.deliveryNote : ""),
         createdAt: nowIso
       });
+
+      var customer = state.customers.find(function (c) {
+        return c.id === order.customerId;
+      });
+
+      if (customer) {
+        if (customer.lastOrderCode === order.orderCode) {
+          customer.lastOrderStatus = order.orderStatus;
+        }
+        if (nextStatus === "delivered") {
+          customer.completedOrders = (customer.completedOrders || 0) + 1;
+        }
+        customer.updatedAt = nowIso;
+      }
+
+      // Jika pesanan COD selesai diterima, otomatis lunaskan tagihan ke ERP & CRM
+      if (nextStatus === "delivered" && order.paymentMethod === "cod" && order.paymentStatus === "pending") {
+        order.paymentStatus = "paid";
+        order.paidAt = nowIso;
+        order.logs.push({
+          status: "delivered",
+          actor: "Kurir COD / ERP",
+          note: "Pembayaran COD " + Utils.formatRupiah(order.totalAmount) + " diterima & dicatat ke Buku Kas ERP",
+          createdAt: nowIso
+        });
+
+        var pgTx = state.paymentGatewayTransactions.find(function (t) {
+          return t.orderId === order.id;
+        });
+        if (pgTx) {
+          pgTx.status = "paid";
+          pgTx.paidAt = nowIso;
+        }
+
+        if (customer) {
+          customer.totalSpent += order.totalAmount;
+        }
+
+        bookOrderIncomeTx(
+          state,
+          order,
+          nowIso,
+          "Pelunasan COD Kurir Lokal (" + order.orderCode + ")"
+        );
+      }
     }
 
     saveState(state, true);
     return clone(del);
+  }
+
+  function completeCustomerOrder(orderId) {
+    var state = loadState();
+    var order = state.orders.find(function (o) {
+      return o.id === orderId || o.orderCode === orderId;
+    });
+    if (!order) throw new Error("Pesanan tidak ditemukan.");
+    if (order.orderStatus === "cancelled") {
+      throw new Error("Pesanan sudah dibatalkan.");
+    }
+    if (order.orderStatus === "delivered") {
+      return clone(order);
+    }
+    var canComplete =
+      order.orderStatus === "in_transit" ||
+      (order.fulfillmentType === "pickup" && (order.orderStatus === "confirmed" || order.orderStatus === "packed"));
+    if (!canComplete) {
+      throw new Error("Pesanan hanya dapat diselesaikan setelah dalam pengantaran atau siap diambil.");
+    }
+
+    updateDeliveryStatus(
+      order.id,
+      "delivered",
+      "",
+      "Dikonfirmasi selesai diterima oleh pelanggan",
+      "Pelanggan (Tracking)"
+    );
+
+    var updated = loadState().orders.find(function (o) {
+      return o.id === order.id;
+    });
+    return clone(updated);
   }
 
   function recordManualExpense(payload) {
@@ -759,7 +918,7 @@
 
     var entry = {
       id: Utils.generateId("FIN"),
-      txCode: Utils.generateSequenceCode("FIN", state.financialTransactions.length),
+      txCode: generateUniqueCode("FIN", state.financialTransactions, "txCode"),
       txType: "expense",
       category: category,
       referenceType: "manual",
@@ -807,6 +966,7 @@
     var gatewayFees = 0;
     var netCashIn = 0;
     var totalExpense = 0;
+    var refundTotal = 0;
 
     state.financialTransactions.forEach(function (tx) {
       if (tx.txType === "income") {
@@ -815,6 +975,9 @@
         netCashIn += tx.netAmount;
       } else {
         totalExpense += tx.netAmount;
+        if (tx.category === "refund") {
+          refundTotal += tx.netAmount;
+        }
       }
     });
 
@@ -848,9 +1011,10 @@
       gatewayFees: gatewayFees,
       netCashIn: netCashIn,
       totalExpense: totalExpense,
+      refundTotal: refundTotal,
       netCashBalance: netCashIn - totalExpense,
       estimatedSoldHpp: estimatedSoldHpp,
-      grossProfitFromSales: netCashIn - estimatedSoldHpp,
+      grossProfitFromSales: netCashIn - refundTotal - estimatedSoldHpp,
       lowStockMaterialsCount: lowStockMaterials.length,
       lowStockProductsCount: lowStockProducts.length
     };
@@ -868,6 +1032,7 @@
     recordPurchaseOrder: recordPurchaseOrder,
     completeProductionBatch: completeProductionBatch,
     updateDeliveryStatus: updateDeliveryStatus,
+    completeCustomerOrder: completeCustomerOrder,
     recordManualExpense: recordManualExpense,
     submitContactMessage: submitContactMessage,
     getDashboardSummary: getDashboardSummary
