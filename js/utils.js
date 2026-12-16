@@ -14,13 +14,37 @@
       .replace(/'/g, "&#39;");
   }
 
+  function containsUnsafeHtml(value) {
+    if (value === null || value === undefined) return false;
+    var raw = String(value);
+    return (
+      /[<>]/.test(raw) ||
+      /(?:javascript|vbscript|data)\s*:/i.test(raw) ||
+      /\bon[a-z]+\s*=/i.test(raw)
+    );
+  }
+
   function sanitizeText(value, maxLen) {
     var limit = typeof maxLen === "number" ? maxLen : 300;
     var cleaned = String(value === null || value === undefined ? "" : value)
+      // Hapus blok <script> / <style> beserta isinya
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+      // Hapus tag HTML dan karakter sudut < > untuk mencegah injeksi XSS
+      .replace(/<[^>]*>/g, " ")
+      .replace(/[<>]/g, "")
+      // Netralkan skema berbahaya dan event handler inline
+      .replace(/(?:javascript|vbscript|data)\s*:/gi, "")
+      .replace(/\bon[a-z]+\s*=/gi, "")
+      // Hapus karakter kontrol & rapikan spasi
       .replace(/[\u0000-\u001F\u007F]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
     return cleaned.slice(0, limit);
+  }
+
+  function sanitizeInputText(value, maxLen) {
+    return sanitizeText(value, maxLen);
   }
 
   function normalizePhone(rawPhone) {
@@ -35,7 +59,11 @@
   }
 
   function isValidIndonesianPhone(rawPhone) {
-    var normalized = normalizePhone(rawPhone);
+    var trimmed = String(rawPhone === null || rawPhone === undefined ? "" : rawPhone).trim();
+    if (!trimmed) return false;
+    // Tolak jika mengandung huruf, simbol HTML, atau karakter selain angka dan pemisah telepon standar
+    if (!/^[+0-9\s\-().]+$/.test(trimmed)) return false;
+    var normalized = normalizePhone(trimmed);
     return /^628[0-9]{7,12}$/.test(normalized);
   }
 
@@ -91,11 +119,28 @@
   }
 
   function parsePositiveInt(val, fallback) {
-    var num = Math.floor(Number(val));
-    if (!Number.isFinite(num) || num <= 0) {
-      return typeof fallback === "number" ? fallback : 1;
+    var fb = typeof fallback === "number" ? fallback : 1;
+    if (val === "" || val === null || val === undefined || typeof val === "boolean") {
+      return fb;
+    }
+    var num = Number(val);
+    if (!Number.isFinite(num) || !Number.isInteger(num) || num <= 0) {
+      return fb;
     }
     return num;
+  }
+
+  function isValidQuantity(val, minQty, maxQty) {
+    if (val === "" || val === null || val === undefined || typeof val === "boolean") {
+      return false;
+    }
+    var trimmed = String(val).trim();
+    if (!/^\d+$/.test(trimmed)) return false;
+    var num = Number(trimmed);
+    var min = typeof minQty === "number" ? minQty : 1;
+    if (!Number.isInteger(num) || num < min) return false;
+    if (typeof maxQty === "number" && num > maxQty) return false;
+    return true;
   }
 
   function formatRupiah(amount) {
@@ -171,7 +216,9 @@
 
   global.R3TUtils = {
     escapeHtml: escapeHtml,
+    containsUnsafeHtml: containsUnsafeHtml,
     sanitizeText: sanitizeText,
+    sanitizeInputText: sanitizeInputText,
     normalizePhone: normalizePhone,
     isValidIndonesianPhone: isValidIndonesianPhone,
     isValidShopeeOrderId: isValidShopeeOrderId,
@@ -179,6 +226,7 @@
     formatMapsHref: formatMapsHref,
     parseNonNegativeNumber: parseNonNegativeNumber,
     parsePositiveInt: parsePositiveInt,
+    isValidQuantity: isValidQuantity,
     formatRupiah: formatRupiah,
     formatNumber: formatNumber,
     formatDateTimeID: formatDateTimeID,

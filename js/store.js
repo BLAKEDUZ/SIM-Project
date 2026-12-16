@@ -185,7 +185,8 @@
     var nowIso = new Date().toISOString();
 
     var customerName = Utils.sanitizeText(payload.customerName, 100);
-    var customerPhone = Utils.normalizePhone(payload.customerPhone);
+    var rawPhone = String(payload.customerPhone || "").trim();
+    var customerPhone = Utils.normalizePhone(rawPhone);
     var channelName = payload.channel || "web";
     var shopeeOrderId = Utils.sanitizeText(payload.shopeeOrderId || "", 32).toUpperCase();
     var shopeeUsername = Utils.sanitizeText(payload.shopeeUsername || "", 60);
@@ -200,7 +201,7 @@
     var markPaidImmediately = Boolean(payload.markPaidImmediately);
 
     if (customerName.length < 2) throw new Error("Nama pelanggan minimal 2 karakter.");
-    if (!Utils.isValidIndonesianPhone(customerPhone)) {
+    if (!Utils.isValidIndonesianPhone(rawPhone)) {
       throw new Error("Nomor WhatsApp tidak valid (gunakan format 08... atau 628...).");
     }
     if (!Config.CHANNELS[channelName]) throw new Error("Kanal pesanan tidak dikenal.");
@@ -939,11 +940,12 @@
   function submitContactMessage(payload) {
     var state = loadState();
     var senderName = Utils.sanitizeText(payload.senderName, 100);
-    var phone = Utils.normalizePhone(payload.phone);
+    var rawPhone = String(payload.phone || "").trim();
+    var phone = Utils.normalizePhone(rawPhone);
     var message = Utils.sanitizeText(payload.message, 600);
 
     if (senderName.length < 2) throw new Error("Masukkan nama Anda (minimal 2 karakter).");
-    if (!Utils.isValidIndonesianPhone(phone)) throw new Error("Masukkan nomor WhatsApp yang valid.");
+    if (!Utils.isValidIndonesianPhone(rawPhone)) throw new Error("Masukkan nomor WhatsApp yang valid.");
     if (message.length < 5) throw new Error("Pesan terlalu singkat (minimal 5 karakter).");
 
     var entry = {
