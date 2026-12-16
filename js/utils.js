@@ -143,6 +143,34 @@
     return true;
   }
 
+  function validateNumericInput(val, opts) {
+    var options = opts || {};
+    var allowZero = Boolean(options.allowZero);
+    var integerOnly = Boolean(options.integerOnly);
+    var min = typeof options.min === "number" ? options.min : allowZero ? 0 : 1;
+    if (val === "" || val === null || val === undefined || typeof val === "boolean") {
+      return { valid: false, value: null, reason: "empty" };
+    }
+    var trimmed = String(val).trim();
+    if (!trimmed) {
+      return { valid: false, value: null, reason: "empty" };
+    }
+    var num = Number(trimmed);
+    if (!Number.isFinite(num)) {
+      return { valid: false, value: null, reason: "nan" };
+    }
+    if (num < 0) {
+      return { valid: false, value: null, reason: "negative" };
+    }
+    if (integerOnly && !Number.isInteger(num)) {
+      return { valid: false, value: null, reason: "decimal" };
+    }
+    if (allowZero ? num < min : num <= 0 || num < min) {
+      return { valid: false, value: null, reason: "min" };
+    }
+    return { valid: true, value: num, reason: "" };
+  }
+
   function formatRupiah(amount) {
     var num = Math.round(Number(amount) || 0);
     return new Intl.NumberFormat("id-ID", {
@@ -227,6 +255,7 @@
     parseNonNegativeNumber: parseNonNegativeNumber,
     parsePositiveInt: parsePositiveInt,
     isValidQuantity: isValidQuantity,
+    validateNumericInput: validateNumericInput,
     formatRupiah: formatRupiah,
     formatNumber: formatNumber,
     formatDateTimeID: formatDateTimeID,

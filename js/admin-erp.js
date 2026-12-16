@@ -108,11 +108,13 @@
             "</div>" +
             '<div class="form-field">' +
               '<label for="expAmount">Nominal Pengeluaran (Rp)</label>' +
-              '<input type="number" id="expAmount" class="input tnum" min="1000" step="1000" placeholder="50000" required>' +
+              '<input type="number" id="expAmount" class="input tnum" min="1" step="1000" placeholder="50000" required>' +
+              '<span class="field-error" id="errExpAmount"></span>' +
             "</div>" +
             '<div class="form-field">' +
               '<label for="expDesc">Keterangan Pengeluaran</label>' +
-              '<input type="text" id="expDesc" class="input" placeholder="Contoh: Uang bensin kurir &amp; es batu kemasan" maxlength="200" required>' +
+              '<input type="text" id="expDesc" class="input" placeholder="Contoh: Uang bensin kurir &amp; es batu kemasan" minlength="4" maxlength="200" required>' +
+              '<span class="field-error" id="errExpDesc"></span>' +
             "</div>" +
             '<button type="submit" class="btn btn-maroon" style="width:100%;">Catat Pengeluaran ke Buku Kas</button>' +
           "</form>" +
@@ -310,14 +312,57 @@
         }
       });
 
+      erpRoot.addEventListener("keydown", function (ev) {
+        if (ev.target && ev.target.id === "expAmount") {
+          if (["-", "+", "e", "E", ".", ","].indexOf(ev.key) >= 0) {
+            ev.preventDefault();
+          }
+        }
+      });
+
+      erpRoot.addEventListener("input", function (ev) {
+        if (ev.target && ev.target.id === "expAmount") {
+          var errAmount = document.getElementById("errExpAmount");
+          var check = Utils.validateNumericInput(ev.target.value, { allowZero: false, integerOnly: true, min: 1 });
+          if (errAmount) {
+            errAmount.textContent = check.valid ? "" : "Nominal pengeluaran harus angka bulat lebih dari Rp 0.";
+          }
+        }
+      });
+
       erpRoot.addEventListener("submit", function (ev) {
         if (ev.target && ev.target.id === "manualExpenseForm") {
           ev.preventDefault();
+          var errAmount = document.getElementById("errExpAmount");
+          var errDesc = document.getElementById("errExpDesc");
+          if (errAmount) errAmount.textContent = "";
+          if (errDesc) errDesc.textContent = "";
+
+          var amountEl = document.getElementById("expAmount");
+          var descEl = document.getElementById("expDesc");
+          var amountCheck = Utils.validateNumericInput(amountEl.value, { allowZero: false, integerOnly: true, min: 1 });
+          var descVal = Utils.sanitizeText(descEl.value, 200);
+          descEl.value = descVal;
+
+          var hasErr = false;
+          if (!amountCheck.valid) {
+            if (errAmount) errAmount.textContent = "Nominal pengeluaran (Rp) tidak boleh kosong, negatif, atau 0.";
+            hasErr = true;
+          }
+          if (descVal.length < 4) {
+            if (errDesc) errDesc.textContent = "Keterangan pengeluaran minimal 4 karakter.";
+            hasErr = true;
+          }
+          if (hasErr) {
+            Utils.showToast("Periksa kembali nominal dan keterangan pengeluaran.", "err");
+            return;
+          }
+
           try {
             var fin = Store.recordManualExpense({
               category: document.getElementById("expCategory").value,
-              amount: document.getElementById("expAmount").value,
-              description: document.getElementById("expDesc").value
+              amount: amountCheck.value,
+              description: descVal
             });
             Utils.showToast("Pengeluaran " + fin.txCode + " dicatat di Buku Kas ERP.", "ok");
           } catch (err) {
