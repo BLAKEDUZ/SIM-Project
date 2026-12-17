@@ -23,7 +23,7 @@
           minStock: 6,
           shopeeItemId: "2840192831",
           shopeeRating: 5.0,
-          imagePath: "assets/img/rendang-daging-3tungku.jpg",
+          imagePath: "assets/img/rendang-daging-3tungku.webp",
           description:
             "Rendang daging sapi has dalam dimasak 8 jam di atas 3 tungku dengan santan murni dan rempah Minang pilihan. Kemasan pouch vakum tahan suhu ruang.",
           isActive: true
@@ -41,7 +41,7 @@
           minStock: 5,
           shopeeItemId: "2840192832",
           shopeeRating: 5.0,
-          imagePath: "assets/img/rendang-paru-3tungku.jpg",
+          imagePath: "assets/img/rendang-paru-3tungku.webp",
           description:
             "Paru sapi empuk berbalut dedak bumbu rendang kering nan gurih. Cocok untuk stok lauk praktis keluarga maupun kirim luar kota.",
           isActive: true
@@ -59,7 +59,7 @@
           minStock: 4,
           shopeeItemId: "2840192833",
           shopeeRating: 5.0,
-          imagePath: "assets/img/rendang-daging-3tungku.jpg",
+          imagePath: "assets/img/rendang-daging-3tungku.webp",
           description:
             "Porsi keluarga 8–10 potong daging rendang pekat dengan minyak kelapa alami. Hemat untuk makan bersama atau acara keluarga.",
           isActive: true
@@ -77,7 +77,7 @@
           minStock: 4,
           shopeeItemId: "2840192834",
           shopeeRating: 5.0,
-          imagePath: "assets/img/paket-hampers-3tungku.jpg",
+          imagePath: "assets/img/paket-hampers-3tungku.webp",
           description:
             "Kombinasi 1 pouch Rendang Daging 250g + 1 pouch Rendang Paru 250g dalam boks eksklusif lengkap dengan kartu ucapan.",
           isActive: true
