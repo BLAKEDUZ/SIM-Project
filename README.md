@@ -2,6 +2,13 @@
 
 Sistem manajemen operasional terintegrasi berbasis web untuk **UMKM Rendang Daging 3 Tungku** (kuliner Minangkabau otentik siap saji di Jakarta Selatan). Seluruh modul terhubung secara *real-time* menggunakan penyimpanan terstruktur di browser (`localStorage: r3t_erp_scm_crm_v1`) dan sinkronisasi antar-tab melalui `BroadcastChannel`.
 
+## Live Demo / Deployment
+
+Aplikasi dapat diakses langsung secara *online* melalui tautan berikut:
+
+- **Cloudflare Pages:** [https://sim-project.pages.dev](https://sim-project.pages.dev)
+- **GitHub Pages:** [https://blakeduz.github.io/SIM-Project/](https://blakeduz.github.io/SIM-Project/)
+
 ---
 
 ## Ringkasan Modul & Alur Sistem
