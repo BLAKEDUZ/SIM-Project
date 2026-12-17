@@ -409,7 +409,7 @@
       orderCode: orderCode,
       channel: channelName,
       shopeeOrderId: shopeeOrderId,
-      courierName: channelName === "shopee" ? "Kurir Shopee" : fulfillmentType === "pickup" ? "Ambil di Dapur Kemang" : "Menunggu Penugasan",
+      courierName: channelName === "shopee" ? "Kurir Shopee" : fulfillmentType === "pickup" ? "Ambil di Dapur Depok" : "Menunggu Penugasan",
       courierPhone: "",
       recipientName: customer.name,
       recipientPhone: customer.phone,

@@ -35,19 +35,33 @@
     var elFooterPhone = document.getElementById("footerPhone");
     var elMapsBtn = document.getElementById("btnMapsRoute");
     var elShopee = document.getElementById("bizShopeeLink");
+    var elIgLink = document.getElementById("bizIgLink");
     var elFooterWa = document.getElementById("footerWaLink");
+    var elFooterIgLink = document.getElementById("footerIgLink");
     var elIg = document.getElementById("footerIg");
     var elTiktok = document.getElementById("footerTiktok");
+    var elWaFloat = document.getElementById("waFloatLink");
 
     if (elAddr) elAddr.textContent = biz.address;
     if (elFooterAddr) elFooterAddr.textContent = biz.address;
-    if (elWa) elWa.textContent = biz.whatsappDisplay;
+    if (elWa) {
+      elWa.textContent = biz.whatsappDisplay;
+      if (elWa.tagName === "A") {
+        elWa.href = "https://wa.me/" + biz.whatsappNumber;
+      }
+    }
     if (elFooterPhone) elFooterPhone.textContent = biz.whatsappDisplay;
     if (elMapsBtn) elMapsBtn.href = biz.mapsUrl;
     if (elShopee) elShopee.href = biz.shopeeUrl;
+    if (elIgLink) {
+      elIgLink.href = biz.instagramUrl;
+      elIgLink.textContent = biz.instagram;
+    }
     if (elFooterWa) elFooterWa.href = "https://wa.me/" + biz.whatsappNumber;
+    if (elFooterIgLink) elFooterIgLink.href = biz.instagramUrl;
     if (elIg) elIg.textContent = biz.instagram;
     if (elTiktok) elTiktok.textContent = biz.tiktok;
+    if (elWaFloat) elWaFloat.href = "https://wa.me/" + biz.whatsappNumber;
   }
 
   function renderMenuAndMetrics(state) {
