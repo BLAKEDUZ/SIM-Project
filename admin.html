@@ -383,6 +383,49 @@
            TAB 3: ERP — Buku Kas Otomatis, Gateway & Laba Rugi (Tahap 4)
            =================================================================== -->
       <section id="tab-erp-finance" class="tab-pane" hidden>
+        <div class="panel-card" id="erpNetProfitSection" style="margin-bottom:1.6rem; border-top:4px solid var(--maroon-700);">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title" id="erpNetProfitTitle">Estimasi Laba Bersih &amp; Margin Keuntungan</h2>
+              <p id="erpNetProfitSubtitle" style="margin:0.25rem 0 0; font-size:0.85rem; color:var(--ink-500);">
+                Kalkulasi otomatis: Total Omzet (pesanan selesai/lunas) dikurangi Total HPP/Restock Bahan Baku SCM &amp; biaya operasional lain.
+              </p>
+            </div>
+            <span class="pill pill-gold" id="erpNetProfitBadge">Kalkulasi Otomatis</span>
+          </div>
+
+          <div class="kpi-grid" id="erpNetProfitCards" style="margin-bottom:1.1rem;">
+            <div class="kpi-card">
+              <span class="kpi-label" id="erpLabelOmzet">Total Omzet</span>
+              <span class="kpi-value tnum" id="erpSummaryOmzet">Rp 0</span>
+              <span class="kpi-sub" id="erpSummaryOmzetSub">0 transaksi selesai/lunas</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" id="erpLabelHppCost">Total HPP/Biaya</span>
+              <span class="kpi-value tnum" id="erpSummaryHppCost">Rp 0</span>
+              <span class="kpi-sub" id="erpSummaryHppCostSub">Restock SCM: Rp 0 + Ops: Rp 0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" id="erpLabelNetProfit">Estimasi Laba Bersih</span>
+              <span class="kpi-value tnum" id="erpSummaryNetProfit">Rp 0</span>
+              <span class="kpi-sub" id="erpSummaryNetProfitSub">Omzet dikurangi total biaya</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" id="erpLabelMarginPct">Margin Keuntungan (%)</span>
+              <span class="kpi-value tnum" id="erpSummaryMarginPct">0%</span>
+              <span class="kpi-sub" id="erpSummaryMarginSub">Rasio laba bersih terhadap omzet</span>
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-bottom:0; max-width:380px;">
+            <label for="erpOperationalCostInput" id="erpOpsCostLabel">Biaya Operasional Lain (Opsional, Rp)</label>
+            <input type="number" id="erpOperationalCostInput" class="input tnum" min="0" step="1000" placeholder="0" value="">
+            <span class="field-hint" id="erpOpsCostHint" style="font-size:0.78rem; color:var(--ink-500);">
+              Contoh: listrik, gas, transportasi kurir, atau biaya promosi tambahan.
+            </span>
+          </div>
+        </div>
+
         <div id="erpPanelRoot">
           <div class="panel-card">
             <h2 class="panel-card-title">Modul ERP (Buku Kas, HPP &amp; Laba Rugi)</h2>

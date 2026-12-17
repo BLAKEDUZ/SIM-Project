@@ -9,11 +9,94 @@
   var Store = window.R3TStore;
   var I18n = window.R3Ti18n;
 
+  var OPS_COST_STORAGE_KEY = "r3t_erp_ops_cost";
   var ledgerFilter = "all";
   var crmChannelFilter = "all";
   var crmSearchQuery = "";
 
+  function getSavedOperationalCost() {
+    try {
+      var raw = window.localStorage.getItem(OPS_COST_STORAGE_KEY);
+      var parsed = Number(raw);
+      return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed) : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function saveOperationalCost(val) {
+    try {
+      window.localStorage.setItem(OPS_COST_STORAGE_KEY, String(Math.max(0, Math.round(Number(val) || 0))));
+    } catch (e) {
+      // Abaikan jika storage tidak tersedia
+    }
+  }
+
+  function renderNetProfitSummary() {
+    var section = document.getElementById("erpNetProfitSection");
+    if (!section) return;
+
+    var isEn = I18n && I18n.getLang() === "en";
+    var summary = Store.getDashboardSummary();
+    var opsInput = document.getElementById("erpOperationalCostInput");
+    var opsCost = opsInput ? Math.max(0, Math.round(Number(opsInput.value) || 0)) : getSavedOperationalCost();
+
+    var totalOmzet = Number(summary.totalOmzet) || 0;
+    var restockCost = Number(summary.scmRestockCost) || 0;
+    var totalHppAndCost = restockCost + opsCost;
+    var estimatedNetProfit = totalOmzet - totalHppAndCost;
+
+    // Pengaman agar tidak muncul NaN% atau Infinity% jika omzet masih 0
+    var marginPct = totalOmzet > 0 ? (estimatedNetProfit / totalOmzet) * 100 : 0;
+    var safeMargin = Number.isFinite(marginPct) ? marginPct : 0;
+    var marginText = safeMargin.toFixed(1).replace(/\.0$/, "") + "%";
+
+    var omzetEl = document.getElementById("erpSummaryOmzet");
+    var omzetSubEl = document.getElementById("erpSummaryOmzetSub");
+    var hppEl = document.getElementById("erpSummaryHppCost");
+    var hppSubEl = document.getElementById("erpSummaryHppCostSub");
+    var profitEl = document.getElementById("erpSummaryNetProfit");
+    var profitSubEl = document.getElementById("erpSummaryNetProfitSub");
+    var marginEl = document.getElementById("erpSummaryMarginPct");
+    var marginSubEl = document.getElementById("erpSummaryMarginSub");
+
+    if (omzetEl) omzetEl.textContent = Utils.formatRupiah(totalOmzet);
+    if (omzetSubEl) {
+      omzetSubEl.textContent = isEn
+        ? summary.completedPaidOrdersCount + " completed/paid orders"
+        : summary.completedPaidOrdersCount + " transaksi selesai/lunas";
+    }
+
+    if (hppEl) hppEl.textContent = Utils.formatRupiah(totalHppAndCost);
+    if (hppSubEl) {
+      hppSubEl.textContent = isEn
+        ? "SCM Restock: " + Utils.formatRupiah(restockCost) + " + Ops: " + Utils.formatRupiah(opsCost)
+        : "Restock SCM: " + Utils.formatRupiah(restockCost) + " + Ops: " + Utils.formatRupiah(opsCost);
+    }
+
+    if (profitEl) {
+      profitEl.textContent = Utils.formatRupiah(estimatedNetProfit);
+      profitEl.style.color = estimatedNetProfit < 0 ? "var(--err-text)" : "var(--maroon-700)";
+    }
+    if (profitSubEl) {
+      profitSubEl.textContent = estimatedNetProfit < 0
+        ? (isEn ? "Deficit (costs exceed revenue)" : "Defisit (biaya melebihi omzet)")
+        : (isEn ? "Revenue minus total costs" : "Omzet dikurangi total biaya");
+    }
+
+    if (marginEl) {
+      marginEl.textContent = marginText;
+      marginEl.style.color = safeMargin < 0 ? "var(--err-text)" : "var(--maroon-700)";
+    }
+    if (marginSubEl) {
+      marginSubEl.textContent = totalOmzet > 0
+        ? (isEn ? "Net profit ratio to revenue" : "Rasio laba bersih terhadap omzet")
+        : (isEn ? "No revenue recorded yet" : "Belum ada omzet tercatat");
+    }
+  }
+
   function renderErpPanel(state) {
+    renderNetProfitSummary();
     var root = document.getElementById("erpPanelRoot");
     if (!root) return;
 
@@ -260,6 +343,27 @@
   }
 
   function setupDelegatedEvents() {
+    var opsCostInput = document.getElementById("erpOperationalCostInput");
+    if (opsCostInput) {
+      var savedOps = getSavedOperationalCost();
+      if (savedOps > 0) {
+        opsCostInput.value = String(savedOps);
+      }
+      opsCostInput.addEventListener("keydown", function (ev) {
+        if (["-", "+", "e", "E", ".", ","].indexOf(ev.key) >= 0) {
+          ev.preventDefault();
+        }
+      });
+      opsCostInput.addEventListener("input", function () {
+        var val = Math.max(0, Math.round(Number(opsCostInput.value) || 0));
+        if (opsCostInput.value !== "" && Number(opsCostInput.value) < 0) {
+          opsCostInput.value = "0";
+        }
+        saveOperationalCost(val);
+        renderNetProfitSummary();
+      });
+    }
+
     var erpRoot = document.getElementById("erpPanelRoot");
     if (erpRoot) {
       erpRoot.addEventListener("click", function (ev) {

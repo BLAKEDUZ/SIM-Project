@@ -1002,9 +1002,24 @@
     });
 
     var estimatedSoldHpp = 0;
+    var totalOmzet = 0;
+    var completedPaidOrdersCount = 0;
     state.orders.forEach(function (o) {
+      if (o.orderStatus !== "cancelled" && (o.paymentStatus === "paid" || o.orderStatus === "delivered")) {
+        totalOmzet += Number(o.totalAmount != null ? o.totalAmount : o.subtotal) || 0;
+        completedPaidOrdersCount += 1;
+      }
       if (o.orderStatus !== "cancelled" && o.paymentStatus === "paid") {
         estimatedSoldHpp += o.estimatedHpp || 0;
+      }
+    });
+
+    var scmRestockCost = 0;
+    var scmRestockCount = 0;
+    (state.purchaseOrders || []).forEach(function (po) {
+      if (po.status !== "cancelled") {
+        scmRestockCost += Number(po.totalCost) || 0;
+        scmRestockCount += 1;
       }
     });
 
@@ -1035,6 +1050,10 @@
       netCashBalance: netCashIn - totalExpense,
       estimatedSoldHpp: estimatedSoldHpp,
       grossProfitFromSales: netCashIn - refundTotal - estimatedSoldHpp,
+      totalOmzet: totalOmzet,
+      completedPaidOrdersCount: completedPaidOrdersCount,
+      scmRestockCost: scmRestockCost,
+      scmRestockCount: scmRestockCount,
       lowStockMaterialsCount: lowStockMaterials.length,
       lowStockProductsCount: lowStockProducts.length
     };
