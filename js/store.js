@@ -64,6 +64,22 @@
     return true;
   }
 
+  // Foto produk dipindah ke format WebP (lebih ringan). Data lama di localStorage
+  // pengunjung masih menyimpan alamat .jpg, jadi alamatnya disesuaikan saat dibaca.
+  var WEBP_IMAGES = ["rendang-daging-3tungku", "rendang-paru-3tungku", "paket-hampers-3tungku"];
+
+  function migrateImagePaths(state) {
+    if (!state || !Array.isArray(state.products)) return;
+    state.products.forEach(function (p) {
+      if (!p || typeof p.imagePath !== "string") return;
+      WEBP_IMAGES.forEach(function (name) {
+        if (p.imagePath === "assets/img/" + name + ".jpg") {
+          p.imagePath = "assets/img/" + name + ".webp";
+        }
+      });
+    });
+  }
+
   function loadState() {
     try {
       var raw = localStorage.getItem(Config.STORAGE_KEY);
@@ -78,6 +94,7 @@
         saveState(repaired, false);
         return repaired;
       }
+      migrateImagePaths(parsed);
       return parsed;
     } catch (err) {
       var fallback = Seed.createSeedData();
