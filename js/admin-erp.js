@@ -32,6 +32,20 @@
     }
   }
 
+  function formatMarginPercent(pct) {
+    var num = Number(pct);
+    if (!Number.isFinite(num)) return "0%";
+    var rounded = Number(num.toFixed(2));
+    if (Object.is(rounded, -0) || rounded === 0) return "0%";
+    return rounded.toFixed(2).replace(/\.?0+$/, "") + "%";
+  }
+
+  function getProfitStatusColor(val) {
+    if (val > 0) return "var(--ok-text)";
+    if (val < 0) return "var(--err-text)";
+    return "var(--maroon-700)";
+  }
+
   function renderNetProfitSummary() {
     var section = document.getElementById("erpNetProfitSection");
     if (!section) return;
@@ -49,7 +63,7 @@
     // Pengaman agar tidak muncul NaN% atau Infinity% jika omzet masih 0
     var marginPct = totalOmzet > 0 ? (estimatedNetProfit / totalOmzet) * 100 : 0;
     var safeMargin = Number.isFinite(marginPct) ? marginPct : 0;
-    var marginText = safeMargin.toFixed(1).replace(/\.0$/, "") + "%";
+    var marginText = formatMarginPercent(safeMargin);
 
     var omzetEl = document.getElementById("erpSummaryOmzet");
     var omzetSubEl = document.getElementById("erpSummaryOmzetSub");
@@ -76,7 +90,7 @@
 
     if (profitEl) {
       profitEl.textContent = Utils.formatRupiah(estimatedNetProfit);
-      profitEl.style.color = estimatedNetProfit < 0 ? "var(--err-text)" : "var(--maroon-700)";
+      profitEl.style.color = getProfitStatusColor(estimatedNetProfit);
     }
     if (profitSubEl) {
       profitSubEl.textContent = estimatedNetProfit < 0
@@ -86,7 +100,7 @@
 
     if (marginEl) {
       marginEl.textContent = marginText;
-      marginEl.style.color = safeMargin < 0 ? "var(--err-text)" : "var(--maroon-700)";
+      marginEl.style.color = getProfitStatusColor(safeMargin);
     }
     if (marginSubEl) {
       marginSubEl.textContent = totalOmzet > 0
@@ -101,10 +115,11 @@
     if (!root) return;
 
     var summary = Store.getDashboardSummary();
-    var marginPct =
+    var marginPctText = formatMarginPercent(
       summary.netCashIn > 0
-        ? Math.round((summary.grossProfitFromSales / summary.netCashIn) * 100)
-        : 0;
+        ? (summary.grossProfitFromSales / summary.netCashIn) * 100
+        : 0
+    );
 
     var filteredLedger = state.financialTransactions.filter(function (tx) {
       if (ledgerFilter === "all") return true;
@@ -170,7 +185,7 @@
           '<div class="summary-line"><span>' + (isEn ? "Total Payment Gateway Fees" : "Total Potongan Fee Payment Gateway") + '</span><strong class="tnum" style="color:var(--warn-text);">-' + Utils.escapeHtml(Utils.formatRupiah(summary.gatewayFees)) + "</strong></div>" +
           '<div class="summary-line"><span>' + (isEn ? "Net Sales Cash Inflow" : "Kas Masuk Bersih Penjualan (Net)") + '</span><strong class="tnum" style="color:var(--ok-text);">' + Utils.escapeHtml(Utils.formatRupiah(summary.netCashIn)) + "</strong></div>" +
           '<div class="summary-line"><span>' + (isEn ? "Estimated COGS of Goods Sold" : "Estimasi HPP Produk Terjual") + '</span><strong class="tnum">-' + Utils.escapeHtml(Utils.formatRupiah(summary.estimatedSoldHpp)) + "</strong></div>" +
-          '<div class="summary-line total"><span>' + (isEn ? "Gross Profit (Margin " : "Laba Kotor Penjualan (Margin ") + marginPct + '%)</span><span class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(summary.grossProfitFromSales)) + "</span></div>" +
+          '<div class="summary-line total"><span>' + (isEn ? "Gross Profit (Margin " : "Laba Kotor Penjualan (Margin ") + marginPctText + ')</span><span class="tnum">' + Utils.escapeHtml(Utils.formatRupiah(summary.grossProfitFromSales)) + "</span></div>" +
           '<div class="summary-line" style="margin-top:0.65rem;"><span>' + (isEn ? "Total Cash Outflow (PO + Overhead + Refunds)" : "Total Arus Kas Keluar (Belanja PO + Overhead + Refund)") + '</span><strong class="tnum" style="color:var(--err-text);">-' + Utils.escapeHtml(Utils.formatRupiah(summary.totalExpense)) + "</strong></div>" +
           '<div class="summary-line"><span><strong>' + (isEn ? "Current Net Cash Balance" : "Posisi Saldo Kas Bersih Saat Ini") + '</strong></span><strong class="tnum" style="font-size:1.08rem; color:var(--maroon-700);">' + Utils.escapeHtml(Utils.formatRupiah(summary.netCashBalance)) + "</strong></div>" +
         "</div>" +
