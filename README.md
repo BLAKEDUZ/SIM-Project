@@ -21,8 +21,9 @@ Sistem manajemen operasional terintegrasi berbasis web untuk **UMKM Rendang Dagi
 
 ## Kontak & Layanan Resmi
 
-- **WhatsApp Resmi:** `+62 818-0205-5888`
-- **Lokasi Dapur & Gerai:** Jl. Kemang Raya No. 25, RT.8/RW.2, Bangka, Kec. Mampang Prpt, Kota Jakarta Selatan
+- **WhatsApp Resmi:** `0878-6799-6664`
+- **Lokasi Dapur & Gerai:** Jl. Ampel, Abadijaya, Kec. Sukmajaya, Kota Depok, Jawa Barat 16417
+- **Instagram Resmi:** [@rendang3tungku](https://www.instagram.com/rendang3tungku/)
 - **Menu Utama:** Rendang Daging 3 Tungku (250g & 500g), Rendang Paru 3 Tungku (250g), dan Paket Hampers 3 Tungku (Daging + Paru)
 - **Status Data:** Seed operasional UMKM aktif (dilengkapi fitur *Export JSON*, *Import JSON*, dan *Reset Demo Data*)
 
