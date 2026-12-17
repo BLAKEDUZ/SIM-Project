@@ -6,80 +6,80 @@
 
   function createSeedData() {
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       lastUpdatedAt: "2026-12-13T10:15:00+07:00",
 
       products: [
         {
           id: "PRD-DGG-250",
           sku: "R3T-DGG-250",
-          name: "Rendang Daging 3 Tungku (250g)",
+          name: "Rendang Daging 3 Tungku (250 gr)",
           category: "Makanan Siap Saji",
           weightGrams: 250,
           sellingPrice: 100000,
           shopeePrice: 100000,
           standardHpp: 54500,
-          stockQty: 18,
+          stockQty: 44,
           minStock: 6,
           shopeeItemId: "2840192831",
           shopeeRating: 5.0,
-          imagePath: "assets/img/rendang-daging-3tungku.jpg",
+          imagePath: "assets/img/Rendang-Daging-250gr.png",
           description:
             "Rendang daging sapi has dalam dimasak 8 jam di atas 3 tungku dengan santan murni dan rempah Minang pilihan. Kemasan pouch vakum tahan suhu ruang.",
           isActive: true
         },
         {
-          id: "PRD-PRU-250",
-          sku: "R3T-PRU-250",
-          name: "Rendang Paru 3 Tungku (250g)",
-          category: "Makanan Siap Saji",
-          weightGrams: 250,
-          sellingPrice: 100000,
-          shopeePrice: 100000,
-          standardHpp: 49500,
-          stockQty: 12,
-          minStock: 5,
-          shopeeItemId: "2840192832",
-          shopeeRating: 5.0,
-          imagePath: "assets/img/rendang-paru-3tungku.jpg",
-          description:
-            "Paru sapi empuk berbalut dedak bumbu rendang kering nan gurih. Cocok untuk stok lauk praktis keluarga maupun kirim luar kota.",
-          isActive: true
-        },
-        {
           id: "PRD-DGG-500",
           sku: "R3T-DGG-500",
-          name: "Rendang Daging 3 Tungku (500g)",
+          name: "Rendang Daging 3 Tungku (500 gr)",
           category: "Makanan Siap Saji",
           weightGrams: 500,
-          sellingPrice: 190000,
-          shopeePrice: 195000,
+          sellingPrice: 200000,
+          shopeePrice: 200000,
           standardHpp: 106000,
-          stockQty: 7,
+          stockQty: 45,
           minStock: 4,
           shopeeItemId: "2840192833",
           shopeeRating: 5.0,
-          imagePath: "assets/img/rendang-daging-3tungku.jpg",
+          imagePath: "assets/img/Rendang-Daging-500gr.png",
           description:
             "Porsi keluarga 8–10 potong daging rendang pekat dengan minyak kelapa alami. Hemat untuk makan bersama atau acara keluarga.",
           isActive: true
         },
         {
-          id: "PRD-HMP-500",
-          sku: "R3T-HMP-500",
-          name: "Paket Hampers 3 Tungku (Daging + Paru)",
-          category: "Paket Hampers",
+          id: "PRD-PRU-250",
+          sku: "R3T-PRU-250",
+          name: "Rendang Paru 3 Tungku (250 gr)",
+          category: "Makanan Siap Saji",
+          weightGrams: 250,
+          sellingPrice: 100000,
+          shopeePrice: 100000,
+          standardHpp: 49500,
+          stockQty: 33,
+          minStock: 5,
+          shopeeItemId: "2840192832",
+          shopeeRating: 5.0,
+          imagePath: "assets/img/Rendang-Paru-250gr.png",
+          description:
+            "Paru sapi empuk berbalut dedak bumbu rendang kering nan gurih. Cocok untuk stok lauk praktis keluarga maupun kirim luar kota.",
+          isActive: true
+        },
+        {
+          id: "PRD-PRU-500",
+          sku: "R3T-PRU-500",
+          name: "Rendang Paru 3 Tungku (500 gr)",
+          category: "Makanan Siap Saji",
           weightGrams: 500,
-          sellingPrice: 195000,
-          shopeePrice: 199000,
-          standardHpp: 111000,
-          stockQty: 4,
-          minStock: 4,
+          sellingPrice: 200000,
+          shopeePrice: 200000,
+          standardHpp: 96000,
+          stockQty: 36,
+          minStock: 5,
           shopeeItemId: "2840192834",
           shopeeRating: 5.0,
-          imagePath: "assets/img/paket-hampers-3tungku.jpg",
+          imagePath: "assets/img/Rendang-Paru-500gr.png",
           description:
-            "Kombinasi 1 pouch Rendang Daging 250g + 1 pouch Rendang Paru 250g dalam boks eksklusif lengkap dengan kartu ucapan.",
+            "Porsi keluarga paru sapi empuk 500 gr berbalut dedak bumbu rendang kering nan gurih. Praktis untuk stok lauk keluarga maupun kirim luar kota.",
           isActive: true
         }
       ],
@@ -226,13 +226,11 @@
         { productId: "PRD-DGG-500", rawMaterialId: "RM-REMPAH", qtyPerUnit: 0.15 },
         { productId: "PRD-DGG-500", rawMaterialId: "RM-POUCH", qtyPerUnit: 1 },
 
-        { productId: "PRD-HMP-500", rawMaterialId: "RM-DAGING", qtyPerUnit: 0.28 },
-        { productId: "PRD-HMP-500", rawMaterialId: "RM-PARU", qtyPerUnit: 0.32 },
-        { productId: "PRD-HMP-500", rawMaterialId: "RM-SANTAN", qtyPerUnit: 0.7 },
-        { productId: "PRD-HMP-500", rawMaterialId: "RM-CABAI", qtyPerUnit: 0.12 },
-        { productId: "PRD-HMP-500", rawMaterialId: "RM-REMPAH", qtyPerUnit: 0.16 },
-        { productId: "PRD-HMP-500", rawMaterialId: "RM-POUCH", qtyPerUnit: 2 },
-        { productId: "PRD-HMP-500", rawMaterialId: "RM-BOX", qtyPerUnit: 1 }
+        { productId: "PRD-PRU-500", rawMaterialId: "RM-PARU", qtyPerUnit: 0.64 },
+        { productId: "PRD-PRU-500", rawMaterialId: "RM-SANTAN", qtyPerUnit: 0.7 },
+        { productId: "PRD-PRU-500", rawMaterialId: "RM-CABAI", qtyPerUnit: 0.12 },
+        { productId: "PRD-PRU-500", rawMaterialId: "RM-REMPAH", qtyPerUnit: 0.15 },
+        { productId: "PRD-PRU-500", rawMaterialId: "RM-POUCH", qtyPerUnit: 1 }
       ],
 
       customers: [
@@ -374,26 +372,26 @@
             {
               productId: "PRD-DGG-500",
               sku: "R3T-DGG-500",
-              productName: "Rendang Daging 3 Tungku (500g)",
+              productName: "Rendang Daging 3 Tungku (500 gr)",
               qty: 1,
-              unitPrice: 190000,
+              unitPrice: 200000,
               unitHpp: 106000,
-              lineTotal: 190000
+              lineTotal: 200000
             },
             {
               productId: "PRD-DGG-250",
               sku: "R3T-DGG-250",
-              productName: "Rendang Daging 3 Tungku (250g)",
+              productName: "Rendang Daging 3 Tungku (250 gr)",
               qty: 1,
               unitPrice: 100000,
               unitHpp: 54500,
               lineTotal: 100000
             }
           ],
-          subtotal: 290000,
+          subtotal: 300000,
           shippingCost: 15000,
-          gatewayFee: 2135,
-          totalAmount: 305000,
+          gatewayFee: 2205,
+          totalAmount: 315000,
           estimatedHpp: 160500,
           cookingSlot: "Stok Siap Kirim (Vakum)",
           notes: "Pelanggan repeat order WA — alamat & shareloc terisi otomatis",
@@ -425,28 +423,28 @@
           mapsUrl: "https://maps.google.com/?q=-6.2319,106.8492",
           items: [
             {
-              productId: "PRD-HMP-500",
-              sku: "R3T-HMP-500",
-              productName: "Paket Hampers 3 Tungku (Daging + Paru)",
+              productId: "PRD-PRU-500",
+              sku: "R3T-PRU-500",
+              productName: "Rendang Paru 3 Tungku (500 gr)",
               qty: 1,
-              unitPrice: 195000,
-              unitHpp: 111000,
-              lineTotal: 195000
+              unitPrice: 200000,
+              unitHpp: 96000,
+              lineTotal: 200000
             }
           ],
-          subtotal: 195000,
+          subtotal: 200000,
           shippingCost: 15000,
           gatewayFee: 4000,
-          totalAmount: 210000,
-          estimatedHpp: 111000,
+          totalAmount: 215000,
+          estimatedHpp: 96000,
           cookingSlot: "Batch Pagi (06:00 - 14:00 WIB)",
-          notes: "Kartu ucapan: Selamat Ulang Tahun Ibu",
+          notes: "Mohon dikemas rapi untuk kirim luar kota",
           paidAt: "2026-12-13T08:48:00+07:00",
           createdAt: "2026-12-13T08:40:00+07:00",
           logs: [
             { status: "new", actor: "Web Checkout", note: "Invoice VA BCA dibuat", createdAt: "2026-12-13T08:40:00+07:00" },
             { status: "confirmed", actor: "Xendit VA", note: "Pembayaran VA BCA terkonfirmasi", createdAt: "2026-12-13T08:48:00+07:00" },
-            { status: "cooking", actor: "Dapur Tungku 1", note: "Masuk batch hampers pagi", createdAt: "2026-12-13T09:05:00+07:00" }
+            { status: "cooking", actor: "Dapur Tungku 1", note: "Masuk batch rendang paru pagi", createdAt: "2026-12-13T09:05:00+07:00" }
           ]
         }
       ],
@@ -600,9 +598,9 @@
           gatewayRef: "PG-QRIS-261212002",
           provider: "Midtrans QRIS",
           channel: "qris",
-          grossAmount: 305000,
-          feeAmount: 2135,
-          netAmount: 302865,
+          grossAmount: 315000,
+          feeAmount: 2205,
+          netAmount: 312795,
           vaOrQrisCode: "00020101021226680016ID.CO.3TUNGKU.WWW0215MIDR3T261212002",
           status: "paid",
           expiresAt: "2026-12-12T10:20:00+07:00",
@@ -616,9 +614,9 @@
           gatewayRef: "PG-VABCA-261213003",
           provider: "Xendit VA",
           channel: "va_bca",
-          grossAmount: 210000,
+          grossAmount: 215000,
           feeAmount: 4000,
-          netAmount: 206000,
+          netAmount: 211000,
           vaOrQrisCode: "88081234000261213",
           status: "paid",
           expiresAt: "2026-12-13T11:40:00+07:00",
@@ -706,9 +704,9 @@
           referenceType: "order",
           referenceId: "ORD-002",
           paymentMethod: "qris",
-          grossAmount: 305000,
-          feeAmount: 2135,
-          netAmount: 302865,
+          grossAmount: 315000,
+          feeAmount: 2205,
+          netAmount: 312795,
           description: "Penjualan WA + QRIS Midtrans (Order R3T-20261212-002)",
           recordedAt: "2026-12-12T10:05:00+07:00"
         },
@@ -720,9 +718,9 @@
           referenceType: "order",
           referenceId: "ORD-003",
           paymentMethod: "va_bca",
-          grossAmount: 210000,
+          grossAmount: 215000,
           feeAmount: 4000,
-          netAmount: 206000,
+          netAmount: 211000,
           description: "Penjualan Web + VA BCA (Order R3T-20261213-003)",
           recordedAt: "2026-12-13T08:48:00+07:00"
         }

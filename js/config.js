@@ -7,7 +7,7 @@
   var R3TConfig = {
     STORAGE_KEY: "r3t_erp_scm_crm_v1",
     SYNC_CHANNEL: "r3t_sync_bus",
-    SCHEMA_VERSION: 1,
+    SCHEMA_VERSION: 2,
 
     BUSINESS: {
       name: "Rendang Daging 3 Tungku",

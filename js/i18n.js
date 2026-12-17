@@ -610,28 +610,28 @@
 
   var PRODUCT_EN = {
     "PRD-DGG-250": {
-      name: "3-Hearth Beef Rendang (250g)",
+      name: "3-Hearth Beef Rendang (250 gr)",
       category: "Ready-to-Eat",
       description:
         "Tenderloin beef rendang slow-cooked for 8 hours over 3 traditional hearths with pure coconut milk and authentic Minang spices. Vacuum-sealed pouch, shelf-stable."
     },
-    "PRD-PRU-250": {
-      name: "3-Hearth Beef Lung Rendang (250g)",
-      category: "Ready-to-Eat",
-      description:
-        "Tender beef lung coated in savory, dry-roasted rendang spice crumble. Ideal as a ready-to-eat pantry staple or out-of-town gift."
-    },
     "PRD-DGG-500": {
-      name: "3-Hearth Beef Rendang (500g)",
+      name: "3-Hearth Beef Rendang (500 gr)",
       category: "Ready-to-Eat",
       description:
         "Family pack (8–10 cuts) of rich beef rendang simmered in natural coconut oil. Great value for family meals or gatherings."
     },
-    "PRD-HMP-500": {
-      name: "3-Hearth Gift Hamper (Beef + Lung)",
-      category: "Gift Hampers",
+    "PRD-PRU-250": {
+      name: "3-Hearth Beef Lung Rendang (250 gr)",
+      category: "Ready-to-Eat",
       description:
-        "1 pouch of Beef Rendang (250g) + 1 pouch of Beef Lung Rendang (250g) in an exclusive gift box with a greeting card."
+        "Tender beef lung coated in savory, dry-roasted rendang spice crumble. Ideal as a ready-to-eat pantry staple or out-of-town gift."
+    },
+    "PRD-PRU-500": {
+      name: "3-Hearth Beef Lung Rendang (500 gr)",
+      category: "Ready-to-Eat",
+      description:
+        "Family pack (500 gr) of tender beef lung coated in savory, dry-roasted rendang spice crumble. Practical for family meals or out-of-town shipping."
     }
   };
 

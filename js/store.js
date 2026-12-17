@@ -73,7 +73,13 @@
         return initial;
       }
       var parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.products) || !Array.isArray(parsed.orders)) {
+      if (
+        !parsed ||
+        typeof parsed !== "object" ||
+        parsed.schemaVersion !== Config.SCHEMA_VERSION ||
+        !Array.isArray(parsed.products) ||
+        !Array.isArray(parsed.orders)
+      ) {
         var repaired = Seed.createSeedData();
         saveState(repaired, false);
         return repaired;
