@@ -172,7 +172,9 @@
   }
 
   function formatRupiah(amount) {
-    var num = Math.round(Number(amount) || 0);
+    var parsed = Number(amount);
+    var num = Number.isFinite(parsed) ? Math.round(parsed) : 0;
+    if (Object.is(num, -0)) num = 0;
     return new Intl.NumberFormat("id-ID", {
       style: "currency",
       currency: "IDR",

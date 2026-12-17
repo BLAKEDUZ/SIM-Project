@@ -54,3 +54,17 @@ Dokumen ini melengkapi pemetaan alur *As-Is* menjadi proses *To-Be* yang sudah d
 | Proses & Selesaikan Pengiriman (`admin.html` / `tracking.html`) | `updateDeliveryStatus`, `completeCustomerOrder` | `deliveries`, `orders`, `order_status_logs`, `customers`, `payment_gateway_transactions`, `financial_transactions` | SCM update status kurir (`packed`/`in_transit`/`delivered`); CRM catat timeline & `completedOrders`; khusus **COD** otomatis melunaskan tagihan ke ERP & CRM. |
 | Pembatalan Pesanan (`admin.html`) | `cancelOrder` | `orders`, `products`, `deliveries`, `payment_gateway_transactions`, `customers`, `financial_transactions` | SCM kembalikan stok produk & batalkan kurir; CRM koreksi `totalOrders`/`totalSpent`; ERP ubah gateway ke `refunded`/`expired` & catat jurnal `refund`. |
 | Belanja Bahan & Batch 3 Tungku (`admin.html`) | `recordPurchaseOrder`, `completeProductionBatch` | `purchase_orders`, `purchase_order_items`, `raw_materials`, `product_recipes`, `production_batches`, `products`, `financial_transactions` | SCM tambah/potong stok bahan baku (BOM) & perbarui stok produk jadi; ERP catat kas keluar PO/overhead & hitung HPP aktual per unit. |
+
+---
+
+## 4. Hasil Pengujian Fitur Estimasi Laba Bersih & Margin Keuntungan (ERP)
+
+Pengujian dilakukan pada panel **Estimasi Laba Bersih & Margin Keuntungan** (`admin.html` Tab ERP, `js/admin-erp.js`, `js/utils.js`, dan `css/styles.css`) untuk memverifikasi akurasi kalkulasi, format desimal margin (maksimal 2 angka di belakang koma), pengaman pembagian nol (`NaN%`), indikator warna teks untung/rugi, serta responsivitas kartu KPI pada tampilan desktop dan HP.
+
+| No | Skenario Uji | Kondisi / Input Uji | Hasil yang Diharapkan | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| **1** | **Omzet Rp 0 / Data Kosong** | Tidak ada pesanan berstatus lunas/selesai (`totalOmzet = 0`), Restock SCM = `Rp 0`, Biaya Operasional = `Rp 0`. | Total Omzet tampil `Rp 0`, Estimasi Laba Bersih `Rp 0`, Margin tampil `0%` (tidak muncul `NaN%` atau `Infinity%`), warna teks netral (`var(--maroon-700)`), dan subteks menampilkan `"Belum ada omzet tercatat"`. | **Pass** |
+| **2** | **Skenario Untung (`Omzet > HPP`)** | Total Omzet `Rp 1.500.000`, Total HPP/Restock SCM `Rp 900.000`, Biaya Operasional `Rp 0`. | Estimasi Laba Bersih tampil `Rp 600.000`, Margin Keuntungan tampil `40%` (atau maksimal 2 angka di belakang koma untuk hasil pecahan, mis. `33.33%`), dan warna teks Estimasi Laba Bersih serta Margin otomatis **hijau** (`var(--ok-text)`). | **Pass** |
+| **3** | **Skenario Rugi (`Omzet < HPP`)** | Total Omzet `Rp 500.000`, Total HPP/Restock SCM `Rp 750.000`, Biaya Operasional `Rp 0`. | Estimasi Laba Bersih tampil `-Rp 250.000`, Margin Keuntungan tampil `-50%` (maksimal 2 desimal), warna teks Estimasi Laba Bersih serta Margin otomatis **merah** (`var(--err-text)`), dan subteks menampilkan `"Defisit (biaya melebihi omzet)"`. | **Pass** |
+| **4** | **Input Biaya Operasional Tambahan** | Total Omzet `Rp 1.000.000`, Restock SCM `Rp 600.000`, lalu admin mengisi input `#erpOperationalCostInput` sebesar `150000` (dan menguji input `250000` hingga `500000`). | Total HPP/Biaya langsung ter-update *real-time* (`Restock SCM + Ops`), tersimpan ke `localStorage`, Estimasi Laba Bersih & Margin terhitung ulang akurat (maksimal 2 desimal), warna otomatis berubah hijau/merah sesuai untung/rugi, dan kartu KPI tetap rapi tanpa meluber di layar HP maupun desktop. | **Pass** |
+
