@@ -74,7 +74,10 @@ Aplikasi Rendang Daging 3 Tungku dilengkapi pengalih bahasa instan antara **Baha
 - [x] **Tahap 6:** Dukungan dwibahasa **Indonesia / Inggris (`ID | EN`)** (`js/i18n.js`) dan kelengkapan aset gambar produk.
 - [x] **Tahap 7:** Penyempurnaan UX (*Copy Order Code* 1-klik di invoice), ekspor buku kas ERP ke **CSV**, terjemahan penuh panel SCM/ERP/CRM, serta dokumentasi proses *To-Be* & uji integrasi.
 
-## Tim Pengembang
+## Tim Pengembang (Kelompok 9)
 
-- **BLAKEDUZ** — Repository Owner & Integrasi Proyek
-- **hsfeez** — Modul Rendang Daging 3 Tungku (CRM, SCM, ERP, Payment Gateway, Tracking & Bilingual i18n)
+- **BLAKEDUZ (Brian Mahdi)** — Repository Owner, Integrasi ERP–SCM–CRM, Keamanan & Validasi, serta Kalkulasi Laba Rugi ERP
+- **hsfeez** — Arsitektur Inti & Modul Rendang Daging 3 Tungku (CRM, SCM, ERP, Payment Gateway, Tracking & Bilingual i18n)
+- **imadrafif50-afk** — Redesign UI Tema Marun–Emas & Optimasi Performa Aset Gambar (WebP)
+- **ThePlayers098 (janefa)** — Pembaruan Menu Varian, Foto Produk, Logo Original & Informasi Kontak/Sosmed Resmi
+- **Anggota 5** — *(Belum ada commit — isi username GitHub & peran setelah melakukan commit pertama)*
