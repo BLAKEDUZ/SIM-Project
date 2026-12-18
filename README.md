@@ -76,8 +76,10 @@ Aplikasi Rendang Daging 3 Tungku dilengkapi pengalih bahasa instan antara **Baha
 
 ## Tim Pengembang (Kelompok 9)
 
-- **BLAKEDUZ (Brian Mahdi)** — Repository Owner, Integrasi ERP–SCM–CRM, Keamanan & Validasi, serta Kalkulasi Laba Rugi ERP
-- **hsfeez** — Arsitektur Inti & Modul Rendang Daging 3 Tungku (CRM, SCM, ERP, Payment Gateway, Tracking & Bilingual i18n)
-- **imadrafif50-afk** — Redesign UI Tema Marun–Emas & Optimasi Performa Aset Gambar (WebP)
-- **ThePlayers098 (janefa)** — Pembaruan Menu Varian, Foto Produk, Logo Original & Informasi Kontak/Sosmed Resmi
-- **Anggota 5** — *(Belum ada commit — isi username GitHub & peran setelah melakukan commit pertama)*
+| Nama Lengkap | NIM | Username GitHub |
+| :--- | :--- | :--- |
+| Hafiz Ikhwan W. | `12010225140101` | [@hsfeez](https://github.com/hsfeez) |
+| M. Rafif Imaduddin | `12010225130062` | [@imadrafif50-afk](https://github.com/imadrafif50-afk) |
+| Brian Mahdi | `12010225130027` | [@BLAKEDUZ](https://github.com/BLAKEDUZ) |
+| Fello Janefa | `12010225140108` | [@ThePlayers098](https://github.com/ThePlayers098) |
+| Irfan Aufa W | `12010225140054` | [@irfanaufawidyanto66-gif](https://github.com/irfanaufawidyanto66-gif) |
