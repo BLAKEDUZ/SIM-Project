@@ -43,19 +43,19 @@
 
       // Index Hero
       "hero.eyebrow": "HALAL • TANPA PENGAWET • TERINTEGRASI SHOPEE & QRIS",
-      "hero.subtitle": "Rendang Daging 3 Tungku — dimasak perlahan selama 8 jam di atas 3 tungku dengan santan murni dan rempah pilihan.",
+      "hero.subtitle": "Rendang Daging 3 Tungku — dimasak perlahan selama 6–7 jam di atas 3 tungku dengan santan murni dan rempah pilihan.",
       "hero.ctaMenu": "Lihat Menu Kami",
       "hero.ctaOrder": "Pesan & Bayar Sekarang",
 
       // Index Story
       "story.heading": "Tentang Kami",
-      "story.p1": "<strong>Rendang Daging 3 Tungku</strong> lahir dari kecintaan terhadap warisan kuliner Minangkabau yang otentik. Kami menjaga resep turun-temurun dengan memasak daging sapi has dalam dan paru pilihan secara perlahan selama 8 jam di atas tiga tungku agar panas merata sempurna.",
+      "story.p1": "<strong>Rendang Daging 3 Tungku</strong> lahir dari kecintaan terhadap warisan kuliner Minangkabau yang otentik. Kami menjaga resep turun-temurun dengan memasak daging sapi has dalam dan paru pilihan secara perlahan selama 6–7 jam di atas tiga tungku agar panas merata sempurna.",
       "story.p2": "Setiap batch hanya menggunakan perasan santan kelapa tua murni serta rempah segar Nusantara seperti lengkuas, serai, daun kunyit, dan cabai pilihan—tanpa MSG berlebih dan tanpa bahan pengawet kimia.",
-      "story.p3": "Setelah matang menjadi rendang hitam kering beraroma asap khas, hidangan langsung dikemas menggunakan <strong>pouch vakum higienis</strong> sehingga aman disimpan di suhu ruang dan praktis dinikmati kapan saja bersama keluarga.",
+      "story.p3": "Setelah matang menjadi rendang cokelat pekat beraroma karamel rempah khas, hidangan langsung dikemas menggunakan <strong>pouch vakum higienis</strong> sehingga aman disimpan di suhu ruang dan praktis dinikmati kapan saja bersama keluarga.",
       "story.fact1Title": "Filosofi \"Tungku Tigo Sajarangan\"",
       "story.fact1Desc": "Dalam budaya Minangkabau, tiga tungku melambangkan keseimbangan dan kesabaran: api kecil yang stabil mengubah santan dan rempah menjadi rendang yang tahan lama secara alami.",
       "story.fact2Title": "Tahapan Gulai → Kalio → Rendang",
-      "story.fact2Desc": "Masakan Padang sejati melewati tiga fase: gulai berkuah, kalio berwarna cokelat keemasan, hingga rendang kering berwarna gelap ketika minyak kelapa keluar dan meresap ke serat daging.",
+      "story.fact2Desc": "Masakan Padang sejati melewati tiga fase: gulai berkuah, kalio berwarna cokelat keemasan, hingga rendang kering berwarna cokelat pekat kaya bumbu ketika minyak kelapa keluar dan meresap ke serat daging.",
       "story.fact3Title": "Diakui Dunia & Pengawet Alami",
       "story.fact3Desc": "Rendang kerap dinobatkan sebagai salah satu hidangan terlezat di dunia. Kandungan antimikroba dari bawang, jahe, lengkuas, dan kunyit membuat rendang awet alami tanpa pengawet.",
       "story.reachTitle": "Jangkauan Pengiriman",
@@ -114,6 +114,21 @@
       "services.pgCod": "COD Kurir Lokal",
 
       // Index Contact & Footer
+      "faq.heading": "Pertanyaan yang Sering Diajukan (FAQ)",
+      "faq.desc": "Informasi seputar ketahanan, cara memanaskan, perjalanan luar kota/luar negeri, varian ukuran, kehalalan, hingga fitur Quick Reorder.",
+      "faq.q1": "Rendang 3 Tungku tahan berapa lama dan bagaimana cara menyimpannya?",
+      "faq.a1": "Daya tahannya bergantung pada tingkat kematangan, kemasan, dan suhu penyimpanan. Untuk menjaga kualitas bumbu dan tekstur daging, simpan di tempat sejuk/kering sesuai petunjuk di kemasan atau masukkan ke kulkas/freezer setelah dibuka, lalu pastikan kemasan tertutup rapat.",
+      "faq.q2": "Bagaimana cara memanaskan rendang agar bumbunya tetap meresap dan tidak kering?",
+      "faq.a2": "Panaskan perlahan dengan api kecil di wajan atau microwave secukupnya; jika tekstur mulai mengental, tambahkan sedikit air hangat atau sisa bumbu lalu aduk pelan sampai panas merata.",
+      "faq.q3": "Apakah aman dibawa ke luar kota atau ke luar negeri (seperti Jepang atau Eropa)?",
+      "faq.a3": "Banyak pelanggan membawa Rendang 3 Tungku untuk perjalanan dan oleh-oleh lintas kota maupun luar negeri. Namun, ketentuan karantina, bea cukai, dan pemeriksaan makanan berbeda di tiap negara—sebaiknya cek aturan masuk negara tujuan sebelum berangkat dan konfirmasi kesiapan kemasan ke admin.",
+      "faq.q4": "Apa bedanya varian 250 gr dan 500 gr, dan mana yang sebaiknya dipilih?",
+      "faq.a4": "Ukuran 250 gr praktis untuk coba rasa, bekal perjalanan, atau porsi kecil, sedangkan 500 gr lebih pas untuk stok keluarga, jamuan, atau hampers. Kalau masih bingung, kamu bisa mulai dari menu di halaman pemesanan lalu sesuaikan jumlahnya.",
+      "faq.q5": "Apakah produk Rendang 3 Tungku terjamin kehalalannya?",
+      "faq.a5": "Ya, kami mencantumkan badge Halal pada situs sebagai penanda komitmen kehalalan bahan dan proses masak rumahan kami. Jika kamu membutuhkan detail dokumen atau informasi tambahan untuk keperluan tertentu, silakan hubungi admin sebelum checkout.",
+      "faq.q6": "Bagaimana cara pesan ulang cepat lewat fitur Quick Reorder?",
+      "faq.a6": "Setelah kamu melakukan pesanan di browser yang sama, panel Quick Reorder akan menampilkan ringkasan pesanan terakhir beserta tombol Pesan Ulang. Saat diklik, kamu akan diarahkan ke order.html?reorder=1 dengan produk sebelumnya sudah terpilih otomatis—tinggal cek ulang jumlahnya lalu checkout.",
+
       "contact.heading": "Hubungi Kami",
       "contact.desc": "Silakan hubungi tim Rendang Daging 3 Tungku untuk pemesanan partai besar, hampers acara, maupun konfirmasi pengiriman.",
       "contact.infoTitle": "Informasi",
@@ -311,7 +326,7 @@
       "admin.batchOverhead": "Biaya Overhead Tungku (Rp)",
       "admin.batchBomTitle": "Kalkulasi Pemakaian Bahan Baku (BOM):",
       "admin.batchNotes": "Catatan Dapur",
-      "admin.batchNotesPlaceholder": "Contoh: Santan peras murni matang 8 jam",
+      "admin.batchNotesPlaceholder": "Contoh: Santan peras murni matang 6–7 jam",
       "admin.batchSubmit": "Selesaikan Masak & Tambah Stok Produk",
       "admin.deliveryTitle": "Antrean Pengiriman Kurir (Shareloc Maps)",
       "admin.deliveryBadge": "Sinkron ke Tracking",
@@ -363,19 +378,19 @@
 
       // Index Hero
       "hero.eyebrow": "HALAL • NO PRESERVATIVES • SHOPEE & QRIS INTEGRATED",
-      "hero.subtitle": "Rendang Daging 3 Tungku — slow-cooked for 8 hours over 3 traditional hearths with pure coconut milk and select spices.",
+      "hero.subtitle": "Rendang Daging 3 Tungku — slow-cooked for 6–7 hours over 3 traditional hearths with pure coconut milk and select spices.",
       "hero.ctaMenu": "Explore Our Menu",
       "hero.ctaOrder": "Order & Pay Now",
 
       // Index Story
       "story.heading": "About Us",
-      "story.p1": "<strong>Rendang Daging 3 Tungku</strong> was born out of a passion for authentic Minangkabau culinary heritage. We honor traditional recipes by slow-cooking tenderloin beef and select beef lung for 8 hours over three hearths for even, gentle heat.",
+      "story.p1": "<strong>Rendang Daging 3 Tungku</strong> was born out of a passion for authentic Minangkabau culinary heritage. We honor traditional recipes by slow-cooking tenderloin beef and select beef lung for 6–7 hours over three hearths for even, gentle heat.",
       "story.p2": "Every batch uses only freshly pressed aged coconut milk and whole Indonesian spices—galangal, lemongrass, turmeric leaves, and handpicked chilies—with no excess MSG and zero artificial preservatives.",
-      "story.p3": "Once caramelized into rich, dark, aromatic dry rendang, each portion is sealed in a <strong>hygienic vacuum pouch</strong> so it stays shelf-stable at room temperature and ready to enjoy anytime with family.",
+      "story.p3": "Once caramelized into rich, deep-brown, aromatic dry rendang, each portion is sealed in a <strong>hygienic vacuum pouch</strong> so it stays shelf-stable at room temperature and ready to enjoy anytime with family.",
       "story.fact1Title": "The \"Tungku Tigo Sajarangan\" Philosophy",
       "story.fact1Desc": "In Minangkabau culture, three hearths symbolize balance and patience: steady low heat transforms coconut milk and spices into naturally long-lasting rendang.",
       "story.fact2Title": "Three Stages: Gulai → Kalio → Rendang",
-      "story.fact2Desc": "Authentic Padang cooking evolves through three stages: rich gulai curry, golden-brown kalio, and finally dark dry rendang as natural coconut oil caramelizes into the meat.",
+      "story.fact2Desc": "Authentic Padang cooking evolves through three stages: rich gulai curry, golden-brown kalio, and finally deep-brown, spice-caramelized dry rendang as natural coconut oil caramelizes into the meat.",
       "story.fact3Title": "World-Renowned & Naturally Preserved",
       "story.fact3Desc": "Frequently ranked among the world's most delicious dishes, rendang stays fresh naturally thanks to antimicrobial compounds in garlic, ginger, galangal, and turmeric.",
       "story.reachTitle": "Shipping Reach",
@@ -434,6 +449,21 @@
       "services.pgCod": "Local Courier COD",
 
       // Index Contact & Footer
+      "faq.heading": "Frequently Asked Questions (FAQ)",
+      "faq.desc": "Answers on shelf life, reheating tips, domestic/international travel, pack sizes, Halal assurance, and Quick Reorder.",
+      "faq.q1": "How long does Rendang 3 Tungku last and how should I store it?",
+      "faq.a1": "Shelf life depends on doneness, packaging condition, and storage temperature. To keep the spices fragrant and meat tender, store in a cool, dry place as instructed on the pack or place it in the refrigerator/freezer once opened, ensuring the pouch is tightly sealed.",
+      "faq.q2": "How should I reheat rendang so the spices stay rich and don't dry out?",
+      "faq.a2": "Reheat gently over low heat in a pan or briefly in a microwave; if the sauce thickens too much, add a splash of warm water or remaining spice paste and stir slowly until evenly heated.",
+      "faq.q3": "Is it safe to bring out of town or abroad (such as to Japan or Europe)?",
+      "faq.a3": "Many customers take Rendang 3 Tungku for travel and gifts across islands and overseas. However, quarantine, customs, and food inspection rules vary by country—please check your destination's entry regulations before departure and confirm packaging readiness with our admin.",
+      "faq.q4": "What is the difference between the 250 gr and 500 gr variants, and which should I choose?",
+      "faq.a4": "The 250 gr pack is handy for first-time tasting, travel meals, or smaller portions, while the 500 gr pack is better suited for family stock, gatherings, or hampers. If you're unsure, start from the menu on the order page and adjust the quantity.",
+      "faq.q5": "Is Rendang 3 Tungku guaranteed Halal?",
+      "faq.a5": "Yes, we display the Halal badge on our site as a commitment to Halal ingredients and home-kitchen preparation. If you need document details or additional information for specific purposes, please contact our admin before checkout.",
+      "faq.q6": "How do I quickly reorder using the Quick Reorder feature?",
+      "faq.a6": "Once you place an order in the same browser, the Quick Reorder panel displays your latest order summary with a Reorder button. Clicking it takes you to order.html?reorder=1 with your previous items pre-selected—just double-check the quantities and checkout.",
+
       "contact.heading": "Contact Us",
       "contact.desc": "Reach out to the Rendang Daging 3 Tungku team for bulk orders, event hampers, or delivery confirmations.",
       "contact.infoTitle": "Information",
@@ -665,7 +695,7 @@
       name: "3-Hearth Beef Rendang (250 gr)",
       category: "Ready-to-Eat",
       description:
-        "Tenderloin beef rendang slow-cooked for 8 hours over 3 traditional hearths with pure coconut milk and authentic Minang spices. Vacuum-sealed pouch, shelf-stable."
+        "Tenderloin beef rendang slow-cooked for 6–7 hours over 3 traditional hearths with pure coconut milk and authentic Minang spices. Vacuum-sealed pouch, shelf-stable."
     },
     "PRD-DGG-500": {
       name: "3-Hearth Beef Rendang (500 gr)",
