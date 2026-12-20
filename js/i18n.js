@@ -39,6 +39,7 @@
       "nav.tracking": "Lacak Pesanan",
       "nav.contact": "Kontak",
       "nav.admin": "Panel Bisnis",
+      "nav.halalTitle": "Tersertifikasi Halal Indonesia",
 
       // Index Hero
       "hero.eyebrow": "HALAL • TANPA PENGAWET • TERINTEGRASI SHOPEE & QRIS",
@@ -57,6 +58,19 @@
       "story.fact2Desc": "Masakan Padang sejati melewati tiga fase: gulai berkuah, kalio berwarna cokelat keemasan, hingga rendang kering berwarna gelap ketika minyak kelapa keluar dan meresap ke serat daging.",
       "story.fact3Title": "Diakui Dunia & Pengawet Alami",
       "story.fact3Desc": "Rendang kerap dinobatkan sebagai salah satu hidangan terlezat di dunia. Kandungan antimikroba dari bawang, jahe, lengkuas, dan kunyit membuat rendang awet alami tanpa pengawet.",
+      "story.reachTitle": "Jangkauan Pengiriman",
+      "story.reachIntro": "Rendang Daging 3 Tungku telah dipercaya dan dikirim ke berbagai penjuru dunia maupun lintas pulau di Indonesia dalam kemasan vakum higienis tahan suhu ruang.",
+      "story.reachIntlTitle": "Internasional",
+      "story.reachEurope": "Eropa",
+      "story.reachAsia": "Asia",
+      "story.dest.netherlands": "Belanda",
+      "story.dest.france": "Prancis",
+      "story.dest.switzerland": "Swiss",
+      "story.dest.japan": "Jepang",
+      "story.reachDomTitle": "Domestik (Indonesia)",
+      "story.reachSumatra": "Sumatera",
+      "story.reachJava": "Jawa",
+      "story.reachKalimantan": "Kalimantan",
 
       // Index Menu
       "menu.heading": "Menu Andalan",
@@ -333,6 +347,7 @@
       "nav.tracking": "Track Order",
       "nav.contact": "Contact",
       "nav.admin": "Business Panel",
+      "nav.halalTitle": "Halal Indonesia Certified",
 
       // Index Hero
       "hero.eyebrow": "HALAL • NO PRESERVATIVES • SHOPEE & QRIS INTEGRATED",
@@ -351,6 +366,19 @@
       "story.fact2Desc": "Authentic Padang cooking evolves through three stages: rich gulai curry, golden-brown kalio, and finally dark dry rendang as natural coconut oil caramelizes into the meat.",
       "story.fact3Title": "World-Renowned & Naturally Preserved",
       "story.fact3Desc": "Frequently ranked among the world's most delicious dishes, rendang stays fresh naturally thanks to antimicrobial compounds in garlic, ginger, galangal, and turmeric.",
+      "story.reachTitle": "Shipping Reach",
+      "story.reachIntro": "Rendang Daging 3 Tungku is trusted and shipped worldwide and across Indonesian islands in hygienic, shelf-stable vacuum pouches.",
+      "story.reachIntlTitle": "International",
+      "story.reachEurope": "Europe",
+      "story.reachAsia": "Asia",
+      "story.dest.netherlands": "Netherlands",
+      "story.dest.france": "France",
+      "story.dest.switzerland": "Switzerland",
+      "story.dest.japan": "Japan",
+      "story.reachDomTitle": "Domestic (Indonesia)",
+      "story.reachSumatra": "Sumatra",
+      "story.reachJava": "Java",
+      "story.reachKalimantan": "Kalimantan",
 
       // Index Menu
       "menu.heading": "Signature Menu",

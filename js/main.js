@@ -39,7 +39,6 @@
     var elFooterWa = document.getElementById("footerWaLink");
     var elFooterIgLink = document.getElementById("footerIgLink");
     var elIg = document.getElementById("footerIg");
-    var elTiktok = document.getElementById("footerTiktok");
     var elWaFloat = document.getElementById("waFloatLink");
 
     if (elAddr) elAddr.textContent = biz.address;
@@ -60,7 +59,6 @@
     if (elFooterWa) elFooterWa.href = "https://wa.me/" + biz.whatsappNumber;
     if (elFooterIgLink) elFooterIgLink.href = biz.instagramUrl;
     if (elIg) elIg.textContent = biz.instagram;
-    if (elTiktok) elTiktok.textContent = biz.tiktok;
     if (elWaFloat) elWaFloat.href = "https://wa.me/" + biz.whatsappNumber;
   }
 
