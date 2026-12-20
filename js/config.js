@@ -13,7 +13,7 @@
     BUSINESS: {
       name: "Rendang Daging 3 Tungku",
       tagline: "#SabanaLamak",
-      subtitle: "Masakan Minang Otentik • Dimasak Perlahan 8 Jam di Atas 3 Tungku",
+      subtitle: "Masakan Minang Otentik • Dimasak Perlahan 6–7 Jam di Atas 3 Tungku",
       address: "Jl. Ampel, Abadijaya, Kec. Sukmajaya, Kota Depok, Jawa Barat 16417",
       mapsUrl: "https://maps.google.com/?q=Jl.+Ampel,+Abadijaya,+Kec.+Sukmajaya,+Kota+Depok,+Jawa+Barat+16417",
       whatsappDisplay: "0878-6799-6664",
