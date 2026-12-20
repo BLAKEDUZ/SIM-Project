@@ -6,7 +6,7 @@ Sistem manajemen operasional terintegrasi berbasis web untuk **UMKM Rendang Dagi
 
 Aplikasi dapat diakses langsung secara *online* melalui tautan berikut:
 
-- **Cloudflare Pages:** [https://rendang-3-tungku.pages.dev](https://rendang-3-tungku.pages.dev)
+- **Cloudflare Pages:** [https://rendang-3-tungku-3l2.pages.dev](https://rendang-3-tungku-3l2.pages.dev)
 - **GitHub Pages:** [https://blakeduz.github.io/SIM-Project/](https://blakeduz.github.io/SIM-Project/)
 
 ---
