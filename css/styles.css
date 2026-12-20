@@ -233,6 +233,33 @@ textarea {
   margin-left: 0.5rem;
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.halal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 4px 8px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--gold-500);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+
+.halal-badge-img {
+  height: 26px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -509,6 +536,86 @@ textarea {
   color: #E6D9C4;
   margin-top: 0.3rem;
   line-height: 1.5;
+}
+
+.story-reach {
+  margin-top: 2.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(200, 180, 110, 0.28);
+}
+
+.reach-header {
+  max-width: 720px;
+  margin-bottom: 1.35rem;
+}
+
+.reach-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  color: var(--gold-500);
+}
+
+.reach-intro {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #EFE3D0;
+  line-height: 1.6;
+}
+
+.reach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.reach-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(200, 180, 110, 0.35);
+  border-top: 3px solid var(--gold-500);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+}
+
+.reach-card-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--white);
+}
+
+.reach-group + .reach-group {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba(200, 180, 110, 0.22);
+}
+
+.reach-region {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin-bottom: 0.45rem;
+}
+
+.reach-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.reach-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(200, 180, 110, 0.14);
+  border: 1px solid rgba(200, 180, 110, 0.45);
+  color: var(--cream-bg);
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
@@ -1836,6 +1943,25 @@ textarea {
     margin-left: 0;
     margin-top: 0.35rem;
     justify-content: center;
+  }
+
+  .nav-right {
+    gap: 0.5rem;
+  }
+
+  .halal-badge {
+    height: 32px;
+    padding: 3px 7px;
+  }
+
+  .halal-badge-img {
+    height: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .reach-grid {
+    grid-template-columns: 1fr;
   }
 }
 

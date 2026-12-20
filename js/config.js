@@ -19,7 +19,6 @@
       whatsappNumber: "6287867996664",
       instagram: "@rendang3tungku",
       instagramUrl: "https://www.instagram.com/rendang3tungku/",
-      tiktok: "@rendang3tungku",
       shopeeStoreName: "Rendang Daging 3 Tungku",
       shopeeUrl: "https://shopee.co.id/3tungku",
       shopeeRating: "5.0",

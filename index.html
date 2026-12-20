@@ -21,20 +21,26 @@
         </span>
       </a>
 
-      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" data-i18n="nav.menu">
-        Menu
-      </button>
+      <div class="nav-right">
+        <nav aria-label="Navigasi Utama">
+          <ul class="nav-links" id="mainNav">
+            <li><a href="index.html" class="active" data-i18n="nav.home">Beranda</a></li>
+            <li><a href="#menu-andalan" data-i18n="nav.specialMenu">Menu Spesial</a></li>
+            <li><a href="order.html" data-i18n="nav.order">Pesan &amp; Bayar</a></li>
+            <li><a href="tracking.html" data-i18n="nav.tracking">Lacak Pesanan</a></li>
+            <li><a href="#hubungi-kami" data-i18n="nav.contact">Kontak</a></li>
+            <li><a href="admin.html" class="nav-cta" data-i18n="nav.admin">Panel Bisnis</a></li>
+          </ul>
+        </nav>
 
-      <nav aria-label="Navigasi Utama">
-        <ul class="nav-links" id="mainNav">
-          <li><a href="index.html" class="active" data-i18n="nav.home">Beranda</a></li>
-          <li><a href="#menu-andalan" data-i18n="nav.specialMenu">Menu Spesial</a></li>
-          <li><a href="order.html" data-i18n="nav.order">Pesan &amp; Bayar</a></li>
-          <li><a href="tracking.html" data-i18n="nav.tracking">Lacak Pesanan</a></li>
-          <li><a href="#hubungi-kami" data-i18n="nav.contact">Kontak</a></li>
-          <li><a href="admin.html" class="nav-cta" data-i18n="nav.admin">Panel Bisnis</a></li>
-        </ul>
-      </nav>
+        <span class="halal-badge" title="Tersertifikasi Halal Indonesia" data-i18n-title="nav.halalTitle">
+          <img src="assets/img/logo%20halal.webp" alt="Halal Indonesia" class="halal-badge-img" width="23" height="36">
+        </span>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" data-i18n="nav.menu">
+          Menu
+        </button>
+      </div>
     </div>
   </header>
 
@@ -83,6 +89,64 @@
           <div class="story-metric-card">
             <span class="story-metric-value" data-i18n="story.fact3Title">Diakui Dunia &amp; Pengawet Alami</span>
             <span class="story-metric-label" data-i18n="story.fact3Desc">Rendang kerap dinobatkan sebagai salah satu hidangan terlezat di dunia. Kandungan antimikroba dari bawang, jahe, lengkuas, dan kunyit membuat rendang awet alami tanpa pengawet.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="story-reach">
+          <div class="reach-header">
+            <h3 class="reach-title" data-i18n="story.reachTitle">Jangkauan Pengiriman</h3>
+            <p class="reach-intro" data-i18n="story.reachIntro">
+              Rendang Daging 3 Tungku telah dipercaya dan dikirim ke berbagai penjuru dunia maupun lintas pulau di Indonesia dalam kemasan vakum higienis tahan suhu ruang.
+            </p>
+          </div>
+
+          <div class="reach-grid">
+            <article class="reach-card">
+              <h4 class="reach-card-title" data-i18n="story.reachIntlTitle">Internasional</h4>
+              <div class="reach-group">
+                <span class="reach-region" data-i18n="story.reachEurope">Eropa</span>
+                <div class="reach-pills">
+                  <span class="reach-pill" data-i18n="story.dest.netherlands">Belanda</span>
+                  <span class="reach-pill" data-i18n="story.dest.france">Prancis</span>
+                  <span class="reach-pill" data-i18n="story.dest.switzerland">Swiss</span>
+                </div>
+              </div>
+              <div class="reach-group">
+                <span class="reach-region" data-i18n="story.reachAsia">Asia</span>
+                <div class="reach-pills">
+                  <span class="reach-pill" data-i18n="story.dest.japan">Jepang</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="reach-card">
+              <h4 class="reach-card-title" data-i18n="story.reachDomTitle">Domestik (Indonesia)</h4>
+              <div class="reach-group">
+                <span class="reach-region" data-i18n="story.reachSumatra">Sumatera</span>
+                <div class="reach-pills">
+                  <span class="reach-pill">Padang</span>
+                  <span class="reach-pill">Pekanbaru</span>
+                  <span class="reach-pill">Palembang</span>
+                  <span class="reach-pill">Tanjungpinang</span>
+                </div>
+              </div>
+              <div class="reach-group">
+                <span class="reach-region" data-i18n="story.reachJava">Jawa</span>
+                <div class="reach-pills">
+                  <span class="reach-pill">Surabaya</span>
+                  <span class="reach-pill">Semarang</span>
+                </div>
+              </div>
+              <div class="reach-group">
+                <span class="reach-region" data-i18n="story.reachKalimantan">Kalimantan</span>
+                <div class="reach-pills">
+                  <span class="reach-pill">Pontianak</span>
+                  <span class="reach-pill">Balikpapan</span>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -325,7 +389,6 @@
           <ul class="footer-list">
             <li><a href="https://shopee.co.id/3tungku" target="_blank" rel="noopener noreferrer">Shopee Official</a></li>
             <li><a href="https://www.instagram.com/rendang3tungku/" id="footerIgLink" target="_blank" rel="noopener noreferrer">Instagram (<span id="footerIg">@rendang3tungku</span>)</a></li>
-            <li><a href="https://www.tiktok.com/@rendang3tungku" target="_blank" rel="noopener noreferrer">TikTok (<span id="footerTiktok">@rendang3tungku</span>)</a></li>
             <li><a href="https://wa.me/6287867996664" id="footerWaLink" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           </ul>
         </div>
