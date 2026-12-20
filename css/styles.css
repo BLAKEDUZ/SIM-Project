@@ -927,11 +927,12 @@ textarea {
 
 .testimonial-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
 .testimonial-card {
+  grid-column: span 2;
   position: relative;
   background-color: var(--white);
   border: 1px solid var(--border-warm);
@@ -941,6 +942,11 @@ textarea {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.testimonial-card-wide {
+  grid-column: span 4;
 }
 
 .testimonial-card::before {
@@ -967,6 +973,7 @@ textarea {
   font-size: 0.97rem;
   line-height: 1.6;
   color: var(--ink-700);
+  overflow-wrap: break-word;
 }
 
 .testimonial-author {
@@ -1882,7 +1889,15 @@ textarea {
   }
 
   .testimonial-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .testimonial-card {
+    grid-column: span 1;
+  }
+
+  .testimonial-card-wide {
+    grid-column: 1 / -1;
   }
 }
 
@@ -2016,6 +2031,15 @@ textarea {
 }
 
 @media (max-width: 640px) {
+  .testimonial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .testimonial-card,
+  .testimonial-card-wide {
+    grid-column: auto;
+  }
+
   .form-row-2,
   .channel-tabs,
   .channel-tabs-3,
