@@ -464,6 +464,9 @@
     }
 
     saveState(state, true);
+    if (typeof Utils.saveLastOrder === "function") {
+      Utils.saveLastOrder(newOrder, state.products);
+    }
     return clone(newOrder);
   }
 

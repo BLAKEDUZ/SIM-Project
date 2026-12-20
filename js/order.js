@@ -12,6 +12,7 @@
   var selectedChannel = "web";
   var cartQuantities = {};
   var activeInvoiceOrderId = null;
+  var activeReorderState = null;
 
   function setupNavigation() {
     var toggle = document.getElementById("navToggle");
@@ -123,8 +124,109 @@
     });
   }
 
+  function renderReorderNotice() {
+    var box = document.getElementById("reorderNoticeBox");
+    if (!box) return;
+    if (!activeReorderState) {
+      box.hidden = true;
+      box.textContent = "";
+      box.className = "reorder-notice";
+      return;
+    }
+
+    var text = "";
+    var isWarn = false;
+    if (activeReorderState.mode === "empty") {
+      text = I18n.t("reorder.emptyNotice");
+      isWarn = true;
+    } else if (activeReorderState.issues.length > 0) {
+      var details = activeReorderState.issues
+        .map(function (issue) {
+          if (issue.kind === "not_matched") {
+            return I18n.t("reorder.notMatchedItem", { name: issue.name });
+          }
+          if (issue.kind === "out_of_stock") {
+            return I18n.t("reorder.outOfStockItem", { name: issue.name });
+          }
+          return I18n.t("reorder.adjustedItem", { name: issue.name, qty: issue.qty });
+        })
+        .join("; ");
+      text = I18n.t("reorder.loadedWarn", {
+        code: activeReorderState.orderCode,
+        details: details
+      });
+      isWarn = true;
+    } else {
+      text = I18n.t("reorder.loadedOk", { code: activeReorderState.orderCode });
+    }
+
+    box.className = "reorder-notice " + (isWarn ? "reorder-notice-warn" : "reorder-notice-ok");
+    box.textContent = text;
+    box.hidden = false;
+  }
+
   function applyInitialQuerySku(state) {
     var params = new URLSearchParams(window.location.search);
+    var reorderParam = params.get("reorder");
+    if (reorderParam === "1" || reorderParam === "true") {
+      var lastOrder = Utils.getLastOrder();
+      if (!lastOrder) {
+        activeReorderState = { mode: "empty", orderCode: "", issues: [] };
+        renderReorderNotice();
+        return;
+      }
+
+      var issues = [];
+      var matchedCount = 0;
+
+      lastOrder.items.forEach(function (savedItem) {
+        var prod = state.products.find(function (p) {
+          if (p.isActive === false) return false;
+          if (savedItem.id && p.id === savedItem.id) return true;
+          if (savedItem.sku && p.sku === savedItem.sku) return true;
+          if (savedItem.name && p.name === savedItem.name) return true;
+          return false;
+        });
+
+        var displayName = savedItem.name || savedItem.id || "-";
+        if (!prod) {
+          issues.push({ kind: "not_matched", name: displayName });
+          return;
+        }
+        if (prod.stockQty <= 0) {
+          issues.push({ kind: "out_of_stock", name: prod.name });
+          return;
+        }
+
+        var desiredQty = Math.max(1, parseInt(savedItem.qty, 10) || 1);
+        var prevQty = cartQuantities[prod.id] || 0;
+        var nextQty = prevQty + desiredQty;
+        if (nextQty > prod.stockQty) {
+          nextQty = prod.stockQty;
+          issues.push({ kind: "adjusted", name: prod.name, qty: prod.stockQty });
+        }
+        cartQuantities[prod.id] = nextQty;
+        matchedCount += 1;
+      });
+
+      var notesEl = document.getElementById("orderNotes");
+      if (notesEl && lastOrder.note) {
+        notesEl.value = Utils.sanitizeInputText(lastOrder.note, 240);
+      }
+
+      activeReorderState = {
+        mode: "loaded",
+        orderCode: lastOrder.orderCode || "-",
+        issues: issues
+      };
+      renderReorderNotice();
+
+      if (matchedCount > 0) {
+        Utils.showToast(I18n.t("reorder.toastLoaded"), "ok");
+      }
+      return;
+    }
+
     var sku = params.get("sku");
     if (!sku) return;
     var match = state.products.find(function (p) {
@@ -758,6 +860,9 @@
         });
 
         activeInvoiceOrderId = created.id;
+        Utils.saveLastOrder(created, state.products);
+        activeReorderState = null;
+        renderReorderNotice();
         cartQuantities = {};
         document.getElementById("orderNotes").value = "";
         document.getElementById("shopeeOrderId").value = "";
@@ -835,6 +940,7 @@
     Store.subscribe(renderAll);
     I18n.onChange(function () {
       populateSelectOptions();
+      renderReorderNotice();
       renderAll(Store.getState());
     });
   });

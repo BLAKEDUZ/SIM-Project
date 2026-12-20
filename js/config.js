@@ -6,6 +6,7 @@
 
   var R3TConfig = {
     STORAGE_KEY: "r3t_erp_scm_crm_v1",
+    LAST_ORDER_KEY: "r3t_last_order",
     SYNC_CHANNEL: "r3t_sync_bus",
     SCHEMA_VERSION: 2,
 
