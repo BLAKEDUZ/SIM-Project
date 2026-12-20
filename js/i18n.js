@@ -92,13 +92,9 @@
       "trust.ratingTitle": "Rating 5.0 Shopee Official",
       "trust.ratingSub": "Dipercaya ratusan pelanggan tetap",
       "reviews.heading": "Kata Pelanggan Kami",
-      "reviews.desc": "Pengalaman nyata pelanggan dari WhatsApp, Shopee Official, dan pemesanan langsung.",
-      "reviews.r1.quote": "“Dagingnya empuk banget, bumbunya meresap sampai ke dalam dan nggak terlalu berminyak. Praktis buat stok sahur & bekal perjalanan.”",
-      "reviews.r1.meta": "Pembeli Terverifikasi • Shopee Official",
-      "reviews.r2.quote": "“Order lewat web langsung dapat kode tracking & QRIS. Repeat order nggak perlu kirim shareloc lagi karena sudah tersimpan otomatis.”",
-      "reviews.r2.meta": "Pelanggan Tetap • Jakarta Selatan",
-      "reviews.r3.quote": "“Paket Hampers 3 Tungku (Daging + Paru) sangat rapi kemasannya dan pas buat bingkisan keluarga. Dedak rendang parunya juara!”",
-      "reviews.r3.meta": "Pembeli Terverifikasi • WhatsApp Order",
+      "reviews.desc": "Cerita dan ulasan asli dari pelanggan setia Rendang Daging 3 Tungku.",
+      "reviews.meta.tangerang": "Tangerang • Pelanggan",
+      "reviews.meta.customer": "Pelanggan",
       "common.chatWa": "Chat WhatsApp",
 
       // Index Services / Pillars
@@ -400,13 +396,9 @@
       "trust.ratingTitle": "5.0 Official Shopee Rating",
       "trust.ratingSub": "Trusted by hundreds of repeat buyers",
       "reviews.heading": "What Our Customers Say",
-      "reviews.desc": "Real feedback from our WhatsApp, Shopee Official, and direct storefront buyers.",
-      "reviews.r1.quote": "“The beef is super tender, richly spiced all the way through, and not overly oily. So convenient for quick meals and travel.”",
-      "reviews.r1.meta": "Verified Buyer • Shopee Official",
-      "reviews.r2.quote": "“Ordering on the website gave me an instant tracking code and QRIS. Repeat orders don't even need a new pin because my location is saved.”",
-      "reviews.r2.meta": "Repeat Customer • South Jakarta",
-      "reviews.r3.quote": "“The 3-Hearth Gift Hamper (Beef + Lung) arrived neatly boxed—perfect for family gifting. The roasted spice crumble on the lung is top-notch!”",
-      "reviews.r3.meta": "Verified Buyer • WhatsApp Order",
+      "reviews.desc": "Authentic stories and reviews from loyal Rendang Daging 3 Tungku customers.",
+      "reviews.meta.tangerang": "Tangerang • Customer",
+      "reviews.meta.customer": "Customer",
       "common.chatWa": "WhatsApp Chat",
 
       // Index Services / Pillars
