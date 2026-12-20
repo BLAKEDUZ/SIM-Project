@@ -214,6 +214,22 @@
       "order.stockCount": "Stok: {qty} pouch",
       "order.trackLink": "Lacak",
 
+      // Quick Reorder
+      "reorder.badge": "Quick Reorder",
+      "reorder.heading": "Mau order lagi? Tinggal klik tombol 'Pesan Ulang'",
+      "reorder.totalLabel": "Estimasi Total",
+      "reorder.noteLabel": "Catatan:",
+      "reorder.btnReorder": "Pesan Ulang",
+      "reorder.btnClear": "Hapus",
+      "reorder.clearedToast": "Riwayat pesanan terakhir dihapus.",
+      "reorder.loadedOk": "Pesanan terakhir ({code}) berhasil dimuat ke keranjang. Silakan cek kembali alamat & metode pembayaran.",
+      "reorder.loadedWarn": "Sebagian item pesanan terakhir ({code}) perlu dicek manual: {details}.",
+      "reorder.notMatchedItem": "{name} (tidak tersedia di katalog saat ini)",
+      "reorder.outOfStockItem": "{name} (stok habis)",
+      "reorder.adjustedItem": "{name} (disesuaikan ke maks. {qty} stok)",
+      "reorder.emptyNotice": "Data pesanan terakhir tidak ditemukan di browser ini. Silakan pilih varian menu secara manual.",
+      "reorder.toastLoaded": "Item pesanan terakhir dimuat ke form pemesanan.",
+
       // Tracking Page
       "track.bannerTitle": "Lacak Pesanan Anda",
       "track.bannerSub": "Pantau proses masak 3 Tungku, status Payment Gateway, dan pengantaran kurir secara langsung tanpa menunggu balasan chat.",
@@ -517,6 +533,22 @@
       "order.stockOut": "Sold Out",
       "order.stockCount": "Stock: {qty} pouches",
       "order.trackLink": "Track",
+
+      // Quick Reorder
+      "reorder.badge": "Quick Reorder",
+      "reorder.heading": "Want to order again? Just click 'Reorder'",
+      "reorder.totalLabel": "Estimated Total",
+      "reorder.noteLabel": "Note:",
+      "reorder.btnReorder": "Reorder",
+      "reorder.btnClear": "Clear",
+      "reorder.clearedToast": "Last order history cleared.",
+      "reorder.loadedOk": "Last order ({code}) loaded into your cart. Please review delivery & payment details.",
+      "reorder.loadedWarn": "Some items from your last order ({code}) need manual review: {details}.",
+      "reorder.notMatchedItem": "{name} (unavailable in current catalog)",
+      "reorder.outOfStockItem": "{name} (out of stock)",
+      "reorder.adjustedItem": "{name} (adjusted to max {qty} in stock)",
+      "reorder.emptyNotice": "No saved last order was found in this browser. Please select menu variants manually.",
+      "reorder.toastLoaded": "Last order items loaded into the order form.",
 
       // Tracking Page
       "track.bannerTitle": "Track Your Order",

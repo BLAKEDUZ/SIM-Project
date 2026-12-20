@@ -242,9 +242,14 @@
     }
 
     renderResults(Store.getState());
-    Store.subscribe(renderResults);
+    Utils.renderQuickReorderBanner("quickReorderBanner");
+    Store.subscribe(function (nextState) {
+      renderResults(nextState);
+      Utils.renderQuickReorderBanner("quickReorderBanner");
+    });
     I18n.onChange(function () {
       renderResults(Store.getState());
+      Utils.renderQuickReorderBanner("quickReorderBanner");
     });
   });
 })();

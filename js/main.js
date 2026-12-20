@@ -245,9 +245,14 @@
     setupDataTools();
 
     renderMenuAndMetrics(Store.getState());
-    Store.subscribe(renderMenuAndMetrics);
+    Utils.renderQuickReorderBanner("quickReorderBanner");
+    Store.subscribe(function (nextState) {
+      renderMenuAndMetrics(nextState);
+      Utils.renderQuickReorderBanner("quickReorderBanner");
+    });
     I18n.onChange(function () {
       renderMenuAndMetrics(Store.getState());
+      Utils.renderQuickReorderBanner("quickReorderBanner");
     });
   });
 })();
